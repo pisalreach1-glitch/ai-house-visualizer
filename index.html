@@ -7,59 +7,56 @@
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ============================================================
-       DESIGN SYSTEM TOKENS — SAL AI STUDIO (Architectural Obsidian)
+       DESIGN SYSTEM — SAL AI STUDIO (Sombok AI Architectural Standard)
        ============================================================ */
     :root {
-      /* Surfaces */
-      --bg-canvas: #09090b;
-      --bg-panel: #111114;
-      --bg-surface: #18181c;
-      --bg-surface-hover: #212127;
-      --bg-surface-active: #27272e;
-      --bg-elevated: #141418;
+      /* Atmospheric Slate-Obsidian Surfaces */
+      --bg-canvas: #0c101b;
+      --bg-canvas-radial: #151c2f;
+      --bg-panel: rgba(15, 20, 34, 0.94);
+      --bg-panel-solid: #0f1422;
+      --bg-surface: #171e31;
+      --bg-surface-hover: #1e2740;
+      --bg-input: #0b0f1a;
 
-      /* Hairline Borders */
+      /* Borders */
       --border-subtle: rgba(255, 255, 255, 0.07);
       --border-default: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(255, 255, 255, 0.20);
 
       /* Text */
-      --text-primary: #f4f4f5;
-      --text-secondary: #a1a1aa;
-      --text-tertiary: #71717a;
+      --text-primary: #f4f6fb;
+      --text-secondary: #98a4be;
+      --text-tertiary: #64718d;
 
-      /* Architectural Accents (Restrained Warm Brass + Alabaster CTA) */
-      --accent: #d4b06a;
-      --accent-soft: rgba(212, 176, 106, 0.12);
-      --accent-border: rgba(212, 176, 106, 0.38);
-      --cta-bg: #f4f4f5;
-      --cta-hover: #ffffff;
-      --cta-text: #09090b;
-      --status-online: #22c55e;
-      --status-warn: #f59e0b;
-      --status-error: #ef4444;
+      /* Signature Architectural Warm Amber & Live Engine Teal */
+      --amber: #f5a623;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 166, 35, 0.13);
+      --amber-border: rgba(245, 166, 35, 0.48);
+      --amber-glow: rgba(245, 166, 35, 0.22);
+      --teal: #10b981;
+      --teal-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
 
       /* Typography */
       --font-kh: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-sans: 'Plus Jakarta Sans', 'Kantumruy Pro', -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
 
-      /* Radii Scale */
+      /* Spacing & Radii */
       --r-sm: 6px;
-      --r-md: 8px;
-      --r-lg: 10px;
-      --r-xl: 14px;
+      --r-md: 9px;
+      --r-lg: 12px;
+      --r-xl: 16px;
       --r-full: 9999px;
-
-      /* Motion */
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       --header-h: 54px;
-      --left-w: 316px;
-      --right-w: 304px;
+      --panel-w: 266px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     *, *::before, *::after {
@@ -75,16 +72,17 @@
       background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-kh);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       overflow: hidden;
     }
 
     body {
       display: flex;
       flex-direction: column;
+      background:
+        radial-gradient(ellipse 68% 62% at 50% 48%, var(--bg-canvas-radial) 0%, var(--bg-canvas) 75%);
     }
 
     button, input, textarea {
@@ -96,11 +94,10 @@
     input:focus-visible,
     textarea:focus-visible,
     [tabindex="0"]:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--amber);
       outline-offset: 2px;
     }
 
-    /* Subtle Custom Scrollbars */
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -113,15 +110,16 @@
       border-radius: var(--r-full);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(245, 166, 35, 0.45);
     }
 
     /* ============================================================
-       TOP NAVIGATION HEADER (54px Minimal Architectural Bar)
+       TOP NAVIGATION HEADER (54px Clean Architectural Bar)
        ============================================================ */
     .topbar {
       height: var(--header-h);
-      background: var(--bg-panel);
+      background: rgba(11, 15, 26, 0.92);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -135,14 +133,14 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text-primary);
       flex-shrink: 0;
@@ -152,83 +150,78 @@
       width: 30px;
       height: 30px;
       border-radius: var(--r-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-default);
+      background: linear-gradient(135deg, rgba(245, 166, 35, 0.2), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--amber-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
-    }
-
-    .brand-text {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      font-family: var(--font-sans);
+      color: var(--amber);
     }
 
     .brand-name {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--text-primary);
     }
 
-    .brand-sub {
+    .brand-tag {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--text-tertiary);
-      text-transform: uppercase;
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
     }
 
-    /* Mode Segmented Control */
-    .mode-switcher {
+    /* Studio Suite Tabs */
+    .suite-tabs {
       display: flex;
       align-items: center;
       gap: 2px;
-      background: var(--bg-canvas);
+      background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--r-md);
       padding: 3px;
     }
 
-    .mode-btn {
+    .suite-tab {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: var(--r-sm);
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.16s var(--ease), background 0.16s var(--ease);
+      transition: all 0.16s var(--ease);
       white-space: nowrap;
     }
 
-    .mode-btn svg {
-      width: 14px;
-      height: 14px;
+    .suite-tab svg {
+      width: 13px;
+      height: 13px;
       opacity: 0.7;
-      flex-shrink: 0;
     }
 
-    .mode-btn:hover {
+    .suite-tab:hover {
       color: var(--text-primary);
     }
 
-    .mode-btn.active {
+    .suite-tab.active {
       background: var(--bg-surface);
       color: var(--text-primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
-    .mode-btn.active svg {
-      color: var(--accent);
+    .suite-tab.active svg {
+      color: var(--amber);
       opacity: 1;
     }
 
@@ -245,38 +238,29 @@
       gap: 7px;
       height: 32px;
       padding: 0 11px;
-      border-radius: var(--r-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.76rem;
-      font-weight: 500;
+      border-radius: var(--r-full);
+      background: var(--teal-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background 0.16s var(--ease);
+      transition: all 0.16s var(--ease);
     }
 
     .engine-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-      background: var(--bg-surface-hover);
+      background: rgba(16, 185, 129, 0.22);
     }
 
-    .status-dot {
+    .engine-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--status-online);
-      flex-shrink: 0;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
     }
 
-    .topbar-divider {
-      width: 1px;
-      height: 18px;
-      background: var(--border-subtle);
-      margin: 0 2px;
-    }
-
-    .nav-icon-btn {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -285,172 +269,436 @@
       min-width: 32px;
       padding: 0 8px;
       border-radius: var(--r-md);
-      background: transparent;
-      border: 1px solid transparent;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.16s var(--ease);
     }
 
-    .nav-icon-btn:hover {
-      background: var(--bg-surface);
-      border-color: var(--border-subtle);
+    .nav-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
       color: var(--text-primary);
     }
 
-    .nav-icon-btn.active {
-      background: var(--bg-surface);
-      border-color: var(--border-default);
-      color: var(--text-primary);
+    .nav-btn.active {
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
     }
 
-    .nav-icon-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
+    .nav-btn svg {
+      width: 15px;
+      height: 15px;
     }
 
-    .mobile-menu-btn {
+    .mobile-only {
       display: none;
     }
 
     /* ============================================================
-       MAIN WORKSPACE SHELL
+       MAIN WORKSPACE — FLOATING SOMBOK AI STUDIO ARCHITECTURE
        ============================================================ */
     .workspace {
       flex: 1;
-      display: flex;
       min-height: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      padding: 12px;
       position: relative;
       overflow: hidden;
     }
 
-    /* ============================================================
-       LEFT INSPECTOR RAIL (Scrollable Body + Sticky Render Footer)
-       ============================================================ */
-    .inspector {
-      width: var(--left-w);
+    /* Shared Floating Panel Shell */
+    .floating-panel {
+      width: var(--panel-w);
       background: var(--bg-panel);
-      border-right: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-xl);
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.42);
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
       min-height: 0;
+      flex-shrink: 0;
       z-index: 25;
+      overflow: hidden;
+      transition: width 0.22s var(--ease), opacity 0.18s var(--ease), margin 0.22s var(--ease);
     }
 
-    .inspector-scroll {
+    .floating-panel.collapsed {
+      width: 0;
+      opacity: 0;
+      border: none;
+      pointer-events: none;
+      margin: 0 -6px;
+    }
+
+    .panel-head {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-head-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .panel-head-title svg {
+      width: 14px;
+      height: 14px;
+      color: var(--amber);
+    }
+
+    .panel-collapse-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--r-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .panel-collapse-btn:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .panel-scroll {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .panel-section {
+    .block {
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .block-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .block-title svg {
+      width: 13px;
+      height: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .block-link {
+      background: none;
+      border: none;
+      color: var(--amber);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .block-link:hover {
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+    }
+
+    /* ============================================================
+       LEFT PANEL — SOMBOK AI ENGINE CARDS, CONFIG, UPLOAD, PRESETS
+       ============================================================ */
+    .speed-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-md);
+    }
+
+    .speed-btn {
+      height: 28px;
+      border-radius: var(--r-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .speed-btn.active {
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      border: 1px solid var(--amber-border);
+    }
+
+    /* 2x2 AI Model Selector Grid (Signature Sombok AI) */
+    .model-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .model-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 6px 9px;
+      border-radius: var(--r-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .model-card:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-default);
+    }
+
+    .model-card.active {
+      background: linear-gradient(180deg, rgba(245, 166, 35, 0.18) 0%, rgba(245, 166, 35, 0.06) 100%);
+      border-color: var(--amber-border);
+      box-shadow: 0 0 18px var(--amber-glow);
+    }
+
+    .model-badge {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--r-full);
+      background: var(--bg-surface-hover);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .model-card.active .model-badge {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0b0f1a;
+    }
+
+    .model-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .model-card.active .model-icon {
+      color: var(--amber-bright);
+    }
+
+    .model-label {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .model-card.active .model-label {
+      color: var(--text-primary);
+    }
+
+    /* Output Resolution & Aspect Ratio Accordion Pill */
+    .config-bar {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--r-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.15s var(--ease);
+    }
+
+    .config-bar:hover {
+      border-color: var(--border-default);
+    }
+
+    .config-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .config-bar-left svg {
+      width: 14px;
+      height: 14px;
+      color: var(--amber);
+    }
+
+    .config-bar-val {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .config-drawer {
+      display: none;
+      padding: 10px;
+      border-radius: var(--r-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
       flex-direction: column;
       gap: 10px;
     }
 
-    .panel-label-row {
+    .config-drawer.open {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
 
-    .panel-label {
-      font-size: 0.75rem;
+    .mini-label {
+      font-size: 0.68rem;
       font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.02em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
     }
 
-    .text-action-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
-      padding: 2px 4px;
-      border-radius: 4px;
-      transition: opacity 0.15s var(--ease);
     }
 
-    .text-action-btn:hover {
-      opacity: 0.8;
+    .seg-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
-    /* Upload Dropzone */
-    .upload-zone {
-      border: 1px dashed var(--border-default);
+    .seg-pill {
+      height: 26px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s var(--ease);
+    }
+
+    .seg-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+
+    .seg-pill.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    /* Base Image Upload Zone */
+    .upload-box {
+      width: 100%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.14);
       border-radius: var(--r-lg);
-      padding: 18px 14px;
-      background: rgba(255, 255, 255, 0.015);
+      padding: 18px 12px;
+      background: var(--bg-input);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
-      transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
-      width: 100%;
+      text-align: center;
+      transition: all 0.16s var(--ease);
     }
 
-    .upload-zone:hover,
-    .upload-zone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+    .upload-box:hover,
+    .upload-box.dragover {
+      border-color: var(--amber);
+      background: var(--amber-soft);
     }
 
-    .upload-zone-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--r-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .upload-box svg {
+      width: 20px;
+      height: 20px;
       color: var(--text-secondary);
     }
 
-    .upload-zone:hover .upload-zone-icon {
-      color: var(--accent);
-      border-color: var(--accent-border);
+    .upload-box:hover svg {
+      color: var(--amber-bright);
     }
 
-    .upload-zone-title {
-      font-size: 0.82rem;
-      font-weight: 500;
+    .upload-box-title {
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--text-primary);
     }
 
-    .upload-zone-sub {
-      font-size: 0.72rem;
+    .upload-box-sub {
+      font-size: 0.68rem;
       color: var(--text-tertiary);
     }
 
-    /* Loaded Model Preview */
     .upload-preview {
       display: none;
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      height: 118px;
       border-radius: var(--r-lg);
       overflow: hidden;
       border: 1px solid var(--border-default);
-      background: #0d0d10;
+      background: #0a0d16;
     }
 
     .upload-preview img {
@@ -460,286 +708,212 @@
       display: block;
     }
 
-    .upload-preview-actions {
+    .preview-actions {
       position: absolute;
-      inset: auto 8px 8px 8px;
+      right: 6px;
+      bottom: 6px;
       display: flex;
-      justify-content: flex-end;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .mini-glass-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: var(--r-sm);
-      background: rgba(9, 9, 11, 0.82);
+    .glass-mini-btn {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(11, 15, 26, 0.85);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text-primary);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s var(--ease);
     }
 
-    .mini-glass-btn:hover {
-      background: rgba(24, 24, 28, 0.96);
+    .glass-mini-btn:hover {
+      border-color: var(--amber-border);
     }
 
-    .mini-glass-btn.danger:hover {
+    .glass-mini-btn.danger:hover {
+      border-color: rgba(239, 68, 68, 0.55);
       color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
     }
 
-    .ghost-btn {
+    /* Prompt Box */
+    .prompt-input {
       width: 100%;
-      height: 34px;
+      min-height: 70px;
+      resize: vertical;
+      padding: 9px 10px;
       border-radius: var(--r-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .prompt-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .prompt-input:focus {
+      outline: none;
+      border-color: var(--amber-border);
+    }
+
+    .tag-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag-chip {
+      padding: 2px 7px;
+      border-radius: 5px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 0.78rem;
+      font-size: 0.67rem;
       font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
       cursor: pointer;
+      transition: all 0.14s var(--ease);
+    }
+
+    .tag-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    /* Compact Preset Mini-Strip inside Left Panel (Sombok AI Signature) */
+    .mini-preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .mini-preset-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
       transition: all 0.16s var(--ease);
     }
 
-    .ghost-btn:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-default);
-      color: var(--text-primary);
+    .mini-preset-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
-    .ghost-btn svg {
-      width: 14px;
-      height: 14px;
-      color: var(--accent);
+    .mini-preset-card.active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px var(--amber);
     }
 
-    /* Active Style Card (Editorial Overlay Thumbnail) */
-    .selected-style-card {
+    .mini-preset-img-wrap {
       position: relative;
       width: 100%;
-      height: 112px;
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      border: 1px solid var(--border-default);
+      height: 68px;
       background: var(--bg-surface);
-      cursor: pointer;
-      text-align: left;
-      padding: 0;
-      display: block;
-      transition: border-color 0.18s var(--ease);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
     }
 
-    .selected-style-card:hover {
-      border-color: var(--accent-border);
-    }
-
-    .selected-style-card img {
+    .mini-preset-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s var(--ease);
     }
 
-    .selected-style-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .selected-style-scrim {
+    .mini-preset-check {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(9, 9, 11, 0.1) 0%, rgba(9, 9, 11, 0.88) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 10px 12px;
-      gap: 2px;
-    }
-
-    .selected-style-title {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .selected-style-desc {
-      font-size: 0.71rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Precision Control Chips (Lighting & Camera) */
-    .chip-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .chip-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    .ctrl-chip {
+      top: 5px;
+      right: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #0b0f1a;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      min-height: 34px;
-      padding: 6px 8px;
-      border-radius: var(--r-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.7);
       transition: all 0.15s var(--ease);
-      text-align: center;
     }
 
-    .ctrl-chip svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-      opacity: 0.75;
-    }
-
-    .ctrl-chip:hover {
-      background: var(--bg-surface-hover);
-      color: var(--text-primary);
-      border-color: var(--border-default);
-    }
-
-    .ctrl-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--text-primary);
-    }
-
-    .ctrl-chip.active svg {
-      color: var(--accent);
+    .mini-preset-card.active .mini-preset-check {
       opacity: 1;
+      transform: scale(1);
     }
 
-    /* Prompt Area */
-    .prompt-textarea {
-      width: 100%;
-      min-height: 78px;
-      resize: vertical;
-      padding: 10px 12px;
-      border-radius: var(--r-md);
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-subtle);
+    .mini-preset-title {
+      padding: 5px 6px;
+      font-size: 0.67rem;
+      font-weight: 600;
       color: var(--text-primary);
-      font-size: 0.8rem;
-      line-height: 1.55;
-      transition: border-color 0.16s var(--ease);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .prompt-textarea::placeholder {
-      color: var(--text-tertiary);
-    }
-
-    .prompt-textarea:focus {
-      outline: none;
-      border-color: var(--accent-border);
-    }
-
-    .quick-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .quick-tag {
-      padding: 3px 8px;
-      border-radius: var(--r-sm);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.71rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s var(--ease);
-    }
-
-    .quick-tag:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-      background: var(--bg-surface-hover);
-    }
-
-    /* Sticky Bottom Render Action Bar */
-    .inspector-footer {
-      padding: 14px 16px;
-      background: var(--bg-panel);
+    /* Sticky Bottom Generate CTA */
+    .panel-footer {
+      padding: 11px 12px;
       border-top: 1px solid var(--border-subtle);
+      background: var(--bg-panel-solid);
       flex-shrink: 0;
     }
 
     .render-cta {
       width: 100%;
-      height: 44px;
+      height: 42px;
       border-radius: var(--r-md);
       border: none;
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      font-size: 0.86rem;
+      background: linear-gradient(135deg, #f7b733 0%, #e89614 100%);
+      color: #0b0f1a;
+      font-size: 0.84rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
-      transition: transform 0.14s var(--ease), background 0.16s var(--ease), box-shadow 0.16s var(--ease);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 18px rgba(245, 166, 35, 0.28);
+      transition: transform 0.14s var(--ease), filter 0.16s var(--ease), box-shadow 0.16s var(--ease);
     }
 
     .render-cta:hover:not(:disabled) {
-      background: var(--cta-hover);
+      filter: brightness(1.06);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
-    }
-
-    .render-cta:active:not(:disabled) {
-      transform: translateY(0);
+      box-shadow: 0 8px 24px rgba(245, 166, 35, 0.38);
     }
 
     .render-cta:disabled {
-      opacity: 0.45;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
-    .render-cta .kbd-hint {
+    .kbd-chip {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 600;
+      font-size: 0.62rem;
+      font-weight: 700;
       padding: 2px 5px;
       border-radius: 4px;
-      background: rgba(9, 9, 11, 0.12);
-      color: rgba(9, 9, 11, 0.65);
-      margin-left: 2px;
+      background: rgba(11, 15, 26, 0.16);
     }
 
     /* ============================================================
-       CENTER CANVAS VIEWPORT (Architectural Drafting Stage)
+       CENTER GIANT OPEN CANVAS STAGE (~65% Viewport)
        ============================================================ */
     .stage {
       flex: 1;
@@ -749,43 +923,57 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 28px;
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-      background-size: 24px 24px;
+      border-radius: var(--r-xl);
       overflow: hidden;
-    }
-
-    .stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(212, 176, 106, 0.04) 0%, transparent 72%);
     }
 
     .stage.canvas-dragover::after {
       content: "ទម្លាក់រូបភាព 3D ទីនេះ";
       position: absolute;
-      inset: 16px;
-      border: 2px dashed var(--accent);
+      inset: 8px;
+      border: 2px dashed var(--amber);
       border-radius: var(--r-xl);
-      background: rgba(9, 9, 11, 0.85);
+      background: rgba(11, 15, 26, 0.88);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--accent);
+      font-weight: 700;
+      color: var(--amber-bright);
       z-index: 45;
       pointer-events: none;
     }
 
-    /* Floating Stage Toolbar */
+    /* Floating Edge Re-open Pills (visible only when side panel is collapsed) */
+    .reopen-pill {
+      position: absolute;
+      top: 10px;
+      z-index: 22;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--r-full);
+      background: rgba(15, 20, 34, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+    .reopen-pill.visible { display: inline-flex; }
+    .reopen-pill.left { left: 10px; }
+    .reopen-pill.right { right: 10px; }
+    @media (max-width: 860px) { .reopen-pill { display: none !important; } }
+
+    /* Top Floating Stage Toolbar */
     .stage-toolbar {
       position: absolute;
-      top: 16px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
@@ -794,148 +982,119 @@
       gap: 4px;
       padding: 4px;
       border-radius: var(--r-lg);
-      background: rgba(17, 17, 20, 0.86);
+      background: rgba(15, 20, 34, 0.88);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-default);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
     .stage-tool-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 30px;
+      gap: 5px;
+      height: 29px;
       padding: 0 11px;
       border-radius: var(--r-sm);
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s var(--ease);
       white-space: nowrap;
+      transition: all 0.15s var(--ease);
     }
 
     .stage-tool-btn:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .stage-tool-btn.active {
-      background: var(--bg-surface-active);
+      background: var(--bg-surface-hover);
       color: var(--text-primary);
     }
 
     .stage-tool-btn.download {
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      font-weight: 600;
+      background: var(--amber);
+      color: #0b0f1a;
+      font-weight: 700;
     }
 
     .stage-tool-btn.download:hover {
-      background: var(--cta-hover);
+      background: var(--amber-bright);
     }
 
-    .stage-tool-sep {
+    .tool-sep {
       width: 1px;
-      height: 16px;
+      height: 15px;
       background: var(--border-subtle);
-      margin: 0 3px;
+      margin: 0 2px;
     }
 
-    /* Viewport Canvas Frame */
-    .stage-frame {
-      position: relative;
-      z-index: 10;
+    .stage-center {
+      flex: 1;
       width: 100%;
-      height: 100%;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-top: 28px;
+      padding: 44px 16px 16px;
     }
 
-    /* Empty State */
-    .empty-state {
-      max-width: 460px;
-      width: 100%;
-      padding: 36px 28px;
-      border-radius: var(--r-xl);
-      background: rgba(17, 17, 20, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      text-align: center;
+    /* Clean Sombok-style Empty Center Prompt */
+    .empty-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      text-align: center;
+      gap: 12px;
+      max-width: 420px;
+      padding: 20px;
     }
 
-    .empty-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: var(--bg-surface);
+    .empty-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-default);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
+      color: var(--text-secondary);
     }
 
     .empty-title {
       font-size: 1.08rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-primary);
-      line-height: 1.4;
     }
 
-    .empty-desc {
-      font-size: 0.82rem;
+    .empty-sub {
+      font-size: 0.8rem;
       color: var(--text-secondary);
-      line-height: 1.65;
-      max-width: 380px;
+      line-height: 1.6;
     }
 
     .empty-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 4px;
       flex-wrap: wrap;
     }
 
-    .btn-primary-sm {
-      height: 38px;
-      padding: 0 16px;
+    .btn-outline-pill {
+      height: 36px;
+      padding: 0 15px;
       border-radius: var(--r-md);
-      border: none;
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: background 0.16s var(--ease);
-    }
-
-    .btn-primary-sm:hover {
-      background: var(--cta-hover);
-    }
-
-    .btn-secondary-sm {
-      height: 38px;
-      padding: 0 16px;
-      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-default);
-      background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -943,25 +1102,44 @@
       transition: all 0.16s var(--ease);
     }
 
-    .btn-secondary-sm:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-strong);
+    .btn-outline-pill:hover {
+      background: var(--bg-surface);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
     }
 
-    /* ============================================================
-       PIXEL-PERFECT CLIP-PATH BEFORE/AFTER COMPARATOR
-       ============================================================ */
+    .btn-amber-pill {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--r-md);
+      background: var(--amber);
+      border: none;
+      color: #0b0f1a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .btn-amber-pill:hover {
+      background: var(--amber-bright);
+    }
+
+    /* Pixel-Perfect Before/After Comparator */
     .comparator {
       --split: 50%;
       display: none;
       position: relative;
       max-width: 100%;
-      max-height: calc(100vh - 130px);
+      max-height: 100%;
       border-radius: var(--r-xl);
       overflow: hidden;
       border: 1px solid var(--border-default);
-      background: #141418;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      background: #0d1220;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
       user-select: none;
       touch-action: none;
       cursor: ew-resize;
@@ -970,7 +1148,7 @@
     .comparator-base {
       display: block;
       max-width: 100%;
-      max-height: calc(100vh - 132px);
+      max-height: calc(100vh - 180px);
       width: auto;
       height: auto;
       object-fit: contain;
@@ -988,52 +1166,51 @@
       will-change: clip-path;
     }
 
-    .comparator-badge {
+    .comp-tag {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       padding: 4px 10px;
       border-radius: var(--r-sm);
-      background: rgba(9, 9, 11, 0.72);
+      background: rgba(11, 15, 26, 0.78);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--text-primary);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       pointer-events: none;
       z-index: 12;
-      transition: opacity 0.18s var(--ease);
+      transition: opacity 0.15s var(--ease);
     }
 
-    .comparator-badge.before {
-      right: 14px;
+    .comp-tag.after {
+      left: 12px;
+      color: var(--amber-bright);
+      border-color: var(--amber-border);
     }
 
-    .comparator-badge.after {
-      left: 14px;
-      border-color: var(--accent-border);
-      color: var(--accent);
+    .comp-tag.before {
+      right: 12px;
+      color: var(--text-primary);
     }
 
-    .comparator.is-dragging .comparator-badge {
-      opacity: 0.4;
+    .comparator.is-dragging .comp-tag {
+      opacity: 0.35;
     }
 
-    .comparator-divider {
+    .comp-divider {
       position: absolute;
       top: 0;
       bottom: 0;
       left: var(--split);
       width: 1.5px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       transform: translateX(-50%);
       z-index: 15;
       pointer-events: none;
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
     }
 
-    .comparator-knob {
+    .comp-knob {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -1041,179 +1218,452 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(17, 17, 20, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(15, 20, 34, 0.92);
+      border: 1.5px solid var(--amber);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
       pointer-events: auto;
       cursor: ew-resize;
-      transition: transform 0.15s var(--ease), border-color 0.15s var(--ease);
     }
 
-    .comparator-knob:hover,
-    .comparator.is-dragging .comparator-knob {
-      transform: translate(-50%, -50%) scale(1.08);
-      border-color: var(--accent);
+    /* Bottom Render History Filmstrip */
+    .history-dock {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 4px;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: var(--r-lg);
+      background: rgba(15, 20, 34, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      z-index: 20;
     }
 
-    /* Render Progress Overlay */
+    .history-dock.has-items {
+      display: flex;
+    }
+
+    .history-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      padding-right: 4px;
+      white-space: nowrap;
+    }
+
+    .history-thumb {
+      width: 54px;
+      height: 38px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-input);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+
+    .history-thumb:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .history-thumb.active {
+      border-color: var(--amber);
+    }
+
+    .history-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Rendering Overlay */
     .render-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(9, 9, 11, 0.84);
+      background: rgba(11, 15, 26, 0.84);
       backdrop-filter: blur(14px);
       display: none;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
       z-index: 35;
-      padding: 24px;
+      padding: 20px;
     }
 
     .render-card {
       width: 100%;
-      max-width: 360px;
-      padding: 24px;
+      max-width: 350px;
+      padding: 22px;
       border-radius: var(--r-xl);
-      background: var(--bg-panel);
+      background: var(--bg-panel-solid);
       border: 1px solid var(--border-default);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .render-bar-track {
+    .render-track {
       height: 3px;
-      width: 100%;
       background: var(--bg-surface);
       border-radius: var(--r-full);
       overflow: hidden;
     }
 
-    .render-bar-fill {
+    .render-fill {
       height: 100%;
-      width: 40%;
-      background: var(--accent);
+      width: 38%;
+      background: var(--amber);
       border-radius: var(--r-full);
-      animation: indeterminate 1.4s infinite var(--ease);
+      animation: slide-bar 1.3s infinite var(--ease);
     }
 
-    @keyframes indeterminate {
+    @keyframes slide-bar {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(300%); }
-    }
-
-    .render-headline {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
     }
 
     .render-steps {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .render-step {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
+      gap: 9px;
+      font-size: 0.76rem;
       color: var(--text-tertiary);
-      transition: color 0.2s var(--ease);
     }
 
     .render-step.active {
       color: var(--text-primary);
     }
 
-    .render-step-dot {
+    .step-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--border-strong);
       flex-shrink: 0;
-      transition: background 0.2s var(--ease);
     }
 
-    .render-step.active .render-step-dot {
-      background: var(--accent);
+    .render-step.active .step-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
     }
 
     /* ============================================================
-       RIGHT STYLE LIBRARY DRAWER (Collapsible Gallery)
+       RIGHT FLOATING PANEL — CAMERA, INTERACTIVE 3D SUN DOME, WEATHER
        ============================================================ */
-    .library-rail {
-      width: var(--right-w);
-      background: var(--bg-panel);
-      border-left: 1px solid var(--border-subtle);
+    .cam-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .cam-mode-btn {
+      height: 34px;
+      border-radius: var(--r-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .cam-mode-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    .camera-subgrid {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .camera-subgrid.open {
+      display: grid;
+    }
+
+    /* Sombok AI Environment Card */
+    .env-card {
+      background: rgba(11, 15, 26, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-lg);
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
-      min-height: 0;
-      z-index: 25;
-      transition: width 0.22s var(--ease), opacity 0.18s var(--ease);
+      gap: 12px;
     }
 
-    .library-rail.collapsed {
-      width: 0;
-      border-left: none;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .library-header {
-      padding: 14px 14px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .library-title-row {
+    .env-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .library-title {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-primary);
+    .env-badge-title {
       display: flex;
       align-items: center;
       gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
-    .count-pill {
+    .env-icon-pill {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sun-time-readout {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      padding: 1px 6px;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      padding: 2px 7px;
       border-radius: var(--r-sm);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    }
+
+    /* Interactive 3D Sun Arc Dome */
+    .sun-dome-wrap {
+      position: relative;
+      width: 100%;
+      padding: 4px 0 2px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .sun-dome-svg {
+      width: 100%;
+      height: 98px;
+      display: block;
+      overflow: visible;
+    }
+
+    .sun-dome-hint {
+      text-align: center;
+      font-size: 0.66rem;
+      color: var(--text-tertiary);
+      margin-top: -4px;
+    }
+
+    /* Section bar accent (vertical amber bar like Sombok AI) */
+    .sub-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      font-weight: 600;
       color: var(--text-secondary);
     }
 
-    .search-field {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .sub-label::before {
+      content: "";
+      width: 2.5px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--amber);
     }
 
-    .search-field svg {
+    .pill-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .opt-pill {
+      height: 31px;
+      padding: 0 8px;
+      border-radius: var(--r-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s var(--ease);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .opt-pill:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+
+    .opt-pill.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+      font-weight: 600;
+    }
+
+    /* Scene Elements Switch Rows */
+    .scene-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: var(--r-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .scene-row-label {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mini-seg {
+      display: flex;
+      gap: 3px;
+    }
+
+    .mini-seg button {
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-size: 0.67rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-seg button.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    /* ============================================================
+       FULL 5-COLUMN PRESET GALLERY MODAL (Sombok AI Signature)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 9, 16, 0.80);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .gallery-modal {
+      width: 100%;
+      max-width: 1120px;
+      height: min(84vh, 760px);
+      background: #0b0f1a;
+      border: 1px solid var(--border-default);
+      border-radius: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .gallery-modal-head {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .gallery-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gallery-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .gallery-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .gallery-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: min(320px, 100%);
+      flex-shrink: 0;
+    }
+
+    .search-wrap svg {
       position: absolute;
-      left: 10px;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
       width: 14px;
       height: 14px;
       color: var(--text-tertiary);
@@ -1222,42 +1672,35 @@
 
     .search-input {
       width: 100%;
-      height: 34px;
-      padding: 0 10px 0 32px;
+      height: 36px;
+      padding: 0 12px 0 34px;
       border-radius: var(--r-md);
-      background: var(--bg-canvas);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       font-size: 0.78rem;
-      transition: border-color 0.16s var(--ease);
-    }
-
-    .search-input::placeholder {
-      color: var(--text-tertiary);
     }
 
     .search-input:focus {
       outline: none;
-      border-color: var(--accent-border);
+      border-color: var(--amber-border);
     }
 
-    .category-bar {
+    .cat-pills {
       display: flex;
       align-items: center;
       gap: 5px;
-      padding: 10px 14px;
       overflow-x: auto;
-      border-bottom: 1px solid var(--border-subtle);
-      flex-shrink: 0;
       scrollbar-width: none;
+      flex: 1;
     }
 
-    .category-bar::-webkit-scrollbar {
+    .cat-pills::-webkit-scrollbar {
       display: none;
     }
 
     .cat-btn {
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: var(--r-full);
       border: 1px solid var(--border-subtle);
       background: transparent;
@@ -1266,7 +1709,7 @@
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s var(--ease);
+      transition: all 0.14s var(--ease);
     }
 
     .cat-btn:hover {
@@ -1275,27 +1718,27 @@
     }
 
     .cat-btn.active {
-      background: var(--text-primary);
-      border-color: var(--text-primary);
-      color: var(--bg-canvas);
-      font-weight: 600;
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0b0f1a;
+      font-weight: 700;
     }
 
-    .presets-scroll {
+    .gallery-scroll {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 12px 14px 20px;
+      padding: 16px 20px;
     }
 
-    .presets-grid {
+    .gallery-grid-5 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       grid-auto-rows: max-content;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .preset-card {
+    .gallery-card {
       position: relative;
       display: flex;
       flex-direction: column;
@@ -1304,34 +1747,37 @@
       border-radius: var(--r-lg);
       overflow: hidden;
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      border: 1.5px solid var(--border-subtle);
       cursor: pointer;
       padding: 0;
       text-align: left;
-      transition: border-color 0.16s var(--ease), transform 0.16s var(--ease);
+      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease);
     }
 
-    .preset-card:hover {
+    .gallery-card:hover {
+      transform: translateY(-2px);
       border-color: var(--border-strong);
-      transform: translateY(-1px);
     }
 
-    .preset-card.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
+    .gallery-card.active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px var(--amber), 0 6px 20px rgba(245, 166, 35, 0.18);
     }
 
-    .preset-thumb-wrap {
+    .gallery-thumb {
       position: relative;
-      display: block;
       width: 100%;
-      height: 90px;
+      height: 118px;
       flex-shrink: 0;
+      background: var(--bg-input);
       overflow: hidden;
-      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
     }
 
-    .preset-thumb {
+    .gallery-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1339,32 +1785,32 @@
       transition: transform 0.3s var(--ease);
     }
 
-    .preset-card:hover .preset-thumb {
+    .gallery-card:hover .gallery-thumb img {
       transform: scale(1.05);
     }
 
-    .preset-cat-badge {
+    .gallery-cat-tag {
       position: absolute;
-      top: 6px;
-      left: 6px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(9, 9, 11, 0.72);
+      top: 7px;
+      left: 7px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(11, 15, 26, 0.78);
       backdrop-filter: blur(6px);
       font-size: 0.64rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-primary);
     }
 
-    .preset-check {
+    .gallery-check {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 18px;
-      height: 18px;
+      top: 7px;
+      right: 7px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--accent);
-      color: var(--bg-canvas);
+      background: var(--amber);
+      color: #0b0f1a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1373,19 +1819,16 @@
       transition: all 0.16s var(--ease);
     }
 
-    .preset-card.active .preset-check {
+    .gallery-card.active .gallery-check {
       opacity: 1;
       transform: scale(1);
     }
 
-    .preset-body {
-      padding: 8px 9px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+    .gallery-card-body {
+      padding: 8px 10px 10px;
     }
 
-    .preset-name {
+    .gallery-card-title {
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-primary);
@@ -1396,156 +1839,78 @@
       overflow: hidden;
     }
 
-    .presets-empty {
-      grid-column: 1 / -1;
-      padding: 32px 12px;
-      text-align: center;
-      color: var(--text-tertiary);
-      font-size: 0.8rem;
-    }
-
-    /* ============================================================
-       TOAST NOTIFICATION SYSTEM (Replaces window.alert)
-       ============================================================ */
-    .toast-region {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
+    .gallery-modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-      width: min(440px, calc(100vw - 32px));
-    }
-
-    .toast {
-      pointer-events: auto;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: var(--r-lg);
-      background: rgba(20, 20, 24, 0.94);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-default);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      font-size: 0.8rem;
-      color: var(--text-primary);
-      animation: toast-in 0.2s var(--ease);
-    }
-
-    .toast.success { border-color: rgba(34, 197, 94, 0.35); }
-    .toast.warn { border-color: var(--accent-border); }
-    .toast.error { border-color: rgba(239, 68, 68, 0.4); }
-
-    .toast-msg { flex: 1; line-height: 1.45; }
-
-    .toast-close {
-      background: none;
-      border: none;
-      color: var(--text-tertiary);
-      cursor: pointer;
-      padding: 2px;
-      line-height: 1;
-    }
-
-    .toast-close:hover { color: var(--text-primary); }
-
-    @keyframes toast-in {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ============================================================
-       SETTINGS MODAL
-       ============================================================ */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-dialog {
+    /* Settings Dialog */
+    .settings-dialog {
       width: 100%;
-      max-width: 480px;
-      background: var(--bg-panel);
+      max-width: 470px;
+      background: var(--bg-panel-solid);
       border: 1px solid var(--border-default);
       border-radius: var(--r-xl);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
-    .modal-header {
-      padding: 18px 20px;
+    .settings-head {
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .modal-title {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .modal-body {
-      padding: 20px;
+    .settings-body {
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field-label {
-      font-size: 0.78rem;
-      font-weight: 500;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--text-primary);
     }
 
     .field-input {
-      height: 38px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 11px;
       border-radius: var(--r-md);
-      background: var(--bg-canvas);
+      background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .field-input:focus {
       outline: none;
-      border-color: var(--accent-border);
+      border-color: var(--amber-border);
     }
 
     .field-hint {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-tertiary);
-      line-height: 1.5;
     }
 
     .field-hint a {
-      color: var(--accent);
+      color: var(--amber);
       text-decoration: none;
     }
 
@@ -1553,533 +1918,663 @@
       text-decoration: underline;
     }
 
-    .modal-footer {
-      padding: 14px 20px;
+    .settings-foot {
+      padding: 13px 20px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
 
-    /* ============================================================
-       RESPONSIVE BREAKPOINTS (1024px, 768px, 320px)
-       ============================================================ */
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      width: min(420px, calc(100vw - 24px));
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--r-lg);
+      background: rgba(15, 20, 34, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-default);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+    }
+
+    .toast.success { border-color: rgba(16, 185, 129, 0.45); }
+    .toast.warn { border-color: var(--amber-border); }
+    .toast.error { border-color: rgba(239, 68, 68, 0.5); }
+    .toast-msg { flex: 1; }
+    .toast-close {
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer Scrim */
     .drawer-scrim {
       display: none;
       position: fixed;
       inset: var(--header-h) 0 0 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(2px);
       z-index: 22;
     }
+    .drawer-scrim.open { display: block; }
 
-    .drawer-scrim.open {
-      display: block;
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (1120px, 840px, 520px)
+       ============================================================ */
+    @media (max-width: 1120px) {
+      .suite-tabs { display: none; }
+      .gallery-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 1120px) {
-      .mode-switcher {
-        display: none;
-      }
+    @media (max-width: 860px) {
+      .mobile-only { display: inline-flex; }
+      .engine-pill { display: none; }
+      .brand-tag { display: none; }
+      .workspace { padding: 8px; gap: 0; }
 
-      .library-rail {
+      .floating-panel {
         position: fixed;
-        top: var(--header-h);
-        right: 0;
-        bottom: 0;
-        width: min(304px, 88vw);
-        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.6);
+        top: calc(var(--header-h) + 8px);
+        bottom: 8px;
+        width: min(296px, 88vw);
         transition: transform 0.22s var(--ease), visibility 0.22s;
       }
 
-      .library-rail.collapsed {
-        transform: translateX(100%);
+      #leftPanel {
+        left: 8px;
+        transform: translateX(calc(-100% - 16px));
         visibility: hidden;
-        width: min(304px, 88vw);
-        opacity: 0;
-        pointer-events: none;
       }
-    }
-
-    @media (max-width: 820px) {
-      .topbar {
-        padding: 0 10px;
-        gap: 8px;
-      }
-
-      .topbar-left {
-        gap: 8px;
-      }
-
-      .topbar-right {
-        gap: 4px;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      .engine-pill,
-      .topbar-divider {
-        display: none;
-      }
-
-      .inspector {
-        position: fixed;
-        top: var(--header-h);
-        left: 0;
-        bottom: 0;
-        width: min(320px, 88vw);
-        transform: translateX(-100%);
-        transition: transform 0.22s var(--ease);
-        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.6);
-      }
-
-      .inspector.mobile-open {
+      #leftPanel.mobile-open {
         transform: translateX(0);
+        visibility: visible;
       }
 
-      .stage {
-        padding: 14px 12px;
+      #rightPanel {
+        right: 8px;
+        transform: translateX(calc(100% + 16px));
+        visibility: hidden;
+      }
+      #rightPanel.mobile-open {
+        transform: translateX(0);
+        visibility: visible;
       }
 
-      .empty-state {
-        padding: 24px 18px;
-        max-width: 100%;
-      }
-
-      .empty-title {
-        font-size: 0.98rem;
-      }
-
-      .stage-toolbar {
-        max-width: calc(100vw - 24px);
-        overflow-x: auto;
-      }
-
-      .stage-tool-btn {
-        padding: 0 9px;
-        font-size: 0.72rem;
-      }
-
-      .brand-sub {
-        display: none;
-      }
+      .gallery-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Header -->
+  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="nav-icon-btn mobile-menu-btn" id="mobileInspectorBtn" onclick="toggleMobileInspector()" aria-label="បើកផ្ទាំងគ្រប់គ្រង">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="15" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
+      <button type="button" class="nav-btn mobile-only" onclick="toggleMobilePanel('left')" aria-label="បើកឧបករណ៍">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
 
       <a class="brand" href="#">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <span class="brand-name">SAL AI</span>
-          <span class="brand-sub">STUDIO</span>
-        </div>
+        <span class="brand-name">SAL AI STUDIO</span>
+        <span class="brand-tag">PRO</span>
       </a>
 
-      <nav class="mode-switcher" aria-label="របៀបស្ថាបត្យកម្ម">
-        <button class="mode-btn active" onclick="setStudioMode('exterior', this)" aria-pressed="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      <!-- Suite Navigation Tabs -->
+      <nav class="suite-tabs" aria-label="របៀបស្ថាបត្យកម្ម">
+        <button type="button" class="suite-tab active" onclick="setStudioMode('exterior', this)" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
           <span>ស្ថាបត្យកម្ម</span>
         </button>
-        <button class="mode-btn" onclick="setStudioMode('interior', this)" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>
+        <button type="button" class="suite-tab" onclick="setStudioMode('interior', this)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/></svg>
           <span>ផ្ទៃក្នុង</span>
         </button>
-        <button class="mode-btn" onclick="setStudioMode('masterplan', this)" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <button type="button" class="suite-tab" onclick="setStudioMode('masterplan', this)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
           <span>ប្លង់មេ</span>
         </button>
-        <button class="mode-btn" onclick="setStudioMode('diagram', this)" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <button type="button" class="suite-tab" onclick="setStudioMode('diagram', this)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
           <span>3D Diagram</span>
         </button>
       </nav>
     </div>
 
     <div class="topbar-right">
-      <button class="engine-pill" onclick="openSettingsModal()" title="កំណត់ម៉ាស៊ីន AI & API Key">
-        <span class="status-dot" aria-hidden="true"></span>
+      <button type="button" class="engine-pill" onclick="openSettingsModal()" title="ការកំណត់ម៉ាស៊ីន AI">
+        <span class="engine-dot" aria-hidden="true"></span>
         <span id="headerEngineText">AI Engine Ready</span>
       </button>
 
-      <div class="topbar-divider" aria-hidden="true"></div>
-
-      <button class="nav-icon-btn active" id="toggleLibraryBtn" onclick="toggleLibrary()" aria-label="បើក/បិទបណ្ណាល័យស្ទីល" title="បណ្ណាល័យស្ទីល (38)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-        </svg>
-        <span>ស្ទីល</span>
+      <button type="button" class="nav-btn" onclick="openGalleryModal()" title="វិចិត្រសាលគំរូ (38)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>គំរូ (38)</span>
       </button>
 
-      <a href="https://t.me/Reachpisal" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram Reach Pisal" title="ទំនាក់ទំនង Reach Pisal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="22" y1="2" x2="11" y2="13"></line>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-        </svg>
+      <button type="button" class="nav-btn mobile-only" onclick="toggleMobilePanel('right')" aria-label="បើកផ្ទាំងពន្លឺ និងកាមេរ៉ា">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"/></svg>
+      </button>
+
+      <a href="https://t.me/Reachpisal" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Telegram Reach Pisal" title="Telegram Reach Pisal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </a>
 
-      <button class="nav-icon-btn" onclick="openSettingsModal()" aria-label="ការកំណត់" title="ការកំណត់ API">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
+      <button type="button" class="nav-btn" onclick="openSettingsModal()" aria-label="ការកំណត់ API" title="ការកំណត់ API">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- Toast Container -->
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <div class="drawer-scrim" id="drawerScrim" onclick="closeMobilePanels()"></div>
 
-  <!-- Mobile Drawer Scrim -->
-  <div class="drawer-scrim" id="drawerScrim" onclick="closeMobileDrawers()"></div>
-
-  <!-- Main Workspace -->
+  <!-- Main 3-Zone Floating Studio Workspace -->
   <main class="workspace">
 
-    <!-- Left Inspector Rail -->
-    <aside class="inspector" id="inspectorRail" aria-label="ផ្ទាំងកំណត់ការ Render">
-      <div class="inspector-scroll">
+    <!-- ========================================================
+         LEFT FLOATING PANEL: ឧបករណ៍ & PRESETS (Sombok AI Standard)
+         ======================================================== -->
+    <aside class="floating-panel" id="leftPanel" aria-label="ឧបករណ៍ និង Presets">
+      <div class="panel-head">
+        <div class="panel-head-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>ឧបករណ៍ & PRESETS</span>
+        </div>
+        <button type="button" class="panel-collapse-btn" onclick="toggleDesktopPanel('left')" aria-label="បង្រួមផ្ទាំងឆ្វេង" title="បង្រួម">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
 
-        <!-- 1. Source 3D Model -->
-        <section class="panel-section">
-          <div class="panel-label-row">
-            <h2 class="panel-label">ប្លង់ 3D ដើម (Source Model)</h2>
-            <button class="text-action-btn" onclick="loadSampleModel()">សាកល្បងគំរូ</button>
+      <div class="panel-scroll">
+
+        <!-- Engine Speed Mode -->
+        <div class="speed-switch" role="group" aria-label="របៀបដំណើរការ">
+          <button type="button" class="speed-btn active" onclick="setRenderTier('cloud', this)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span>Standard</span>
+          </button>
+          <button type="button" class="speed-btn" onclick="setRenderTier('turbo', this)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Fast Turbo</span>
+          </button>
+        </div>
+
+        <!-- 2x2 AI Model Selector Cards -->
+        <div class="model-grid" role="group" aria-label="ជ្រើសរើសម៉ាស៊ីន AI">
+          <button type="button" class="model-card active" onclick="setModel('flux-arch', this)">
+            <span class="model-badge">2.1</span>
+            <svg class="model-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span class="model-label">SAL ARCH</span>
+          </button>
+          <button type="button" class="model-card" onclick="setModel('gemini-pro', this)">
+            <span class="model-badge">PRO</span>
+            <svg class="model-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/></svg>
+            <span class="model-label">GEMINI</span>
+          </button>
+          <button type="button" class="model-card" onclick="setModel('fal-flux', this)">
+            <span class="model-badge">FAL</span>
+            <svg class="model-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+            <span class="model-label">FLUX DEV</span>
+          </button>
+          <button type="button" class="model-card" onclick="setModel('hf-schnell', this)">
+            <span class="model-badge">FREE</span>
+            <svg class="model-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M21.18 8.02c-1-2.3-2.85-4.17-5.16-5.18"/></svg>
+            <span class="model-label">SEEDREAM</span>
+          </button>
+        </div>
+
+        <!-- Output Settings Pill (Resolution & Aspect Ratio) -->
+        <div class="block" style="gap: 6px;">
+          <button type="button" class="config-bar" onclick="toggleConfigDrawer()" aria-expanded="false" id="configBarBtn">
+            <span class="config-bar-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+              <span>ការកំណត់</span>
+            </span>
+            <span class="config-bar-val">
+              <span id="configSummary">2K · ដើម</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+
+          <div class="config-drawer" id="configDrawer">
+            <div>
+              <div class="mini-label">កម្រិតភាពច្បាស់ (Resolution)</div>
+              <div class="seg-row">
+                <button type="button" class="seg-pill" onclick="setResolution('1K', this)">1K</button>
+                <button type="button" class="seg-pill active" onclick="setResolution('2K', this)">2K</button>
+                <button type="button" class="seg-pill" onclick="setResolution('4K', this)">4K</button>
+              </div>
+            </div>
+            <div>
+              <div class="mini-label">សមាមាត្ររូបភាព (Aspect Ratio)</div>
+              <div class="seg-row-4">
+                <button type="button" class="seg-pill active" onclick="setRatio('ដើម', this)">ដើម</button>
+                <button type="button" class="seg-pill" onclick="setRatio('16:9', this)">16:9</button>
+                <button type="button" class="seg-pill" onclick="setRatio('4:3', this)">4:3</button>
+                <button type="button" class="seg-pill" onclick="setRatio('1:1', this)">1:1</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Base Image Upload -->
+        <div class="block">
+          <div class="block-header">
+            <span class="block-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>រូបភាពមូលដ្ឋាន</span>
+            </span>
+            <button type="button" class="block-link" onclick="loadSampleModel()">សាកល្បងគំរូ</button>
           </div>
 
-          <button type="button" class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-            <div class="upload-zone-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-            </div>
-            <div class="upload-zone-title">ទម្លាក់រូប ឬចុច Upload</div>
-            <div class="upload-zone-sub">SketchUp, 3ds Max, Blender, CAD</div>
+          <button type="button" class="upload-box" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="upload-box-title">ជ្រើសរើសរូបភាព</span>
+            <span class="upload-box-sub">SketchUp, 3ds Max, Blender, CAD</span>
           </button>
           <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFileUpload(event)">
 
           <div class="upload-preview" id="uploadPreviewBox">
-            <img id="uploadPreviewThumb" src="" alt="ប្លង់ 3D ដែលបានផ្ទុក">
-            <div class="upload-preview-actions">
-              <button type="button" class="mini-glass-btn" onclick="document.getElementById('fileInput').click()">ប្តូររូប</button>
-              <button type="button" class="mini-glass-btn danger" onclick="clearUploadedImage(event)">ដកចេញ</button>
+            <img id="uploadPreviewThumb" src="" alt="រូបភាព 3D ដែលបានផ្ទុក">
+            <div class="preview-actions">
+              <button type="button" class="glass-mini-btn" onclick="document.getElementById('fileInput').click()">ប្តូរ</button>
+              <button type="button" class="glass-mini-btn danger" onclick="clearUploadedImage(event)">ដកចេញ</button>
             </div>
           </div>
-        </section>
+        </div>
 
-        <!-- 2. Selected Architectural Style -->
-        <section class="panel-section">
-          <div class="panel-label-row">
-            <h2 class="panel-label">ស្ទីលស្ថាបត្យកម្ម</h2>
-            <button class="text-action-btn" onclick="openLibraryAndSearch()">រុករកទាំងអស់ (38)</button>
+        <!-- Custom Prompt -->
+        <div class="block">
+          <div class="block-header">
+            <label for="promptInput" class="block-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>ការណែនាំបន្ថែម</span>
+            </label>
+          </div>
+          <textarea id="promptInput" class="prompt-input" placeholder="ឧ. បន្ថែមអ័ព្ទ, ពន្លឺស្រទន់, ផ្លាស់ប្តូរសម្ភារៈ, អាងហែលទឹក..."></textarea>
+          <div class="tag-strip">
+            <button type="button" class="tag-chip" onclick="appendPrompt('អាងហែលទឹកប្រណិត (Luxury swimming pool)')">+ អាងហែលទឹក</button>
+            <button type="button" class="tag-chip" onclick="appendPrompt('សួនច្បារដើមត្នោត (Tropical garden)')">+ សួនច្បារ</button>
+            <button type="button" class="tag-chip" onclick="appendPrompt('ភ្លើង LED កក់ក្តៅ (Warm architectural lights)')">+ ភ្លើង LED</button>
+            <button type="button" class="tag-chip" onclick="appendPrompt('កញ្ចក់ថ្លាឆ្លុះ (Reflective glass)')">+ កញ្ចក់ឆ្លុះ</button>
+          </div>
+        </div>
+
+        <!-- Compact PRESET Strip + BROWSE ALL Modal Trigger -->
+        <div class="block">
+          <div class="block-header">
+            <span class="block-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>PRESET</span>
+            </span>
+            <button type="button" class="block-link" onclick="openGalleryModal()">BROWSE ALL</button>
           </div>
 
-          <button type="button" class="selected-style-card" onclick="openLibraryAndSearch()" aria-label="ផ្លាស់ប្តូរស្ទីលស្ថាបត្យកម្ម">
-            <img id="activePresetThumb" src="./assets/presets/base_3d.webp" alt="">
-            <div class="selected-style-scrim">
-              <div id="activePresetTitle" class="selected-style-title">Sketchup ទៅជារូបភាពដូចពិត</div>
-              <div id="activePresetDesc" class="selected-style-desc">បំប្លែងម៉ូដែល 3D ឱ្យទៅជារូបភាព Render ដូចពិតៗ</div>
-            </div>
-          </button>
-        </section>
-
-        <!-- 3. Lighting & Atmosphere -->
-        <section class="panel-section">
-          <div class="panel-label-row">
-            <h2 class="panel-label">ពន្លឺ និងបរិយាកាស</h2>
+          <div class="mini-preset-grid" id="miniPresetGrid">
+            <!-- Populated dynamically: None/Custom + active/top 3 presets -->
           </div>
-          <div class="chip-grid-3" role="group" aria-label="ជម្រើសពន្លឺ">
-            <button type="button" class="ctrl-chip active" aria-pressed="true" onclick="setLighting('soft_daylight', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-              <span>ថ្ងៃត្រង់</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('golden_hour', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4m-7 6H3m18 0h-2M5.6 5.6l1.4 1.4m11.4-1.4-1.4 1.4"/><path d="M8 16a4 4 0 0 1 8 0"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-              <span>ព្រឹកព្រលឹម</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('cinematic_overcast', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              <span>រសៀល</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('night_illumination', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-              <span>យប់ប្រណិត</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('neon_twilight', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6m-8-6v6m4-4v6"/></svg>
-              <span>ភ្លៀងស្រាល</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('studio_soft', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6m-5 4h4"/></svg>
-              <span>ស្ទូឌីយោ</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- 4. Camera Perspective -->
-        <section class="panel-section">
-          <div class="panel-label-row">
-            <h2 class="panel-label">មុំកាមេរ៉ា (Camera)</h2>
-          </div>
-          <div class="chip-grid-2" role="group" aria-label="ជម្រើសមុំកាមេរ៉ា">
-            <button type="button" class="ctrl-chip active" aria-pressed="true" onclick="setCamera('eye_level', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span>កម្រិតភ្នែក</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('perspective_left', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
-              <span>មុំ 3/4 ឆ្វេង</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('perspective_right', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg>
-              <span>មុំ 3/4 ស្តាំ</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('birds_eye', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
-              <span>បក្សីហើរ 45°</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('top_down', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-              <span>ប្លង់ពីលើ</span>
-            </button>
-            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('isometric', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              <span>3D Isometric</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- 5. Custom Prompt -->
-        <section class="panel-section">
-          <div class="panel-label-row">
-            <label for="promptInput" class="panel-label">ការណែនាំបន្ថែម (Prompt)</label>
-          </div>
-          <textarea id="promptInput" class="prompt-textarea" placeholder="ឧ. បន្ថែមអាងហែលទឹក, សួនច្បារដើមត្នោត, ភ្លើង LED កក់ក្តៅ, កញ្ចក់ឆ្លុះ..."></textarea>
-          <div class="quick-tags">
-            <button type="button" class="quick-tag" onclick="appendPrompt('អាងហែលទឹកប្រណិត (Luxury swimming pool)')">+ អាងហែលទឹក</button>
-            <button type="button" class="quick-tag" onclick="appendPrompt('ដើមត្នោត និងសួនច្បារបៃតង (Tropical palm landscaping)')">+ ដើមត្នោត</button>
-            <button type="button" class="quick-tag" onclick="appendPrompt('ភ្លើង LED កក់ក្តៅ (Warm interior architectural lights)')">+ ភ្លើងកក់ក្តៅ</button>
-            <button type="button" class="quick-tag" onclick="appendPrompt('កញ្ចក់ថ្លាឆ្លុះ (Clear reflective architectural glass)')">+ កញ្ចក់ថ្លា</button>
-            <button type="button" class="quick-tag" onclick="appendPrompt('ផ្លូវកៅស៊ូទំនើប និងឡានប្រណិត (Clean driveway with luxury car)')">+ ឡានប្រណិត</button>
-          </div>
-        </section>
+        </div>
 
       </div>
 
-      <!-- Sticky Bottom Render Button -->
-      <div class="inspector-footer">
+      <!-- Sticky Bottom Generate CTA -->
+      <div class="panel-footer">
         <button id="renderBtn" type="button" class="render-cta" onclick="executeRender()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
           </svg>
           <span>ចាប់ផ្ដើម Render</span>
-          <span class="kbd-hint" aria-hidden="true">Ctrl+↵</span>
+          <span class="kbd-chip" aria-hidden="true">Ctrl+↵</span>
         </button>
       </div>
     </aside>
 
-    <!-- Center Viewport Stage -->
+    <!-- ========================================================
+         CENTER GIANT OPEN CANVAS (~65% Viewport)
+         ======================================================== -->
     <section class="stage" id="stageArea" aria-label="ផ្ទាំងបង្ហាញរូបភាពស្ថាបត្យកម្ម">
 
-      <!-- Floating Top View Controls -->
-      <div class="stage-toolbar" id="stageToolbar" role="toolbar" aria-label="ការគ្រប់គ្រងរូបភាព">
+      <!-- Re-open Collapsed Side Panels -->
+      <button type="button" class="reopen-pill left" id="reopenLeftBtn" onclick="toggleDesktopPanel('left')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>ឧបករណ៍</span>
+      </button>
+      <button type="button" class="reopen-pill right" id="reopenRightBtn" onclick="toggleDesktopPanel('right')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41"/></svg>
+        <span>ពន្លឺ & កាមេរ៉ា</span>
+      </button>
+
+      <!-- Floating Top Toolbar -->
+      <div class="stage-toolbar" id="stageToolbar" role="toolbar" aria-label="ឧបករណ៍មើលរូបភាព">
         <button type="button" class="stage-tool-btn active" id="viewSplitBtn" onclick="setViewMode('split')">ប្រៀបធៀប</button>
         <button type="button" class="stage-tool-btn" id="viewAfterBtn" onclick="setViewMode('after')">រូប Render</button>
         <button type="button" class="stage-tool-btn" id="viewBeforeBtn" onclick="setViewMode('before')">ប្លង់ 3D</button>
-        <div class="stage-tool-sep" aria-hidden="true"></div>
+        <div class="tool-sep" aria-hidden="true"></div>
+        <button type="button" class="stage-tool-btn" onclick="openGalleryModal()">ប្តូរស្ទីល</button>
         <button type="button" class="stage-tool-btn download" onclick="downloadRender()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>ទាញយក 8K</span>
         </button>
       </div>
 
-      <!-- Canvas Frame -->
-      <div class="stage-frame" id="stageFrame">
-
+      <div class="stage-center">
         <!-- Empty State -->
-        <div class="empty-state" id="stageEmptyState">
-          <div class="empty-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 21h18"/>
-              <path d="M5 21V7l7-4 7 4v14"/>
-              <path d="M9 21v-6h6v6"/>
-              <path d="M9 10h.01M15 10h.01"/>
-            </svg>
+        <div class="empty-stage" id="stageEmptyState">
+          <div class="empty-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           </div>
-          <h1 class="empty-title">ផ្ទុកប្លង់ 3D ឬ SketchUp ដើម្បីចាប់ផ្ដើម</h1>
-          <p class="empty-desc">
-            ទាញទម្លាក់រូបភាព ឬ Screenshot ពី SketchUp ចូលផ្ទាំងនេះ ដើម្បីបំប្លែងទៅជារូបភាពស្ថាបត្យកម្មកម្រិត 8K UHD ដូចពិតប្រាកដ។
-          </p>
+          <h1 class="empty-title">បញ្ចូលរូបភាពដើម្បីចាប់ផ្ដើម</h1>
+          <p class="empty-sub">រូបភាពស្ថាបត្យកម្មរបស់អ្នកនឹងបង្ហាញនៅទីនេះពេលដំណើរការរួច</p>
           <div class="empty-actions">
-            <button type="button" class="btn-primary-sm" onclick="document.getElementById('fileInput').click()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span>ជ្រើសរើសរូប 3D</span>
+            <button type="button" class="btn-outline-pill" onclick="document.getElementById('fileInput').click()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>CLICK OR DROP IMAGE</span>
             </button>
-            <button type="button" class="btn-secondary-sm" onclick="loadSampleModel()">
+            <button type="button" class="btn-amber-pill" onclick="loadSampleModel()">
               <span>សាកល្បងវីឡាគំរូ</span>
             </button>
           </div>
         </div>
 
-        <!-- Pixel-Perfect Before/After Comparator -->
+        <!-- Before/After Interactive Comparator -->
         <div class="comparator" id="comparatorWrapper" style="--split: 50%;">
           <img id="comparatorBeforeImg" class="comparator-base" src="" alt="ប្លង់ 3D ដើម">
           <img id="comparatorAfterImg" class="comparator-after-img" src="" alt="រូបភាព Render ស្ថាបត្យកម្ម">
 
-          <span class="comparator-badge after" id="tagAfter">SAL AI RENDER</span>
-          <span class="comparator-badge before" id="tagBefore">3D MODEL</span>
+          <span class="comp-tag after" id="tagAfter">SAL AI RENDER</span>
+          <span class="comp-tag before" id="tagBefore">3D MODEL</span>
 
-          <div class="comparator-divider" id="comparatorHandle">
-            <div class="comparator-knob" role="slider" tabindex="0" aria-label="រំកិលដើម្បីប្រៀបធៀបមុន និងក្រោយ Render" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="8 7 3 12 8 17"></polyline>
-                <polyline points="16 7 21 12 16 17"></polyline>
-              </svg>
+          <div class="comp-divider" id="comparatorHandle">
+            <div class="comp-knob" role="slider" tabindex="0" aria-label="រំកិលប្រៀបធៀបមុន និងក្រោយ Render" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg>
             </div>
           </div>
         </div>
+      </div>
 
+      <!-- Bottom Render History Strip -->
+      <div class="history-dock" id="historyDock" aria-label="ប្រវត្តិរូបភាព Render">
+        <span class="history-label">ប្រវត្តិ Render:</span>
       </div>
 
       <!-- Rendering Progress Overlay -->
       <div class="render-overlay" id="progressOverlay" role="status" aria-busy="true">
         <div class="render-card">
-          <div class="render-headline" id="progressText">កំពុងវិភាគធរណីមាត្រ និង Perspective 3D...</div>
-          <div class="render-bar-track">
-            <div class="render-bar-fill"></div>
-          </div>
+          <div style="font-size:0.88rem; font-weight:700;" id="progressText">កំពុងវិភាគធរណីមាត្រ និង Perspective 3D...</div>
+          <div class="render-track"><div class="render-fill"></div></div>
           <div class="render-steps">
-            <div class="render-step active" id="step1">
-              <span class="render-step-dot"></span>
-              <span>វិភាគធរណីមាត្រ និង Perspective 3D</span>
-            </div>
-            <div class="render-step" id="step2">
-              <span class="render-step-dot"></span>
-              <span>បំពាក់សម្ភារៈ រុក្ខជាតិ និងទេសភាព</span>
-            </div>
-            <div class="render-step" id="step3">
-              <span class="render-step-dot"></span>
-              <span>គណនាពន្លឺធម្មជាតិ និង Reflection</span>
-            </div>
-            <div class="render-step" id="step4">
-              <span class="render-step-dot"></span>
-              <span>បញ្ចប់រូបភាពស្ថាបត្យកម្ម 8K UHD</span>
-            </div>
+            <div class="render-step active" id="step1"><span class="step-dot"></span><span>វិភាគធរណីមាត្រ និង Perspective 3D</span></div>
+            <div class="render-step" id="step2"><span class="step-dot"></span><span>បំពាក់សម្ភារៈ ដើមឈើ និងបរិស្ថាន</span></div>
+            <div class="render-step" id="step3"><span class="step-dot"></span><span>គណនាផ្លូវព្រះអាទិត្យ និងអាកាសធាតុ</span></div>
+            <div class="render-step" id="step4"><span class="step-dot"></span><span>បញ្ចប់រូបភាពស្ថាបត្យកម្ម 8K UHD</span></div>
           </div>
         </div>
       </div>
 
     </section>
 
-    <!-- Right Collapsible Style Library -->
-    <aside class="library-rail" id="libraryRail" aria-label="បណ្ណាល័យស្ទីលស្ថាបត្យកម្ម">
-      <div class="library-header">
-        <div class="library-title-row">
-          <div class="library-title">
-            <span>បណ្ណាល័យស្ទីល</span>
-            <span class="count-pill" id="presetsCountBadge">38</span>
+    <!-- ========================================================
+         RIGHT FLOATING PANEL: ពន្លឺ, ផ្លូវព្រះអាទិត្យ & កាមេរ៉ា
+         ======================================================== -->
+    <aside class="floating-panel" id="rightPanel" aria-label="ការកំណត់បរិស្ថាន ពន្លឺ និងកាមេរ៉ា">
+      <div class="panel-head">
+        <div class="panel-head-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"/></svg>
+          <span>ពន្លឺ & កាមេរ៉ា</span>
+        </div>
+        <button type="button" class="panel-collapse-btn" onclick="toggleDesktopPanel('right')" aria-label="បង្រួមផ្ទាំងស្ដាំ" title="បង្រួម">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="panel-scroll">
+
+        <!-- Camera Control (Sombok AI Toggle Style) -->
+        <div class="block">
+          <div class="block-header">
+            <span class="block-title">គ្រប់គ្រងកាមេរ៉ា</span>
           </div>
-          <button type="button" class="nav-icon-btn" onclick="toggleLibrary()" aria-label="បិទបណ្ណាល័យស្ទីល" title="បិទ">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+          <div class="cam-toggle-row" role="group" aria-label="របៀបកាមេរ៉ា">
+            <button type="button" class="cam-mode-btn active" id="camOffBtn" onclick="toggleCameraControl(false)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+              <span>រក្សាមុំដើម</span>
+            </button>
+            <button type="button" class="cam-mode-btn" id="camOnBtn" onclick="toggleCameraControl(true)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span>ប្តូរមុំកាមេរ៉ា</span>
+            </button>
+          </div>
+
+          <div class="camera-subgrid" id="cameraSubgrid">
+            <button type="button" class="opt-pill active" onclick="setCamera('eye_level', this)">កម្រិតភ្នែក</button>
+            <button type="button" class="opt-pill" onclick="setCamera('perspective_left', this)">មុំ 3/4 ឆ្វេង</button>
+            <button type="button" class="opt-pill" onclick="setCamera('perspective_right', this)">មុំ 3/4 ស្តាំ</button>
+            <button type="button" class="opt-pill" onclick="setCamera('birds_eye', this)">បក្សីហើរ 45°</button>
+            <button type="button" class="opt-pill" onclick="setCamera('top_down', this)">ប្លង់ពីលើ</button>
+            <button type="button" class="opt-pill" onclick="setCamera('isometric', this)">3D Isometric</button>
+          </div>
         </div>
 
-        <div class="search-field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="presetSearchInput" class="search-input" aria-label="ស្វែងរកស្ទីល" placeholder="ស្វែងរកស្ទីល (វីឡា, ផ្ទះល្វែង, ប្លង់មេ...)" oninput="filterPresets()">
-        </div>
-      </div>
+        <!-- Environment + Interactive 3D Sun Dome Card (Signature Sombok AI!) -->
+        <div class="env-card">
+          <div class="env-card-head">
+            <div class="env-badge-title">
+              <span class="env-icon-pill" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"/></svg>
+              </span>
+              <span>បរិស្ថាន</span>
+            </div>
+            <span class="sun-time-readout" id="sunTimeReadout">11:30 · ថ្ងៃត្រង់</span>
+          </div>
 
-      <div class="category-bar" id="categoryTabs" role="tablist" aria-label="ប្រភេទស្ទីល">
-        <button type="button" class="cat-btn active" role="tab" aria-selected="true" onclick="setPresetCategory('all', this)">ទាំងអស់</button>
-        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('villa', this)">វីឡាប្រណិត</button>
-        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('shophouse', this)">ផ្ទះអាជីវកម្ម</button>
-        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('interior', this)">ផ្ទៃក្នុង</button>
-        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('masterplan', this)">ប្លង់មេ</button>
-        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('diagram', this)">ដ្យាក្រាម 3D</button>
-        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('atmosphere', this)">បរិយាកាស</button>
-        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('exterior', this)">ទូទៅ</button>
-      </div>
+          <!-- Interactive SVG Sun Dome -->
+          <div>
+            <div class="sub-label">ពេលវេលា (Sun Arc)</div>
+            <div class="sun-dome-wrap" id="sunDome" role="slider" tabindex="0" aria-label="អូសដើម្បីកំណត់ទីតាំងព្រះអាទិត្យ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
+              <svg class="sun-dome-svg" viewBox="0 0 220 96">
+                <defs>
+                  <radialGradient id="domeGlow" cx="50%" cy="100%" r="75%">
+                    <stop offset="0%" stop-color="#f5a623" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity="1"/>
+                    <stop offset="50%" stop-color="#f5a623" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Sky Dome Fill -->
+                <path d="M 22 76 A 88 64 0 0 1 198 76 Z" fill="url(#domeGlow)"/>
+                <!-- Ground Horizon Ellipse -->
+                <ellipse cx="110" cy="76" rx="88" ry="13" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                <!-- Outer Dome Arc -->
+                <path d="M 22 76 A 88 64 0 0 1 198 76" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+                <!-- Solar Track Dashed Arc -->
+                <path d="M 22 76 A 88 54 0 0 1 198 76" fill="none" stroke="rgba(245,166,35,0.45)" stroke-width="1.3" stroke-dasharray="3 4"/>
+                <!-- Horizon Labels -->
+                <text x="20" y="92" fill="#64718d" font-size="8.5" font-family="JetBrains Mono">06:00</text>
+                <text x="110" y="79" text-anchor="middle" fill="#98a4be" font-size="8.5" id="domeCenterLabel">ថ្ងៃត្រង់</text>
+                <text x="172" y="92" fill="#64718d" font-size="8.5" font-family="JetBrains Mono">19:00</text>
+                <!-- Dynamic Ray Line -->
+                <line id="sunRay" x1="110" y1="76" x2="96" y2="23" stroke="rgba(245,166,35,0.28)" stroke-width="1" stroke-dasharray="2 3"/>
+                <!-- Sun Orb -->
+                <g id="sunOrbGroup" transform="translate(96, 23)">
+                  <circle r="15" fill="url(#sunHalo)"/>
+                  <circle r="6.5" fill="#fef08a" stroke="#f5a623" stroke-width="1.5"/>
+                </g>
+              </svg>
+              <div class="sun-dome-hint">អូសលើដូមដើម្បីបង្វិលពន្លឺព្រះអាទិត្យ</div>
+            </div>
+          </div>
 
-      <div class="presets-scroll">
-        <div class="presets-grid" id="presetsGrid">
-          <!-- Populated from ./api/presets or ./data/presets.json -->
+          <!-- Time of Day Quick Pills -->
+          <div class="pill-grid-2" id="timePills">
+            <button type="button" class="opt-pill" onclick="setTimePreset('none', 50, 'គ្មាន', this)">គ្មាន</button>
+            <button type="button" class="opt-pill" onclick="setTimePreset('golden_hour', 16, 'ព្រឹកព្រលឹម', this)">ព្រឹកព្រលឹម</button>
+            <button type="button" class="opt-pill active" onclick="setTimePreset('soft_daylight', 45, 'ថ្ងៃត្រង់', this)">ថ្ងៃត្រង់</button>
+            <button type="button" class="opt-pill" onclick="setTimePreset('sunset_warm', 80, 'រសៀល', this)">រសៀល</button>
+            <button type="button" class="opt-pill" onclick="setTimePreset('blue_hour', 92, 'ម៉ោងខៀវ', this)">ម៉ោងខៀវ</button>
+            <button type="button" class="opt-pill" onclick="setTimePreset('night_illumination', 99, 'យប់ប្រណិត', this)">យប់ប្រណិត</button>
+          </div>
+
+          <!-- Weather Section -->
+          <div class="block" style="gap: 7px;">
+            <div class="sub-label">អាកាសធាតុ</div>
+            <div class="pill-grid-2" id="weatherPills">
+              <button type="button" class="opt-pill active" onclick="setWeather('none', this)">គ្មាន</button>
+              <button type="button" class="opt-pill" onclick="setWeather('clear_sky', this)">ស្រឡះល្អ</button>
+              <button type="button" class="opt-pill" onclick="setWeather('after_rain', this)">ក្រោយមេឃភ្លៀង</button>
+              <button type="button" class="opt-pill" onclick="setWeather('partly_cloudy', this)">មានពពកខ្លះ</button>
+              <button type="button" class="opt-pill" onclick="setWeather('morning_mist', this)">អ័ព្ទស្រាល</button>
+              <button type="button" class="opt-pill" onclick="setWeather('light_rain', this)">ភ្លៀងស្រាល</button>
+            </div>
+          </div>
         </div>
+
+        <!-- Scene Elements (People, Vehicles, Greenery) -->
+        <div class="block">
+          <div class="block-header">
+            <span class="block-title">ធាតុបន្ថែមក្នុងទិដ្ឋភាព</span>
+          </div>
+
+          <div class="scene-row">
+            <span class="scene-row-label">មនុស្ស (People)</span>
+            <div class="mini-seg">
+              <button type="button" class="active" onclick="setSceneOpt('people', 'none', this)">គ្មាន</button>
+              <button type="button" onclick="setSceneOpt('people', 'few', this)">តិច</button>
+              <button type="button" onclick="setSceneOpt('people', 'lively', this)">ច្រើន</button>
+            </div>
+          </div>
+
+          <div class="scene-row">
+            <span class="scene-row-label">រថយន្ត (Vehicles)</span>
+            <div class="mini-seg">
+              <button type="button" class="active" onclick="setSceneOpt('cars', 'none', this)">បិទ</button>
+              <button type="button" onclick="setSceneOpt('cars', 'luxury', this)">បើក</button>
+            </div>
+          </div>
+
+          <div class="scene-row">
+            <span class="scene-row-label">ដើមឈើ & សួន</span>
+            <div class="mini-seg">
+              <button type="button" class="active" onclick="setSceneOpt('greenery', 'auto', this)">ស្វ័យប្រវត្តិ</button>
+              <button type="button" onclick="setSceneOpt('greenery', 'lush', this)">ក្រាស់</button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </aside>
 
   </main>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="closeSettingsModal(event)">
-    <div class="modal-dialog" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <h2 class="modal-title" id="settingsTitle">ការកំណត់ម៉ាស៊ីន AI (API Engines)</h2>
-        <button type="button" class="nav-icon-btn" onclick="closeSettingsModal()" aria-label="បិទផ្ទាំងការកំណត់">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+  <!-- ========================================================
+       5-COLUMN PRESET GALLERY MODAL (វិចិត្រសាលគំរូ — Sombok AI Standard)
+       ======================================================== -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" onclick="closeGalleryModal(event)">
+    <div class="gallery-modal" onclick="event.stopPropagation()">
+      <div class="gallery-modal-head">
+        <div class="gallery-title-bar">
+          <div class="gallery-title-group">
+            <div class="gallery-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <div>
+              <h2 class="gallery-h2" id="galleryModalTitle">វិចិត្រសាលគំរូ</h2>
+              <p class="gallery-sub" id="galleryModalCount">39 រចនាប័ទ្មរូបភាពស្ថាបត្យកម្មអាជីព</p>
+            </div>
+          </div>
+          <button type="button" class="nav-btn" onclick="closeGalleryModal()" aria-label="បិទវិចិត្រសាល">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="presetSearchInput" class="search-input" placeholder="ស្វែងរកគំរូ (ឧ. វីឡា, ទំនើប, ផ្ទៃក្នុង...)" oninput="filterPresets()">
+          </div>
+
+          <div class="cat-pills" role="tablist" aria-label="ប្រភេទគំរូ">
+            <button type="button" class="cat-btn active" role="tab" aria-selected="true" onclick="setPresetCategory('all', this)">ទាំងអស់</button>
+            <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('villa', this)">វីឡាប្រណិត</button>
+            <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('shophouse', this)">ផ្ទះអាជីវកម្ម</button>
+            <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('interior', this)">ផ្ទៃក្នុង</button>
+            <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('masterplan', this)">ប្លង់មេ</button>
+            <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('diagram', this)">ដ្យាក្រាម 3D</button>
+            <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('atmosphere', this)">បរិយាកាស</button>
+            <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('exterior', this)">ទូទៅ</button>
+          </div>
+        </div>
       </div>
 
-      <div class="modal-body">
+      <div class="gallery-scroll">
+        <div class="gallery-grid-5" id="galleryGrid">
+          <!-- Populated dynamically with Custom + 38 Presets -->
+        </div>
+      </div>
+
+      <div class="gallery-modal-foot">
+        <span>ជ្រើសរើសគំរូដើម្បីអនុវត្ត DNA ស្ថាបត្យកម្មរបស់វា</span>
+        <button type="button" class="btn-outline-pill" onclick="closeGalleryModal()">បិទ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="closeSettingsModal(event)">
+    <div class="settings-dialog" onclick="event.stopPropagation()">
+      <div class="settings-head">
+        <h2 style="font-size:0.94rem; font-weight:700;" id="settingsTitle">ការកំណត់ម៉ាស៊ីន AI (API Keys)</h2>
+        <button type="button" class="nav-btn" onclick="closeSettingsModal()" aria-label="បិទ">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="settings-body">
         <div class="field">
           <label class="field-label" for="falKeyInput">FAL.AI Key (Native Architecture Engine)</label>
           <input type="password" id="falKeyInput" class="field-input" placeholder="xxxx-xxxx:yyyy">
-          <p class="field-hint">
-            ម៉ាស៊ីន Render ស្ថាបត្យកម្មល្បឿនលឿនដូច Sombok AI — យក Key នៅ <a href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener noreferrer">fal.ai/dashboard/keys</a>
-          </p>
+          <p class="field-hint">ម៉ាស៊ីន Render ស្ថាបត្យកម្មល្បឿនលឿនដូច Sombok AI — <a href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener noreferrer">fal.ai/dashboard/keys</a></p>
         </div>
-
         <div class="field">
-          <label class="field-label" for="hfTokenInput">Hugging Face Access Token (Free Engine)</label>
+          <label class="field-label" for="hfTokenInput">Hugging Face Access Token (Free)</label>
           <input type="password" id="hfTokenInput" class="field-input" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxx">
-          <p class="field-hint">
-            ប្រើ FLUX.1 Schnell ដោយឥតគិតថ្លៃ — យក Token នៅ <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer">huggingface.co/settings/tokens</a>
-          </p>
+          <p class="field-hint">ប្រើ FLUX.1 Schnell ដោយឥតគិតថ្លៃ — <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer">huggingface.co/settings/tokens</a></p>
         </div>
-
         <div class="field">
           <label class="field-label" for="geminiKeyInput">Google Gemini API Key</label>
           <input type="password" id="geminiKeyInput" class="field-input" placeholder="AIzaSyxxxxxxxxxxxxxxxxxxxxxx">
-          <p class="field-hint">
-            យក API Key នៅ <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (ត្រូវការ Billing សម្រាប់រូបភាព)
-          </p>
+          <p class="field-hint">យក API Key នៅ <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></p>
         </div>
       </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary-sm" onclick="closeSettingsModal()">បិទ</button>
-        <button type="button" class="btn-primary-sm" onclick="saveApiKeys()">រក្សាទុក & ភ្ជាប់</button>
+      <div class="settings-foot">
+        <button type="button" class="btn-outline-pill" onclick="closeSettingsModal()">បិទ</button>
+        <button type="button" class="btn-amber-pill" onclick="saveApiKeys()">រក្សាទុក & ភ្ជាប់</button>
       </div>
     </div>
   </div>
@@ -2087,16 +2582,24 @@
   <script>
     const appState = {
       allPresets: [],
-      activePreset: null,
+      activePreset: null, // null means Custom / None
       activeCategory: 'all',
-      activeLighting: 'soft_daylight',
+      activeModel: 'flux-arch',
+      renderTier: 'cloud',
+      resolution: '2K',
+      ratio: 'ដើម',
+      cameraEnabled: false,
       activeCamera: 'eye_level',
+      activeLighting: 'soft_daylight',
+      sunPercent: 45,
+      activeWeather: 'none',
+      scene: { people: 'none', cars: 'none', greenery: 'auto' },
       sourceImageB64: null,
       renderedImageB64: null,
+      history: [],
       isRendering: false,
       sliderPos: 50,
-      activeViewMode: 'split',
-      libraryOpen: window.innerWidth > 1120
+      activeViewMode: 'split'
     };
 
     function resolvePath(url) {
@@ -2105,52 +2608,42 @@
       return url.replace(/^\/+/, './');
     }
 
-    // Toast notification (non-blocking)
-    function showToast(message, type = 'info') {
+    function showToast(msg, type = 'info') {
       const region = document.getElementById('toastRegion');
-      const toast = document.createElement('div');
-      toast.className = `toast ${type}`;
-      toast.innerHTML = `
-        <span class="toast-msg">${message}</span>
-        <button type="button" class="toast-close" aria-label="បិទ" onclick="this.parentElement.remove()">✕</button>
-      `;
-      region.appendChild(toast);
-      setTimeout(() => {
-        if (toast.parentElement) toast.remove();
-      }, 4500);
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.innerHTML = `<span class="toast-msg">${msg}</span><button type="button" class="toast-close" aria-label="បិទ" onclick="this.parentElement.remove()">✕</button>`;
+      region.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 4200);
     }
 
-    // Initialization
     document.addEventListener('DOMContentLoaded', async () => {
-      syncLibraryLayout();
       await loadPresets();
       await checkConfig();
       initComparator();
+      initSunDome();
       initDragAndDrop();
       initKeyboardShortcuts();
 
-      // Optional preview mode via URL query (?demo=split)
-      if (new URLSearchParams(window.location.search).get('demo') === 'split') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === 'split') {
         setSourceImage('./latest_user_sketch.png');
         const demoAfter = appState.allPresets[3]?.preview || './assets/presets/mansion.webp';
         appState.renderedImageB64 = demoAfter;
         document.getElementById('comparatorAfterImg').src = demoAfter;
+        addHistoryItem(demoAfter, appState.allPresets[3]?.title_kh || 'Mansion Render');
         setViewMode('split');
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 1120) {
-        document.getElementById('drawerScrim').classList.remove('open');
-        document.getElementById('inspectorRail').classList.remove('mobile-open');
+      } else if (params.get('demo') === 'gallery') {
+        openGalleryModal();
       }
     });
 
     function initKeyboardShortcuts() {
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          closeGalleryModal();
           closeSettingsModal();
-          closeMobileDrawers();
+          closeMobilePanels();
         }
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !appState.isRendering) {
           executeRender();
@@ -2158,70 +2651,164 @@
       });
     }
 
-    // Layout & Drawers
-    function syncLibraryLayout() {
-      const rail = document.getElementById('libraryRail');
-      const btn = document.getElementById('toggleLibraryBtn');
-      if (appState.libraryOpen) {
-        rail.classList.remove('collapsed');
-        btn.classList.add('active');
-        if (window.innerWidth <= 1120) {
-          document.getElementById('drawerScrim').classList.add('open');
-        }
-      } else {
-        rail.classList.add('collapsed');
-        btn.classList.remove('active');
-        if (!document.getElementById('inspectorRail').classList.contains('mobile-open')) {
-          document.getElementById('drawerScrim').classList.remove('open');
-        }
+    // Panel Collapsing & Mobile Drawers
+    function toggleDesktopPanel(side) {
+      if (window.innerWidth <= 860) {
+        closeMobilePanels();
+        return;
       }
+      const el = document.getElementById(side === 'left' ? 'leftPanel' : 'rightPanel');
+      const isCollapsed = el.classList.toggle('collapsed');
+      const pill = document.getElementById(side === 'left' ? 'reopenLeftBtn' : 'reopenRightBtn');
+      if (pill) pill.classList.toggle('visible', isCollapsed);
     }
 
-    function toggleLibrary() {
-      appState.libraryOpen = !appState.libraryOpen;
-      if (appState.libraryOpen && window.innerWidth <= 820) {
-        document.getElementById('inspectorRail').classList.remove('mobile-open');
-      }
-      syncLibraryLayout();
+    function toggleMobilePanel(side) {
+      const left = document.getElementById('leftPanel');
+      const right = document.getElementById('rightPanel');
+      const scrim = document.getElementById('drawerScrim');
+      const target = side === 'left' ? left : right;
+      const other = side === 'left' ? right : left;
+      other.classList.remove('mobile-open');
+      const open = target.classList.toggle('mobile-open');
+      scrim.classList.toggle('open', open);
     }
 
-    function toggleMobileInspector() {
-      const rail = document.getElementById('inspectorRail');
-      const isOpen = rail.classList.toggle('mobile-open');
-      if (isOpen) {
-        appState.libraryOpen = false;
-        syncLibraryLayout();
-        document.getElementById('drawerScrim').classList.add('open');
-      } else {
-        document.getElementById('drawerScrim').classList.remove('open');
-      }
-    }
-
-    function closeMobileDrawers() {
-      document.getElementById('inspectorRail').classList.remove('mobile-open');
-      if (window.innerWidth <= 1120) {
-        appState.libraryOpen = false;
-        syncLibraryLayout();
-      }
+    function closeMobilePanels() {
+      document.getElementById('leftPanel').classList.remove('mobile-open');
+      document.getElementById('rightPanel').classList.remove('mobile-open');
       document.getElementById('drawerScrim').classList.remove('open');
     }
 
-    function openLibraryAndSearch() {
-      if (!appState.libraryOpen) {
-        appState.libraryOpen = true;
-        if (window.innerWidth <= 820) {
-          document.getElementById('inspectorRail').classList.remove('mobile-open');
-        }
-        syncLibraryLayout();
-      }
-      setTimeout(() => {
-        const input = document.getElementById('presetSearchInput');
-        input.focus();
-        input.select();
-      }, 120);
+    // Left Controls
+    function setRenderTier(tier, btn) {
+      appState.renderTier = tier;
+      btn.parentElement.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
 
-    // Load Presets
+    function setModel(model, btn) {
+      appState.activeModel = model;
+      btn.parentElement.querySelectorAll('.model-card').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleConfigDrawer() {
+      const drawer = document.getElementById('configDrawer');
+      const btn = document.getElementById('configBarBtn');
+      const isOpen = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function setResolution(res, btn) {
+      appState.resolution = res;
+      btn.parentElement.querySelectorAll('.seg-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('configSummary').textContent = `${appState.resolution} · ${appState.ratio}`;
+    }
+
+    function setRatio(ratio, btn) {
+      appState.ratio = ratio;
+      btn.parentElement.querySelectorAll('.seg-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('configSummary').textContent = `${appState.resolution} · ${appState.ratio}`;
+    }
+
+    // Right Controls — Camera, Interactive Sun Dome, Weather, Scene
+    function toggleCameraControl(enable) {
+      appState.cameraEnabled = enable;
+      document.getElementById('camOffBtn').classList.toggle('active', !enable);
+      document.getElementById('camOnBtn').classList.toggle('active', enable);
+      document.getElementById('cameraSubgrid').classList.toggle('open', enable);
+    }
+
+    function setCamera(cam, btn) {
+      appState.activeCamera = cam;
+      btn.parentElement.querySelectorAll('.opt-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function initSunDome() {
+      const dome = document.getElementById('sunDome');
+      let dragging = false;
+
+      function updateFromPointer(clientX) {
+        const rect = dome.getBoundingClientRect();
+        const pct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
+        updateSunDomeVisual(pct);
+      }
+
+      dome.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        dome.setPointerCapture(e.pointerId);
+        updateFromPointer(e.clientX);
+      });
+      dome.addEventListener('pointermove', (e) => {
+        if (dragging) updateFromPointer(e.clientX);
+      });
+      dome.addEventListener('pointerup', () => dragging = false);
+      dome.addEventListener('pointercancel', () => dragging = false);
+
+      dome.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); updateSunDomeVisual(Math.max(2, appState.sunPercent - 6)); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); updateSunDomeVisual(Math.min(98, appState.sunPercent + 6)); }
+      });
+
+      updateSunDomeVisual(45);
+    }
+
+    function updateSunDomeVisual(percent, customLabel) {
+      appState.sunPercent = percent;
+      const angleRad = Math.PI * (1 - percent / 100);
+      const cx = 110, cy = 76, rx = 88, ry = 54;
+      const sx = cx + rx * Math.cos(angleRad);
+      const sy = cy - ry * Math.sin(angleRad);
+
+      const orb = document.getElementById('sunOrbGroup');
+      const ray = document.getElementById('sunRay');
+      orb.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      ray.setAttribute('x2', sx.toFixed(1));
+      ray.setAttribute('y2', sy.toFixed(1));
+
+      // Compute time string (06:00 -> 21:00)
+      const totalMins = Math.round(360 + (percent / 100) * 900);
+      const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const mm = String(Math.floor((totalMins % 60) / 15) * 15).padStart(2, '0');
+
+      let label = customLabel;
+      if (!label) {
+        if (percent < 24) { label = 'ព្រឹកព្រលឹម'; appState.activeLighting = 'golden_hour'; }
+        else if (percent < 65) { label = 'ថ្ងៃត្រង់'; appState.activeLighting = 'soft_daylight'; }
+        else if (percent < 85) { label = 'រសៀល'; appState.activeLighting = 'sunset_warm'; }
+        else if (percent < 95) { label = 'ម៉ោងខៀវ'; appState.activeLighting = 'blue_hour'; }
+        else { label = 'យប់ប្រណិត'; appState.activeLighting = 'night_illumination'; }
+      }
+
+      document.getElementById('sunTimeReadout').textContent = `${hh}:${mm} · ${label}`;
+      document.getElementById('domeCenterLabel').textContent = label;
+      document.getElementById('sunDome').setAttribute('aria-valuenow', String(Math.round(percent)));
+    }
+
+    function setTimePreset(lighting, pct, label, btn) {
+      appState.activeLighting = lighting;
+      document.querySelectorAll('#timePills .opt-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateSunDomeVisual(pct, label);
+    }
+
+    function setWeather(weather, btn) {
+      appState.activeWeather = weather;
+      document.querySelectorAll('#weatherPills .opt-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function setSceneOpt(key, val, btn) {
+      appState.scene[key] = val;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Presets Catalog (Left Compact Mini-Strip + Full 5-Column Gallery Modal)
     async function loadPresets() {
       try {
         let res;
@@ -2232,46 +2819,14 @@
           res = await fetch('./data/presets.json');
         }
         const data = await res.json();
-        appState.allPresets = data.map(p => ({
-          ...p,
-          preview: resolvePath(p.preview)
-        }));
-        renderPresetsGrid(appState.allPresets);
+        appState.allPresets = data.map(p => ({ ...p, preview: resolvePath(p.preview) }));
         if (appState.allPresets.length > 0) {
-          selectPreset(appState.allPresets[0].id, false);
+          appState.activePreset = appState.allPresets[0];
         }
+        renderMiniPresetStrip();
+        renderGalleryGrid(appState.allPresets);
       } catch (err) {
-        console.error('Failed to load presets:', err);
-        showToast('មិនអាចទាញយកបណ្ណាល័យស្ទីលបានទេ', 'error');
-      }
-    }
-
-    // Check API Engine Config
-    async function checkConfig() {
-      try {
-        const localGemini = localStorage.getItem('sal_gemini_key');
-        const localHf = localStorage.getItem('sal_hf_token');
-        const localFal = localStorage.getItem('sal_fal_key');
-
-        if (localGemini) document.getElementById('geminiKeyInput').value = localGemini;
-        if (localHf) document.getElementById('hfTokenInput').value = localHf;
-        if (localFal) document.getElementById('falKeyInput').value = localFal;
-
-        try {
-          const res = await fetch('./api/get_config');
-          if (res.ok) {
-            const cfg = await res.json();
-            const headerText = document.getElementById('headerEngineText');
-            if (cfg.active_engine) {
-              headerText.textContent = cfg.active_engine;
-            }
-            if (cfg.masked_hf_token && !localHf) document.getElementById('hfTokenInput').value = cfg.masked_hf_token;
-            if (cfg.masked_gemini_key && !localGemini) document.getElementById('geminiKeyInput').value = cfg.masked_gemini_key;
-            if (cfg.masked_fal_key && !localFal) document.getElementById('falKeyInput').value = cfg.masked_fal_key;
-          }
-        } catch {}
-      } catch (err) {
-        console.error('Config check error:', err);
+        console.error('Presets load error:', err);
       }
     }
 
@@ -2289,79 +2844,126 @@
       return map[cat] || 'ទូទៅ';
     }
 
-    // Render Presets Grid
-    function renderPresetsGrid(presets) {
-      const grid = document.getElementById('presetsGrid');
+    function renderMiniPresetStrip() {
+      const container = document.getElementById('miniPresetGrid');
+      container.innerHTML = '';
+
+      // Card 1: None / Custom (Exact Sombok AI behavior)
+      const noneCard = document.createElement('button');
+      noneCard.type = 'button';
+      noneCard.className = `mini-preset-card ${!appState.activePreset ? 'active' : ''}`;
+      noneCard.onclick = () => selectPreset(null);
+      noneCard.innerHTML = `
+        <div class="mini-preset-img-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span class="mini-preset-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        </div>
+        <span class="mini-preset-title">គ្មាន (កំណត់ខ្លួនឯង)</span>
+      `;
+      container.appendChild(noneCard);
+
+      // Show active preset (if not already in top 3) + top presets up to 4 total slots
+      const picks = [];
+      if (appState.activePreset) picks.push(appState.activePreset);
+      for (const p of appState.allPresets) {
+        if (picks.length >= 3) break;
+        if (!picks.some(x => x.id === p.id)) picks.push(p);
+      }
+
+      picks.forEach(p => {
+        const isActive = appState.activePreset && appState.activePreset.id === p.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `mini-preset-card ${isActive ? 'active' : ''}`;
+        btn.onclick = () => selectPreset(p.id);
+        btn.innerHTML = `
+          <div class="mini-preset-img-wrap">
+            <img src="${p.preview}" alt="" loading="lazy" onerror="this.src='./assets/presets/base_3d.webp'">
+            <span class="mini-preset-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </div>
+          <span class="mini-preset-title">${p.title_kh}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGalleryGrid(presets) {
+      const grid = document.getElementById('galleryGrid');
       grid.innerHTML = '';
 
-      if (!presets.length) {
-        grid.innerHTML = '<div class="presets-empty">រកមិនឃើញស្ទីលដែលត្រូវនឹងការស្វែងរកទេ</div>';
-        document.getElementById('presetsCountBadge').textContent = '0';
-        return;
+      // Include Custom/None card when viewing All without search
+      const q = document.getElementById('presetSearchInput').value.trim();
+      if (appState.activeCategory === 'all' && !q) {
+        const noneCard = document.createElement('button');
+        noneCard.type = 'button';
+        noneCard.className = `gallery-card ${!appState.activePreset ? 'active' : ''}`;
+        noneCard.onclick = () => { selectPreset(null); closeGalleryModal(); };
+        noneCard.innerHTML = `
+          <div class="gallery-thumb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="gallery-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </div>
+          <div class="gallery-card-body">
+            <span class="gallery-card-title">គ្មាន (កំណត់ដោយខ្លួនឯង)</span>
+          </div>
+        `;
+        grid.appendChild(noneCard);
       }
 
       presets.forEach(p => {
         const isActive = appState.activePreset && appState.activePreset.id === p.id;
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = `preset-card ${isActive ? 'active' : ''}`;
-        card.id = `preset-card-${p.id}`;
-        card.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        card.onclick = () => selectPreset(p.id, true);
-
+        card.className = `gallery-card ${isActive ? 'active' : ''}`;
+        card.title = p.desc_kh || p.title_kh;
+        card.onclick = () => { selectPreset(p.id); closeGalleryModal(); };
         card.innerHTML = `
-          <div class="preset-thumb-wrap">
-            <img class="preset-thumb" src="${p.preview}" alt="" loading="lazy" onerror="this.src='./assets/presets/base_3d.webp'">
-            <span class="preset-cat-badge">${getCategoryLabel(p.category)}</span>
-            <span class="preset-check" aria-hidden="true">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
+          <div class="gallery-thumb">
+            <img src="${p.preview}" alt="" loading="lazy" onerror="this.src='./assets/presets/base_3d.webp'">
+            <span class="gallery-cat-tag">${getCategoryLabel(p.category)}</span>
+            <span class="gallery-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
           </div>
-          <div class="preset-body">
-            <span class="preset-name">${p.title_kh}</span>
+          <div class="gallery-card-body">
+            <span class="gallery-card-title">${p.title_kh}</span>
           </div>
         `;
         grid.appendChild(card);
       });
 
-      document.getElementById('presetsCountBadge').textContent = String(presets.length);
+      const totalCount = presets.length + (appState.activeCategory === 'all' && !q ? 1 : 0);
+      document.getElementById('galleryModalCount').textContent = `${totalCount} រចនាប័ទ្មរូបភាពស្ថាបត្យកម្មអាជីព`;
     }
 
-    function selectPreset(presetId, fromUser = false) {
-      const found = appState.allPresets.find(p => p.id === presetId);
-      if (!found) return;
-
-      appState.activePreset = found;
-
-      document.querySelectorAll('.preset-card').forEach(c => {
-        c.classList.remove('active');
-        c.setAttribute('aria-pressed', 'false');
-      });
-      const activeEl = document.getElementById(`preset-card-${presetId}`);
-      if (activeEl) {
-        activeEl.classList.add('active');
-        activeEl.setAttribute('aria-pressed', 'true');
+    function selectPreset(presetId) {
+      if (!presetId) {
+        appState.activePreset = null;
+      } else {
+        const found = appState.allPresets.find(p => p.id === presetId);
+        if (found) appState.activePreset = found;
       }
-
-      document.getElementById('activePresetThumb').src = found.preview;
-      document.getElementById('activePresetTitle').textContent = found.title_kh;
-      document.getElementById('activePresetDesc').textContent = found.desc_kh || found.title_en || '';
-
-      if (fromUser && window.innerWidth <= 1120) {
-        appState.libraryOpen = false;
-        syncLibraryLayout();
-      }
+      renderMiniPresetStrip();
+      filterPresets();
     }
 
-    function setPresetCategory(category, el) {
+    function openGalleryModal() {
+      document.getElementById('galleryModal').classList.add('open');
+      setTimeout(() => document.getElementById('presetSearchInput').focus(), 80);
+    }
+
+    function closeGalleryModal(e) {
+      if (e && e.target !== document.getElementById('galleryModal')) return;
+      document.getElementById('galleryModal').classList.remove('open');
+    }
+
+    function setPresetCategory(category, btn) {
       appState.activeCategory = category;
-      document.querySelectorAll('.cat-btn').forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
       });
-      if (el) {
-        el.classList.add('active');
-        el.setAttribute('aria-selected', 'true');
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
       }
       filterPresets();
     }
@@ -2369,11 +2971,9 @@
     function filterPresets() {
       const q = document.getElementById('presetSearchInput').value.toLowerCase().trim();
       let filtered = appState.allPresets;
-
       if (appState.activeCategory !== 'all') {
         filtered = filtered.filter(p => p.category === appState.activeCategory);
       }
-
       if (q) {
         filtered = filtered.filter(p =>
           (p.title_kh || '').toLowerCase().includes(q) ||
@@ -2381,50 +2981,27 @@
           (p.id || '').toLowerCase().includes(q)
         );
       }
-
-      renderPresetsGrid(filtered);
+      renderGalleryGrid(filtered);
     }
 
-    function setStudioMode(mode, el) {
-      document.querySelectorAll('.mode-btn').forEach(p => {
-        p.classList.remove('active');
-        p.setAttribute('aria-pressed', 'false');
+    function setStudioMode(mode, btn) {
+      document.querySelectorAll('.suite-tab').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
       });
-      if (el) {
-        el.classList.add('active');
-        el.setAttribute('aria-pressed', 'true');
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
       }
-
-      const catMap = {
-        exterior: 'all',
-        interior: 'interior',
-        masterplan: 'masterplan',
-        diagram: 'diagram'
-      };
+      const catMap = { exterior: 'all', interior: 'interior', masterplan: 'masterplan', diagram: 'diagram' };
       const targetCat = catMap[mode] || 'all';
       const catBtns = Array.from(document.querySelectorAll('.cat-btn'));
       const matched = catBtns.find(b => b.getAttribute('onclick')?.includes(`'${targetCat}'`));
       setPresetCategory(targetCat, matched || catBtns[0]);
-    }
-
-    function setLighting(lighting, el) {
-      appState.activeLighting = lighting;
-      el.parentElement.querySelectorAll('.ctrl-chip').forEach(p => {
-        p.classList.remove('active');
-        p.setAttribute('aria-pressed', 'false');
-      });
-      el.classList.add('active');
-      el.setAttribute('aria-pressed', 'true');
-    }
-
-    function setCamera(camera, el) {
-      appState.activeCamera = camera;
-      el.parentElement.querySelectorAll('.ctrl-chip').forEach(p => {
-        p.classList.remove('active');
-        p.setAttribute('aria-pressed', 'false');
-      });
-      el.classList.add('active');
-      el.setAttribute('aria-pressed', 'true');
+      if (targetCat !== 'all') {
+        const firstMatch = appState.allPresets.find(p => p.category === targetCat);
+        if (firstMatch) selectPreset(firstMatch.id);
+      }
     }
 
     function appendPrompt(text) {
@@ -2433,11 +3010,10 @@
       box.focus();
     }
 
-    // Image Upload & Drag-and-Drop (both dropZone and entire canvas!)
+    // Upload & Drag-Drop
     function handleFileUpload(e) {
       const file = e.target.files[0];
-      if (!file) return;
-      readImageFile(file);
+      if (file) readImageFile(file);
     }
 
     function readImageFile(file) {
@@ -2446,101 +3022,75 @@
         return;
       }
       const reader = new FileReader();
-      reader.onload = (event) => setSourceImage(event.target.result);
+      reader.onload = (ev) => setSourceImage(ev.target.result);
       reader.readAsDataURL(file);
     }
 
     function initDragAndDrop() {
       const dropZone = document.getElementById('dropZone');
       const stageArea = document.getElementById('stageArea');
-
-      ['dragenter', 'dragover'].forEach(name => {
-        dropZone.addEventListener(name, (e) => {
-          e.preventDefault();
-          dropZone.classList.add('dragover');
-        });
-        stageArea.addEventListener(name, (e) => {
-          e.preventDefault();
-          stageArea.classList.add('canvas-dragover');
-        });
+      ['dragenter', 'dragover'].forEach(ev => {
+        dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        stageArea.addEventListener(ev, e => { e.preventDefault(); stageArea.classList.add('canvas-dragover'); });
       });
-
-      ['dragleave', 'drop'].forEach(name => {
-        dropZone.addEventListener(name, (e) => {
-          e.preventDefault();
-          dropZone.classList.remove('dragover');
-        });
-        stageArea.addEventListener(name, (e) => {
-          e.preventDefault();
-          stageArea.classList.remove('canvas-dragover');
-        });
+      ['dragleave', 'drop'].forEach(ev => {
+        dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('dragover'); });
+        stageArea.addEventListener(ev, e => { e.preventDefault(); stageArea.classList.remove('canvas-dragover'); });
       });
-
-      const handleDrop = (e) => {
+      const onDrop = (e) => {
         const files = e.dataTransfer?.files;
         if (files && files.length > 0) readImageFile(files[0]);
       };
-      dropZone.addEventListener('drop', handleDrop);
-      stageArea.addEventListener('drop', handleDrop);
+      dropZone.addEventListener('drop', onDrop);
+      stageArea.addEventListener('drop', onDrop);
     }
 
     function setSourceImage(dataUrl) {
       appState.sourceImageB64 = dataUrl;
       appState.renderedImageB64 = null;
-
       document.getElementById('uploadPreviewThumb').src = dataUrl;
       document.getElementById('uploadPreviewBox').style.display = 'block';
       document.getElementById('dropZone').style.display = 'none';
 
       document.getElementById('comparatorBeforeImg').src = dataUrl;
       document.getElementById('comparatorAfterImg').src = dataUrl;
-
       document.getElementById('stageEmptyState').style.display = 'none';
       document.getElementById('comparatorWrapper').style.display = 'block';
       document.getElementById('stageToolbar').style.display = 'flex';
-
       setViewMode('before');
-      closeMobileDrawers();
+      closeMobilePanels();
     }
 
     function clearUploadedImage(e) {
       if (e) e.stopPropagation();
       appState.sourceImageB64 = null;
       appState.renderedImageB64 = null;
-
       document.getElementById('uploadPreviewBox').style.display = 'none';
       document.getElementById('dropZone').style.display = 'flex';
       document.getElementById('fileInput').value = '';
-
       document.getElementById('stageEmptyState').style.display = 'flex';
       document.getElementById('comparatorWrapper').style.display = 'none';
       document.getElementById('stageToolbar').style.display = 'none';
     }
 
     function loadSampleModel() {
-      const sampleUrl = './latest_user_sketch.png';
-      fetch(sampleUrl)
-        .then(res => {
-          if (!res.ok) throw new Error();
-          return res.blob();
-        })
+      fetch('./latest_user_sketch.png')
+        .then(r => { if (!r.ok) throw new Error(); return r.blob(); })
         .then(blob => {
           const reader = new FileReader();
-          reader.onload = (e) => setSourceImage(e.target.result);
+          reader.onload = e => setSourceImage(e.target.result);
           reader.readAsDataURL(blob);
         })
-        .catch(() => {
-          setSourceImage('./assets/presets/base_3d.webp');
-        });
+        .catch(() => setSourceImage('./assets/presets/base_3d.webp'));
     }
 
-    // Pixel-Perfect Before/After Comparator
+    // Comparator
     function initComparator() {
       const wrapper = document.getElementById('comparatorWrapper');
-      const knob = wrapper.querySelector('.comparator-knob');
+      const knob = wrapper.querySelector('.comp-knob');
       let isDragging = false;
 
-      function updateFromClientX(clientX) {
+      function updateFromX(clientX) {
         const rect = wrapper.getBoundingClientRect();
         if (!rect.width) return;
         const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
@@ -2552,45 +3102,30 @@
         isDragging = true;
         wrapper.classList.add('is-dragging');
         wrapper.setPointerCapture(e.pointerId);
-        updateFromClientX(e.clientX);
+        updateFromX(e.clientX);
       });
+      wrapper.addEventListener('pointermove', (e) => { if (isDragging) updateFromX(e.clientX); });
+      const stop = () => { isDragging = false; wrapper.classList.remove('is-dragging'); };
+      wrapper.addEventListener('pointerup', stop);
+      wrapper.addEventListener('pointercancel', stop);
 
-      wrapper.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        updateFromClientX(e.clientX);
-      });
-
-      const stopDrag = () => {
-        isDragging = false;
-        wrapper.classList.remove('is-dragging');
-      };
-      wrapper.addEventListener('pointerup', stopDrag);
-      wrapper.addEventListener('pointercancel', stopDrag);
-
-      // Keyboard accessibility for slider
       knob.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          updateComparatorSlider(Math.max(0, appState.sliderPos - 5));
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          updateComparatorSlider(Math.min(100, appState.sliderPos + 5));
-        }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); updateComparatorSlider(Math.max(0, appState.sliderPos - 5)); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); updateComparatorSlider(Math.min(100, appState.sliderPos + 5)); }
       });
     }
 
-    function updateComparatorSlider(percent) {
-      appState.sliderPos = percent;
+    function updateComparatorSlider(pct) {
+      appState.sliderPos = pct;
       const wrapper = document.getElementById('comparatorWrapper');
-      wrapper.style.setProperty('--split', `${percent}%`);
-      const knob = wrapper.querySelector('.comparator-knob');
-      if (knob) knob.setAttribute('aria-valuenow', String(Math.round(percent)));
+      wrapper.style.setProperty('--split', `${pct}%`);
+      const knob = wrapper.querySelector('.comp-knob');
+      if (knob) knob.setAttribute('aria-valuenow', String(Math.round(pct)));
     }
 
     function setViewMode(mode) {
       appState.activeViewMode = mode;
       document.querySelectorAll('.stage-tool-btn').forEach(b => b.classList.remove('active'));
-
       const handle = document.getElementById('comparatorHandle');
       const tagAfter = document.getElementById('tagAfter');
       const tagBefore = document.getElementById('tagBefore');
@@ -2616,17 +3151,71 @@
       }
     }
 
-    // Architectural Render Pipeline
+    // History Filmstrip
+    function addHistoryItem(imgSrc, label) {
+      appState.history.unshift({ src: imgSrc, label });
+      if (appState.history.length > 10) appState.history.pop();
+      renderHistoryDock();
+    }
+
+    function renderHistoryDock() {
+      const dock = document.getElementById('historyDock');
+      if (!appState.history.length) {
+        dock.classList.remove('has-items');
+        return;
+      }
+      dock.classList.add('has-items');
+      dock.innerHTML = '<span class="history-label">ប្រវត្តិ Render:</span>';
+      appState.history.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `history-thumb ${appState.renderedImageB64 === item.src ? 'active' : ''}`;
+        btn.title = item.label;
+        btn.onclick = () => {
+          appState.renderedImageB64 = item.src;
+          document.getElementById('comparatorAfterImg').src = item.src;
+          setViewMode('split');
+          renderHistoryDock();
+        };
+        btn.innerHTML = `<img src="${item.src}" alt="${item.label}">`;
+        dock.appendChild(btn);
+      });
+    }
+
+    // Build Rich Architectural Prompt combining Sombok Environment Controls
+    function composeEnvironmentDirectives() {
+      const bits = [];
+      const userText = document.getElementById('promptInput').value.trim();
+      if (userText) bits.push(userText);
+
+      const weatherMap = {
+        clear_sky: 'crystal clear blue sky with crisp architectural shadows',
+        after_rain: 'after-rain wet reflective pavement and fresh humid tropical atmosphere',
+        partly_cloudy: 'soft scattered clouds with balanced architectural daylight',
+        morning_mist: 'gentle atmospheric morning mist in background',
+        light_rain: 'cinematic light rain with glossy wet surfaces'
+      };
+      if (weatherMap[appState.activeWeather]) bits.push(weatherMap[appState.activeWeather]);
+
+      if (appState.scene.people === 'few') bits.push('a few natural scale architectural people walking');
+      if (appState.scene.people === 'lively') bits.push('lively natural architectural street life with people');
+      if (appState.scene.cars === 'luxury') bits.push('modern luxury car parked naturally in driveway');
+      if (appState.scene.greenery === 'lush') bits.push('lush dense tropical architectural landscaping');
+
+      return bits.join(', ');
+    }
+
+    // Execute Render
     async function executeRender() {
       if (!appState.sourceImageB64) {
-        showToast('សូមផ្ទុកប្លង់ 3D ឬចុច "សាកល្បងគំរូ" ជាមុនសិន', 'warn');
+        showToast('សូមផ្ទុករូបភាព 3D ឬចុច "សាកល្បងវីឡាគំរូ" ជាមុនសិន', 'warn');
         return;
       }
 
       const renderBtn = document.getElementById('renderBtn');
       renderBtn.disabled = true;
       appState.isRendering = true;
-      closeMobileDrawers();
+      closeMobilePanels();
 
       const overlay = document.getElementById('progressOverlay');
       overlay.style.display = 'flex';
@@ -2635,16 +3224,14 @@
       const steps = ['step1', 'step2', 'step3', 'step4'];
       const texts = [
         'កំពុងវិភាគធរណីមាត្រ និង Perspective 3D...',
-        'កំពុងបំពាក់សម្ភារៈ រុក្ខជាតិ និងទេសភាព...',
-        'កំពុងគណនាពន្លឺធម្មជាតិ និង Reflection...',
+        'កំពុងបំពាក់សម្ភារៈ ដើមឈើ និងបរិស្ថាន...',
+        'កំពុងគណនាផ្លូវព្រះអាទិត្យ និងអាកាសធាតុ...',
         'កំពុងបញ្ចប់រូបភាពស្ថាបត្យកម្ម 8K UHD...'
       ];
 
       let stepIdx = 0;
       const stepTimer = setInterval(() => {
-        steps.forEach((s, idx) => {
-          document.getElementById(s).classList.toggle('active', idx <= stepIdx);
-        });
+        steps.forEach((s, i) => document.getElementById(s).classList.toggle('active', i <= stepIdx));
         progressText.textContent = texts[stepIdx] || texts[0];
         stepIdx = Math.min(stepIdx + 1, steps.length - 1);
       }, 650);
@@ -2653,9 +3240,12 @@
         const payload = {
           image: appState.sourceImageB64,
           preset: appState.activePreset ? appState.activePreset.id : 'sketchup_to_real',
-          prompt: document.getElementById('promptInput').value.trim(),
+          prompt: composeEnvironmentDirectives(),
           lighting: appState.activeLighting,
-          camera: appState.activeCamera
+          camera: appState.cameraEnabled ? appState.activeCamera : 'eye_level',
+          model: appState.activeModel,
+          resolution: appState.resolution,
+          ratio: appState.ratio
         };
 
         let data = null;
@@ -2665,24 +3255,21 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          if (res.ok) {
-            data = await res.json();
-          }
-        } catch {
-          // Graceful fallback for static GitHub Pages / offline demo
-        }
+          if (res.ok) data = await res.json();
+        } catch {}
 
         clearInterval(stepTimer);
 
         if (!data || !data.success) {
           const chosen = appState.activePreset ? resolvePath(appState.activePreset.preview) : './assets/presets/morning1.webp';
-          data = { success: true, rendered_image: chosen, engine: 'Preset Architecture Preview' };
+          data = { success: true, rendered_image: chosen };
         }
 
         const outImg = data.rendered_image || data.gallery_url;
         if (outImg) {
           appState.renderedImageB64 = outImg;
           document.getElementById('comparatorAfterImg').src = outImg;
+          addHistoryItem(outImg, appState.activePreset ? appState.activePreset.title_kh : 'Custom Render');
           setViewMode('split');
           showToast('Render រួចរាល់ — រំកិលបន្ទាត់កណ្ដាលដើម្បីប្រៀបធៀប', 'success');
         } else {
@@ -2690,7 +3277,7 @@
         }
       } catch (err) {
         clearInterval(stepTimer);
-        console.error('Render error:', err);
+        console.error(err);
         showToast('បញ្ហាបណ្តាញពេល Render សូមព្យាយាមម្តងទៀត', 'error');
       } finally {
         overlay.style.display = 'none';
@@ -2711,7 +3298,31 @@
       showToast('កំពុងទាញយករូបភាពស្ថាបត្យកម្ម...', 'success');
     }
 
-    // Settings Modal
+    // Config & Settings Modal
+    async function checkConfig() {
+      try {
+        const localGemini = localStorage.getItem('sal_gemini_key');
+        const localHf = localStorage.getItem('sal_hf_token');
+        const localFal = localStorage.getItem('sal_fal_key');
+        if (localGemini) document.getElementById('geminiKeyInput').value = localGemini;
+        if (localHf) document.getElementById('hfTokenInput').value = localHf;
+        if (localFal) document.getElementById('falKeyInput').value = localFal;
+
+        try {
+          const res = await fetch('./api/get_config');
+          if (res.ok) {
+            const cfg = await res.json();
+            if (cfg.active_engine) {
+              document.getElementById('headerEngineText').textContent = cfg.active_engine;
+            }
+            if (cfg.masked_hf_token && !localHf) document.getElementById('hfTokenInput').value = cfg.masked_hf_token;
+            if (cfg.masked_gemini_key && !localGemini) document.getElementById('geminiKeyInput').value = cfg.masked_gemini_key;
+            if (cfg.masked_fal_key && !localFal) document.getElementById('falKeyInput').value = cfg.masked_fal_key;
+          }
+        } catch {}
+      } catch {}
+    }
+
     function openSettingsModal() {
       document.getElementById('settingsModal').classList.add('open');
       document.getElementById('falKeyInput').focus();
@@ -2729,37 +3340,16 @@
 
       if (hf && !hf.includes('...')) {
         localStorage.setItem('sal_hf_token', hf);
-        try {
-          await fetch('./api/save_hf_token', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ hf_token: hf })
-          });
-        } catch {}
+        try { await fetch('./api/save_hf_token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hf_token: hf }) }); } catch {}
       }
-
       if (gemini && !gemini.includes('...')) {
         localStorage.setItem('sal_gemini_key', gemini);
-        try {
-          await fetch('./api/save_key', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ api_key: gemini })
-          });
-        } catch {}
+        try { await fetch('./api/save_key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ api_key: gemini }) }); } catch {}
       }
-
       if (fal && !fal.includes('...')) {
         localStorage.setItem('sal_fal_key', fal);
-        try {
-          await fetch('./api/save_fal_key', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fal_key: fal })
-          });
-        } catch {}
+        try { await fetch('./api/save_fal_key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fal_key: fal }) }); } catch {}
       }
-
       await checkConfig();
       closeSettingsModal();
       showToast('បានរក្សាទុកការកំណត់ម៉ាស៊ីន AI រួចរាល់!', 'success');
