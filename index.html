@@ -3,630 +3,881 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAL AI STUDIO V2 - Architectural AI Studio</title>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <title>SAL AI STUDIO — Architectural Visualization</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
+    /* ============================================================
+       DESIGN SYSTEM TOKENS — SAL AI STUDIO (Architectural Obsidian)
+       ============================================================ */
     :root {
-      --bg-base: #060913;
-      --bg-panel: rgba(12, 17, 32, 0.88);
-      --bg-card: #0f172a;
-      --bg-card-hover: #17233d;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(16, 185, 129, 0.4);
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-cyan: #06b6d4;
-      --accent-glow: rgba(16, 185, 129, 0.25);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --font-ui: 'Urbanist', -apple-system, sans-serif;
-      --font-kh: 'Kantumruy Pro', sans-serif;
+      /* Surfaces */
+      --bg-canvas: #09090b;
+      --bg-panel: #111114;
+      --bg-surface: #18181c;
+      --bg-surface-hover: #212127;
+      --bg-surface-active: #27272e;
+      --bg-elevated: #141418;
+
+      /* Hairline Borders */
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-default: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.20);
+
+      /* Text */
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-tertiary: #71717a;
+
+      /* Architectural Accents (Restrained Warm Brass + Alabaster CTA) */
+      --accent: #d4b06a;
+      --accent-soft: rgba(212, 176, 106, 0.12);
+      --accent-border: rgba(212, 176, 106, 0.38);
+      --cta-bg: #f4f4f5;
+      --cta-hover: #ffffff;
+      --cta-text: #09090b;
+      --status-online: #22c55e;
+      --status-warn: #f59e0b;
+      --status-error: #ef4444;
+
+      /* Typography */
+      --font-kh: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', 'Kantumruy Pro', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+
+      /* Radii Scale */
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 10px;
+      --r-xl: 14px;
+      --r-full: 9999px;
+
+      /* Motion */
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --header-h: 54px;
+      --left-w: 316px;
+      --right-w: 304px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-kh), var(--font-ui);
-      height: 100vh;
+    html, body {
+      height: 100%;
+      width: 100%;
+      max-width: 100vw;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-kh);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      user-select: none;
     }
 
-    /* Scrollbars */
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Subtle Custom Scrollbars */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-full);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
+      background: rgba(255, 255, 255, 0.24);
     }
 
-    /* Ambient Background Glow */
-    .ambient-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      background: 
-        radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.04) 0%, transparent 45%);
-    }
-
-    /* Header */
-    header {
-      height: 60px;
-      background: rgba(8, 12, 24, 0.95);
-      backdrop-filter: blur(20px);
+    /* ============================================================
+       TOP NAVIGATION HEADER (54px Minimal Architectural Bar)
+       ============================================================ */
+    .topbar {
+      height: var(--header-h);
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
-      z-index: 40;
+      padding: 0 16px;
+      gap: 12px;
       flex-shrink: 0;
+      z-index: 40;
     }
 
-    .header-left {
+    .topbar-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      min-width: 0;
     }
 
-    .brand-logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: inherit;
-      cursor: pointer;
+      color: var(--text-primary);
+      flex-shrink: 0;
     }
 
-    .logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #06b6d4);
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--r-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
+      color: var(--accent);
     }
 
-    .logo-badge svg {
-      width: 22px;
-      height: 22px;
-      fill: #060913;
-    }
-
-    .brand-title {
-      font-family: var(--font-ui);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.5px;
+    .brand-text {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 6px;
+      font-family: var(--font-sans);
     }
 
-    .brand-title span {
-      background: linear-gradient(to right, #10b981, #06b6d4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
     }
 
-    .version-tag {
+    .brand-sub {
       font-family: var(--font-mono);
       font-size: 0.65rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .mode-pills {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .mode-pill {
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
       font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-      border: none;
-      background: transparent;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
     }
 
-    .mode-pill.active {
-      background: var(--bg-card);
-      color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .header-right {
+    /* Mode Segmented Control */
+    .mode-switcher {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 2px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-md);
+      padding: 3px;
     }
 
-    .status-badge {
-      display: flex;
+    .mode-btn {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 12px;
-      border-radius: 20px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 0.78rem;
-      color: #34d399;
+      border-radius: var(--r-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: color 0.16s var(--ease), background 0.16s var(--ease);
+      white-space: nowrap;
     }
 
-    .status-badge:hover {
-      background: rgba(16, 185, 129, 0.2);
+    .mode-btn svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .mode-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-btn.active svg {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--r-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background 0.16s var(--ease);
+    }
+
+    .engine-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
-      animation: pulse-dot 2s infinite;
+      background: var(--status-online);
+      flex-shrink: 0;
     }
 
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
+    .topbar-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+      margin: 0 2px;
     }
 
-    .credits-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      color: #fbbf24;
-      font-family: var(--font-mono);
-    }
-
-    .telegram-btn {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 20px;
-      background: #0088cc;
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-      box-shadow: 0 0 10px rgba(0, 136, 204, 0.3);
-    }
-
-    .telegram-btn:hover {
-      background: #0099e6;
-      box-shadow: 0 0 14px rgba(0, 136, 204, 0.5);
-    }
-
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      display: flex;
+    .nav-icon-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-muted);
+      gap: 6px;
+      height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      border-radius: var(--r-md);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.16s var(--ease);
     }
 
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
+    .nav-icon-btn:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
     }
 
-    /* Main Workspace Layout */
-    .app-workspace {
+    .nav-icon-btn.active {
+      background: var(--bg-surface);
+      border-color: var(--border-default);
+      color: var(--text-primary);
+    }
+
+    .nav-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       MAIN WORKSPACE SHELL
+       ============================================================ */
+    .workspace {
       flex: 1;
       display: flex;
-      height: calc(100vh - 60px);
-      overflow: hidden;
+      min-height: 0;
       position: relative;
-      z-index: 10;
+      overflow: hidden;
     }
 
-    /* Left Control Dock */
-    .control-dock {
-      width: 360px;
+    /* ============================================================
+       LEFT INSPECTOR RAIL (Scrollable Body + Sticky Render Footer)
+       ============================================================ */
+    .inspector {
+      width: var(--left-w);
       background: var(--bg-panel);
-      backdrop-filter: blur(20px);
       border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
       flex-shrink: 0;
-      padding: 16px;
+      min-height: 0;
+      z-index: 25;
+    }
+
+    .inspector-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
-    .dock-section {
+    .panel-section {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .section-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+    .panel-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Upload Zone */
+    .panel-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .text-action-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: opacity 0.15s var(--ease);
+    }
+
+    .text-action-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Upload Dropzone */
     .upload-zone {
-      border: 2px dashed rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 20px 14px;
+      border: 1px dashed var(--border-default);
+      border-radius: var(--r-lg);
+      padding: 18px 14px;
+      background: rgba(255, 255, 255, 0.015);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       text-align: center;
+      gap: 8px;
       cursor: pointer;
-      transition: all 0.2s;
-      background: rgba(255, 255, 255, 0.015);
-      position: relative;
-      overflow: hidden;
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+      width: 100%;
     }
 
-    .upload-zone:hover, .upload-zone.dragover {
+    .upload-zone:hover,
+    .upload-zone.dragover {
       border-color: var(--accent);
-      background: rgba(16, 185, 129, 0.04);
+      background: var(--accent-soft);
     }
 
-    .upload-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--accent);
+    .upload-zone-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
+      color: var(--text-secondary);
     }
 
-    .upload-text {
-      font-size: 0.85rem;
-      color: var(--text-main);
+    .upload-zone:hover .upload-zone-icon {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .upload-zone-title {
+      font-size: 0.82rem;
       font-weight: 500;
+      color: var(--text-primary);
     }
 
-    .upload-sub {
+    .upload-zone-sub {
       font-size: 0.72rem;
-      color: var(--text-dim);
+      color: var(--text-tertiary);
     }
 
-    .upload-preview-box {
+    /* Loaded Model Preview */
+    .upload-preview {
       display: none;
-      width: 100%;
-      height: 140px;
-      border-radius: 10px;
       position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--r-lg);
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-default);
+      background: #0d0d10;
     }
 
-    .upload-preview-img {
+    .upload-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .preview-overlay-btn {
+    .upload-preview-actions {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(0, 0, 0, 0.75);
-      color: #ef4444;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      cursor: pointer;
+      inset: auto 8px 8px 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
     }
 
-    .sample-btn {
-      width: 100%;
-      padding: 7px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 0.78rem;
+    .mini-glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--r-sm);
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
+      transition: background 0.15s var(--ease);
+    }
+
+    .mini-glass-btn:hover {
+      background: rgba(24, 24, 28, 0.96);
+    }
+
+    .mini-glass-btn.danger:hover {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .ghost-btn {
+      width: 100%;
+      height: 34px;
+      border-radius: var(--r-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-    }
-
-    .sample-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    /* Active Preset Card in Dock */
-    .active-preset-banner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 10px;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);
-    }
-
-    .preset-mini-img {
-      width: 50px;
-      height: 50px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .preset-mini-info {
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .preset-mini-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .preset-mini-desc {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .browse-all-btn {
-      font-size: 0.72rem;
-      color: var(--accent);
+      gap: 7px;
       cursor: pointer;
-      text-decoration: underline;
-      background: none;
-      border: none;
+      transition: all 0.16s var(--ease);
+    }
+
+    .ghost-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-default);
+      color: var(--text-primary);
+    }
+
+    .ghost-btn svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+    }
+
+    /* Active Style Card (Editorial Overlay Thumbnail) */
+    .selected-style-card {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      cursor: pointer;
+      text-align: left;
       padding: 0;
+      display: block;
+      transition: border-color 0.18s var(--ease);
     }
 
-    /* Select Pills Grid */
-    .pills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+    .selected-style-card:hover {
+      border-color: var(--accent-border);
     }
 
-    .pills-grid-3 {
+    .selected-style-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .selected-style-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .selected-style-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 9, 11, 0.1) 0%, rgba(9, 9, 11, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px 12px;
+      gap: 2px;
+    }
+
+    .selected-style-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .selected-style-desc {
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Precision Control Chips (Lighting & Camera) */
+    .chip-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .select-pill {
-      padding: 7px 8px;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 500;
-      cursor: pointer;
+    .chip-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .ctrl-chip {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.15s;
+      gap: 5px;
+      min-height: 34px;
+      padding: 6px 8px;
+      border-radius: var(--r-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
       text-align: center;
     }
 
-    .select-pill:hover {
-      background: var(--bg-card-hover);
-      color: var(--text-main);
+    .ctrl-chip svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      opacity: 0.75;
     }
 
-    .select-pill.active {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: var(--accent);
-      color: #34d399;
-      font-weight: 600;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.2);
+    .ctrl-chip:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-default);
     }
 
-    /* Prompt Textarea */
-    .prompt-box {
+    .ctrl-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .ctrl-chip.active svg {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    /* Prompt Area */
+    .prompt-textarea {
       width: 100%;
-      height: 74px;
-      background: var(--bg-card);
+      min-height: 78px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: var(--bg-canvas);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px;
-      color: var(--text-main);
-      font-family: inherit;
+      color: var(--text-primary);
       font-size: 0.8rem;
-      resize: none;
-      outline: none;
-      transition: all 0.2s;
+      line-height: 1.55;
+      transition: border-color 0.16s var(--ease);
     }
 
-    .prompt-box:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+    .prompt-textarea::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .prompt-textarea:focus {
+      outline: none;
+      border-color: var(--accent-border);
     }
 
     .quick-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 5px;
     }
 
     .quick-tag {
-      font-size: 0.7rem;
-      padding: 3px 7px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 8px;
+      border-radius: var(--r-sm);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      color: var(--text-dim);
+      color: var(--text-secondary);
+      font-size: 0.71rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.15s var(--ease);
     }
 
     .quick-tag:hover {
-      background: rgba(16, 185, 129, 0.1);
-      color: var(--accent);
-      border-color: var(--accent);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
     }
 
-    /* Glowing Render Action Button */
-    .render-btn {
+    /* Sticky Bottom Render Action Bar */
+    .inspector-footer {
+      padding: 14px 16px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .render-cta {
       width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      color: #060913;
-      font-family: var(--font-ui);
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      height: 44px;
+      border-radius: var(--r-md);
       border: none;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
-      transition: all 0.25s;
-      display: flex;
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      position: relative;
-      overflow: hidden;
-      margin-top: 4px;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease), background 0.16s var(--ease), box-shadow 0.16s var(--ease);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
-    .render-btn:hover {
+    .render-cta:hover:not(:disabled) {
+      background: var(--cta-hover);
       transform: translateY(-1px);
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.65);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
     }
 
-    .render-btn:active {
-      transform: translateY(1px);
+    .render-cta:active:not(:disabled) {
+      transform: translateY(0);
     }
 
-    .render-btn:disabled {
-      background: #1e293b;
-      color: #64748b;
+    .render-cta:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
     }
 
-    /* Central Main Stage */
-    .stage-area {
+    .render-cta .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(9, 9, 11, 0.12);
+      color: rgba(9, 9, 11, 0.65);
+      margin-left: 2px;
+    }
+
+    /* ============================================================
+       CENTER CANVAS VIEWPORT (Architectural Drafting Stage)
+       ============================================================ */
+    .stage {
       flex: 1;
-      display: flex;
-      flex-direction: column;
+      min-width: 0;
       position: relative;
-      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.4) 0%, rgba(6, 9, 19, 0.95) 100%);
-      overflow: hidden;
-    }
-
-    .stage-canvas-container {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 24px;
-    }
-
-    /* Empty Canvas Placeholder */
-    .stage-empty-state {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      padding: 24px 28px;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow: hidden;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(212, 176, 106, 0.04) 0%, transparent 72%);
+    }
+
+    .stage.canvas-dragover::after {
+      content: "ទម្លាក់រូបភាព 3D ទីនេះ";
+      position: absolute;
+      inset: 16px;
+      border: 2px dashed var(--accent);
+      border-radius: var(--r-xl);
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    /* Floating Stage Toolbar */
+    .stage-toolbar {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--r-lg);
+      background: rgba(17, 17, 20, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-default);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .stage-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--r-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      white-space: nowrap;
+    }
+
+    .stage-tool-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .stage-tool-btn.active {
+      background: var(--bg-surface-active);
+      color: var(--text-primary);
+    }
+
+    .stage-tool-btn.download {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-weight: 600;
+    }
+
+    .stage-tool-btn.download:hover {
+      background: var(--cta-hover);
+    }
+
+    .stage-tool-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border-subtle);
+      margin: 0 3px;
+    }
+
+    /* Viewport Canvas Frame */
+    .stage-frame {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 28px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      max-width: 460px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: var(--r-xl);
+      background: rgba(17, 17, 20, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
       text-align: center;
-      border: 1px dashed rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 60px 40px;
-      max-width: 500px;
-      background: rgba(255, 255, 255, 0.01);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
 
-    .empty-graphic {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -634,327 +885,478 @@
     }
 
     .empty-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
     }
 
-    .empty-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.5;
+    .empty-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 380px;
     }
 
-    /* Before / After Comparator */
-    .comparator-wrapper {
+    .empty-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-sm {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--r-md);
+      border: none;
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 0.16s var(--ease);
+    }
+
+    .btn-primary-sm:hover {
+      background: var(--cta-hover);
+    }
+
+    .btn-secondary-sm {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .btn-secondary-sm:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* ============================================================
+       PIXEL-PERFECT CLIP-PATH BEFORE/AFTER COMPARATOR
+       ============================================================ */
+    .comparator {
+      --split: 50%;
       display: none;
       position: relative;
-      width: 100%;
-      height: 100%;
-      max-width: 1200px;
-      max-height: 800px;
-      border-radius: 14px;
+      max-width: 100%;
+      max-height: calc(100vh - 130px);
+      border-radius: var(--r-xl);
       overflow: hidden;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-default);
+      background: #141418;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
       user-select: none;
-      background: #000;
+      touch-action: none;
+      cursor: ew-resize;
     }
 
-    .comparator-img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+    .comparator-base {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 132px);
+      width: auto;
+      height: auto;
       object-fit: contain;
       pointer-events: none;
     }
 
-    .comparator-before {
-      z-index: 1;
-    }
-
-    .comparator-after-wrapper {
+    .comparator-after-img {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 50%;
-      height: 100%;
-      overflow: hidden;
-      z-index: 2;
-      border-right: 2px solid var(--accent);
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
-    }
-
-    .comparator-after-wrapper .comparator-img {
+      inset: 0;
       width: 100%;
       height: 100%;
-      max-width: none;
+      object-fit: cover;
+      pointer-events: none;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      will-change: clip-path;
     }
 
-    .comparator-handle {
+    .comparator-badge {
+      position: absolute;
+      bottom: 14px;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      pointer-events: none;
+      z-index: 12;
+      transition: opacity 0.18s var(--ease);
+    }
+
+    .comparator-badge.before {
+      right: 14px;
+    }
+
+    .comparator-badge.after {
+      left: 14px;
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .comparator.is-dragging .comparator-badge {
+      opacity: 0.4;
+    }
+
+    .comparator-divider {
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 50%;
-      width: 4px;
-      background: var(--accent);
-      z-index: 10;
-      cursor: ew-resize;
+      left: var(--split);
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.88);
       transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      z-index: 15;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
     }
 
-    .handle-pill {
-      width: 32px;
-      height: 32px;
+    .comparator-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: #060913;
-      border: 2px solid var(--accent);
+      background: rgba(17, 17, 20, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
       cursor: ew-resize;
+      transition: transform 0.15s var(--ease), border-color 0.15s var(--ease);
     }
 
-    .comparator-tag {
+    .comparator-knob:hover,
+    .comparator.is-dragging .comparator-knob {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: var(--accent);
+    }
+
+    /* Render Progress Overlay */
+    .render-overlay {
       position: absolute;
-      bottom: 16px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #fff;
-      z-index: 5;
-    }
-
-    .tag-before { left: 16px; }
-    .tag-after { right: 16px; }
-
-    /* Floating Toolbar on Canvas */
-    .stage-toolbar {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      display: flex;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.84);
+      backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      background: rgba(8, 12, 24, 0.85);
-      backdrop-filter: blur(12px);
-      padding: 4px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      z-index: 30;
+      justify-content: center;
+      gap: 20px;
+      z-index: 35;
+      padding: 24px;
     }
 
-    .tool-btn {
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s;
-    }
-
-    .tool-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-    }
-
-    .tool-btn.primary {
-      background: rgba(16, 185, 129, 0.2);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .tool-btn.primary:hover {
-      background: rgba(16, 185, 129, 0.35);
-    }
-
-    /* Right Presets Library Drawer */
-    .presets-drawer {
-      width: 380px;
+    .render-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 24px;
+      border-radius: var(--r-xl);
       background: var(--bg-panel);
-      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-default);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .render-bar-track {
+      height: 3px;
+      width: 100%;
+      background: var(--bg-surface);
+      border-radius: var(--r-full);
+      overflow: hidden;
+    }
+
+    .render-bar-fill {
+      height: 100%;
+      width: 40%;
+      background: var(--accent);
+      border-radius: var(--r-full);
+      animation: indeterminate 1.4s infinite var(--ease);
+    }
+
+    @keyframes indeterminate {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+
+    .render-headline {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .render-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .render-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-tertiary);
+      transition: color 0.2s var(--ease);
+    }
+
+    .render-step.active {
+      color: var(--text-primary);
+    }
+
+    .render-step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease);
+    }
+
+    .render-step.active .render-step-dot {
+      background: var(--accent);
+    }
+
+    /* ============================================================
+       RIGHT STYLE LIBRARY DRAWER (Collapsible Gallery)
+       ============================================================ */
+    .library-rail {
+      width: var(--right-w);
+      background: var(--bg-panel);
       border-left: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      overflow: hidden;
+      min-height: 0;
+      z-index: 25;
+      transition: width 0.22s var(--ease), opacity 0.18s var(--ease);
     }
 
-    .presets-header {
-      padding: 16px;
-      border-bottom: 1px solid var(--border-subtle);
+    .library-rail.collapsed {
+      width: 0;
+      border-left: none;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .library-header {
+      padding: 14px 14px 10px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
     }
 
-    .presets-title-row {
+    .library-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .presets-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
+    .library-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .presets-count {
+    .count-pill {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--bg-card);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--r-sm);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      font-size: 0.8rem;
-      outline: none;
-      transition: all 0.2s;
+      color: var(--text-secondary);
     }
 
-    .search-box:focus {
-      border-color: var(--accent);
-    }
-
-    .category-tabs {
+    .search-field {
+      position: relative;
       display: flex;
-      gap: 4px;
+      align-items: center;
+    }
+
+    .search-field svg {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px 0 32px;
+      border-radius: var(--r-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      transition: border-color 0.16s var(--ease);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-border);
+    }
+
+    .category-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px;
       overflow-x: auto;
-      padding: 0 16px 10px 16px;
       border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
       scrollbar-width: none;
     }
 
-    .category-tabs::-webkit-scrollbar {
+    .category-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .cat-tab {
-      padding: 5px 10px;
-      border-radius: 6px;
+    .cat-btn {
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--border-subtle);
       background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-size: 0.73rem;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.15s var(--ease);
     }
 
-    .cat-tab:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.03);
+    .cat-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-default);
     }
 
-    .cat-tab.active {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.3);
-      color: #34d399;
+    .cat-btn.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-canvas);
       font-weight: 600;
     }
 
-    .presets-grid {
+    .presets-scroll {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 14px;
+      padding: 12px 14px 20px;
+    }
+
+    .presets-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: max-content;
-      gap: 12px;
-      align-content: start;
+      gap: 10px;
     }
 
     .preset-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: all 0.2s;
       position: relative;
       display: flex;
       flex-direction: column;
-      height: 165px;
-      min-height: 165px;
+      align-items: stretch;
+      width: 100%;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: border-color 0.16s var(--ease), transform 0.16s var(--ease);
     }
 
     .preset-card:hover {
-      border-color: rgba(16, 185, 129, 0.4);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     .preset-card.active {
       border-color: var(--accent);
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 0 1px var(--accent);
     }
 
-    .preset-card-img-wrap {
-      width: 100%;
-      height: 105px;
-      min-height: 105px;
-      flex-shrink: 0;
-      background: #000;
+    .preset-thumb-wrap {
       position: relative;
+      display: block;
+      width: 100%;
+      height: 90px;
+      flex-shrink: 0;
       overflow: hidden;
+      background: var(--bg-canvas);
     }
 
-    .preset-card-img {
+    .preset-thumb {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s;
+      display: block;
+      transition: transform 0.3s var(--ease);
     }
 
-    .preset-card:hover .preset-card-img {
+    .preset-card:hover .preset-thumb {
       transform: scale(1.05);
     }
 
-    .preset-card-badge {
+    .preset-cat-badge {
       position: absolute;
       top: 6px;
       left: 6px;
-      font-size: 0.62rem;
       padding: 2px 6px;
       border-radius: 4px;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
-      color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(6px);
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
-    .preset-card-check {
-      display: none;
+    .preset-check {
       position: absolute;
       top: 6px;
       right: 6px;
@@ -962,459 +1364,604 @@
       height: 18px;
       border-radius: 50%;
       background: var(--accent);
-      color: #060913;
+      color: var(--bg-canvas);
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 900;
-      box-shadow: 0 0 8px var(--accent);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.16s var(--ease);
     }
 
-    .preset-card.active .preset-card-check {
-      display: flex;
+    .preset-card.active .preset-check {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    .preset-card-body {
-      padding: 8px;
+    .preset-body {
+      padding: 8px 9px 9px;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
-    .preset-card-title {
-      font-size: 0.78rem;
+    .preset-name {
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
+      color: var(--text-primary);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .preset-card-sub {
-      font-size: 0.68rem;
-      color: var(--text-dim);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .presets-empty {
+      grid-column: 1 / -1;
+      padding: 32px 12px;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 0.8rem;
     }
 
-    /* Rendering Progress Laser Overlay */
-    .progress-overlay {
-      display: none;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(6, 9, 19, 0.88);
-      backdrop-filter: blur(16px);
-      z-index: 50;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
-
-    .progress-scanner-box {
-      width: 320px;
-      height: 180px;
-      border-radius: 14px;
-      border: 1px solid var(--border-glow);
-      background: rgba(16, 185, 129, 0.04);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .scanner-line {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(to right, transparent, #10b981, #06b6d4, transparent);
-      box-shadow: 0 0 16px #10b981;
-      animation: scan 2s infinite ease-in-out;
-    }
-
-    @keyframes scan {
-      0% { top: 0%; opacity: 0.2; }
-      50% { top: 100%; opacity: 1; }
-      100% { top: 0%; opacity: 0.2; }
-    }
-
-    .progress-status-text {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .progress-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 300px;
-    }
-
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-dim);
-    }
-
-    .step-item.active {
-      color: #34d399;
-      font-weight: 600;
-    }
-
-    .step-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--text-dim);
-    }
-
-    .step-item.active .step-dot {
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    /* Modal Styles */
-    .modal-backdrop {
-      display: none;
+    /* ============================================================
+       TOAST NOTIFICATION SYSTEM (Replaces window.alert)
+       ============================================================ */
+    .toast-region {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(10px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-card {
-      width: 90%;
-      max-width: 540px;
-      background: #0d1322;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 8px;
+      pointer-events: none;
+      width: min(440px, calc(100vw - 32px));
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--r-lg);
+      background: rgba(20, 20, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-default);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      animation: toast-in 0.2s var(--ease);
+    }
+
+    .toast.success { border-color: rgba(34, 197, 94, 0.35); }
+    .toast.warn { border-color: var(--accent-border); }
+    .toast.error { border-color: rgba(239, 68, 68, 0.4); }
+
+    .toast-msg { flex: 1; line-height: 1.45; }
+
+    .toast-close {
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      padding: 2px;
+      line-height: 1;
+    }
+
+    .toast-close:hover { color: var(--text-primary); }
+
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       SETTINGS MODAL
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-default);
+      border-radius: var(--r-xl);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .modal-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .modal-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
-    .modal-close {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 1.2rem;
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .form-group {
+    .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .form-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .field-label {
+      font-size: 0.78rem;
       font-weight: 500;
+      color: var(--text-primary);
     }
 
-    .form-input {
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--bg-card);
+    .field-input {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--r-md);
+      background: var(--bg-canvas);
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      font-size: 0.85rem;
+      color: var(--text-primary);
       font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .field-input:focus {
       outline: none;
+      border-color: var(--accent-border);
     }
 
-    .form-input:focus {
-      border-color: var(--accent);
-    }
-
-    .form-hint {
+    .field-hint {
       font-size: 0.72rem;
-      color: var(--text-dim);
+      color: var(--text-tertiary);
+      line-height: 1.5;
     }
 
-    .form-hint a {
+    .field-hint a {
       color: var(--accent);
+      text-decoration: none;
+    }
+
+    .field-hint a:hover {
       text-decoration: underline;
     }
 
-    .modal-actions {
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 8px;
     }
 
-    .btn-secondary {
-      padding: 8px 16px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      cursor: pointer;
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (1024px, 768px, 320px)
+       ============================================================ */
+    .drawer-scrim {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 22;
     }
 
-    .btn-primary {
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: var(--accent);
-      border: none;
-      color: #060913;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    .drawer-scrim.open {
+      display: block;
+    }
+
+    @media (max-width: 1120px) {
+      .mode-switcher {
+        display: none;
+      }
+
+      .library-rail {
+        position: fixed;
+        top: var(--header-h);
+        right: 0;
+        bottom: 0;
+        width: min(304px, 88vw);
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.6);
+        transition: transform 0.22s var(--ease), visibility 0.22s;
+      }
+
+      .library-rail.collapsed {
+        transform: translateX(100%);
+        visibility: hidden;
+        width: min(304px, 88vw);
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topbar {
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .topbar-left {
+        gap: 8px;
+      }
+
+      .topbar-right {
+        gap: 4px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .engine-pill,
+      .topbar-divider {
+        display: none;
+      }
+
+      .inspector {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        bottom: 0;
+        width: min(320px, 88vw);
+        transform: translateX(-100%);
+        transition: transform 0.22s var(--ease);
+        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.6);
+      }
+
+      .inspector.mobile-open {
+        transform: translateX(0);
+      }
+
+      .stage {
+        padding: 14px 12px;
+      }
+
+      .empty-state {
+        padding: 24px 18px;
+        max-width: 100%;
+      }
+
+      .empty-title {
+        font-size: 0.98rem;
+      }
+
+      .stage-toolbar {
+        max-width: calc(100vw - 24px);
+        overflow-x: auto;
+      }
+
+      .stage-tool-btn {
+        padding: 0 9px;
+        font-size: 0.72rem;
+      }
+
+      .brand-sub {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="ambient-glow"></div>
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="nav-icon-btn mobile-menu-btn" id="mobileInspectorBtn" onclick="toggleMobileInspector()" aria-label="បើកផ្ទាំងគ្រប់គ្រង">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="15" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
 
-  <!-- Top App Header -->
-  <header>
-    <div class="header-left">
-      <a class="brand-logo" href="#">
-        <div class="logo-badge">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      <a class="brand" href="#">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
           </svg>
         </div>
-        <div class="brand-title">
-          <span>SAL AI STUDIO</span>
+        <div class="brand-text">
+          <span class="brand-name">SAL AI</span>
+          <span class="brand-sub">STUDIO</span>
         </div>
-        <div class="version-tag">V2.0 PRO</div>
       </a>
 
-      <!-- Mode Selector -->
-      <div class="mode-pills">
-        <button class="mode-pill active" onclick="setStudioMode('exterior')">🏛️ ស្ថាបត្យកម្ម</button>
-        <button class="mode-pill" onclick="setStudioMode('interior')">🛋️ ផ្ទៃក្នុង</button>
-        <button class="mode-pill" onclick="setStudioMode('masterplan')">🗺️ ប្លង់មេ</button>
-        <button class="mode-pill" onclick="setStudioMode('diagram')">📐 3D Diagram</button>
-      </div>
+      <nav class="mode-switcher" aria-label="របៀបស្ថាបត្យកម្ម">
+        <button class="mode-btn active" onclick="setStudioMode('exterior', this)" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          <span>ស្ថាបត្យកម្ម</span>
+        </button>
+        <button class="mode-btn" onclick="setStudioMode('interior', this)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>
+          <span>ផ្ទៃក្នុង</span>
+        </button>
+        <button class="mode-btn" onclick="setStudioMode('masterplan', this)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <span>ប្លង់មេ</span>
+        </button>
+        <button class="mode-btn" onclick="setStudioMode('diagram', this)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>3D Diagram</span>
+        </button>
+      </nav>
     </div>
 
-    <div class="header-right">
-      <!-- Active AI Engine Pill -->
-      <div class="status-badge" onclick="openSettingsModal()" title="ចុចដើម្បីកំណត់ API Key ឬម៉ាស៊ីន AI">
-        <div class="status-dot"></div>
-        <span id="headerEngineText">AI Engine: Hugging Face (Active)</span>
-      </div>
+    <div class="topbar-right">
+      <button class="engine-pill" onclick="openSettingsModal()" title="កំណត់ម៉ាស៊ីន AI & API Key">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="headerEngineText">AI Engine Ready</span>
+      </button>
 
-      <!-- VIP Credits -->
-      <div class="credits-badge" title="ចំនួន Credits គ្មានដែនកំណត់">
-        ✨ 9,999 Credits
-      </div>
+      <div class="topbar-divider" aria-hidden="true"></div>
 
-      <!-- Telegram Contact -->
-      <a href="https://t.me/Reachpisal" target="_blank" class="telegram-btn" title="Telegram Reach Pisal">
-        ✈️ Reach Pisal
+      <button class="nav-icon-btn active" id="toggleLibraryBtn" onclick="toggleLibrary()" aria-label="បើក/បិទបណ្ណាល័យស្ទីល" title="បណ្ណាល័យស្ទីល (38)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>ស្ទីល</span>
+      </button>
+
+      <a href="https://t.me/Reachpisal" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram Reach Pisal" title="ទំនាក់ទំនង Reach Pisal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
       </a>
 
-      <!-- Settings Icon -->
-      <button class="icon-btn" onclick="openSettingsModal()" title="Settings">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="nav-icon-btn" onclick="openSettingsModal()" aria-label="ការកំណត់" title="ការកំណត់ API">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </button>
     </div>
   </header>
 
-  <!-- Main Studio Workspace -->
-  <main class="app-workspace">
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
-    <!-- Left Control Panel -->
-    <aside class="control-dock">
+  <!-- Mobile Drawer Scrim -->
+  <div class="drawer-scrim" id="drawerScrim" onclick="closeMobileDrawers()"></div>
 
-      <!-- Section 1: Upload Source 3D Model -->
-      <div class="dock-section">
-        <div class="section-title">
-          <span>១. ផ្ទុកប្លង់ 3D / SketchUp</span>
-          <span style="font-size:0.7rem; color:var(--accent);">ជំហាន ១</span>
-        </div>
+  <!-- Main Workspace -->
+  <main class="workspace">
 
-        <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-          <div class="upload-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
+    <!-- Left Inspector Rail -->
+    <aside class="inspector" id="inspectorRail" aria-label="ផ្ទាំងកំណត់ការ Render">
+      <div class="inspector-scroll">
+
+        <!-- 1. Source 3D Model -->
+        <section class="panel-section">
+          <div class="panel-label-row">
+            <h2 class="panel-label">ប្លង់ 3D ដើម (Source Model)</h2>
+            <button class="text-action-btn" onclick="loadSampleModel()">សាកល្បងគំរូ</button>
           </div>
-          <div class="upload-text">ទម្លាក់រូប ឬចុចដើម្បី Upload</div>
-          <div class="upload-sub">គាំទ្រ SketchUp, 3D Max, Blender ឬប្លង់គំនូរព្រាង</div>
-          <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
-        </div>
 
-        <!-- Preview Box when image is loaded -->
-        <div class="upload-preview-box" id="uploadPreviewBox">
-          <img id="uploadPreviewThumb" class="upload-preview-img" src="" alt="3D Model">
-          <button class="preview-overlay-btn" onclick="clearUploadedImage(event)">✕ ដកចេញ</button>
-        </div>
+          <button type="button" class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-zone-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div class="upload-zone-title">ទម្លាក់រូប ឬចុច Upload</div>
+            <div class="upload-zone-sub">SketchUp, 3ds Max, Blender, CAD</div>
+          </button>
+          <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFileUpload(event)">
 
-        <!-- Sample Model Button -->
-        <button class="sample-btn" onclick="loadSampleModel()">
-          <span>🏠 សាកល្បងម៉ូដែល 3D គំរូ (Sample Villa)</span>
+          <div class="upload-preview" id="uploadPreviewBox">
+            <img id="uploadPreviewThumb" src="" alt="ប្លង់ 3D ដែលបានផ្ទុក">
+            <div class="upload-preview-actions">
+              <button type="button" class="mini-glass-btn" onclick="document.getElementById('fileInput').click()">ប្តូររូប</button>
+              <button type="button" class="mini-glass-btn danger" onclick="clearUploadedImage(event)">ដកចេញ</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Selected Architectural Style -->
+        <section class="panel-section">
+          <div class="panel-label-row">
+            <h2 class="panel-label">ស្ទីលស្ថាបត្យកម្ម</h2>
+            <button class="text-action-btn" onclick="openLibraryAndSearch()">រុករកទាំងអស់ (38)</button>
+          </div>
+
+          <button type="button" class="selected-style-card" onclick="openLibraryAndSearch()" aria-label="ផ្លាស់ប្តូរស្ទីលស្ថាបត្យកម្ម">
+            <img id="activePresetThumb" src="./assets/presets/base_3d.webp" alt="">
+            <div class="selected-style-scrim">
+              <div id="activePresetTitle" class="selected-style-title">Sketchup ទៅជារូបភាពដូចពិត</div>
+              <div id="activePresetDesc" class="selected-style-desc">បំប្លែងម៉ូដែល 3D ឱ្យទៅជារូបភាព Render ដូចពិតៗ</div>
+            </div>
+          </button>
+        </section>
+
+        <!-- 3. Lighting & Atmosphere -->
+        <section class="panel-section">
+          <div class="panel-label-row">
+            <h2 class="panel-label">ពន្លឺ និងបរិយាកាស</h2>
+          </div>
+          <div class="chip-grid-3" role="group" aria-label="ជម្រើសពន្លឺ">
+            <button type="button" class="ctrl-chip active" aria-pressed="true" onclick="setLighting('soft_daylight', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+              <span>ថ្ងៃត្រង់</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('golden_hour', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4m-7 6H3m18 0h-2M5.6 5.6l1.4 1.4m11.4-1.4-1.4 1.4"/><path d="M8 16a4 4 0 0 1 8 0"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+              <span>ព្រឹកព្រលឹម</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('cinematic_overcast', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>រសៀល</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('night_illumination', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span>យប់ប្រណិត</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('neon_twilight', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6m-8-6v6m4-4v6"/></svg>
+              <span>ភ្លៀងស្រាល</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setLighting('studio_soft', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6m-5 4h4"/></svg>
+              <span>ស្ទូឌីយោ</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Camera Perspective -->
+        <section class="panel-section">
+          <div class="panel-label-row">
+            <h2 class="panel-label">មុំកាមេរ៉ា (Camera)</h2>
+          </div>
+          <div class="chip-grid-2" role="group" aria-label="ជម្រើសមុំកាមេរ៉ា">
+            <button type="button" class="ctrl-chip active" aria-pressed="true" onclick="setCamera('eye_level', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>កម្រិតភ្នែក</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('perspective_left', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
+              <span>មុំ 3/4 ឆ្វេង</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('perspective_right', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg>
+              <span>មុំ 3/4 ស្តាំ</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('birds_eye', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>បក្សីហើរ 45°</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('top_down', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+              <span>ប្លង់ពីលើ</span>
+            </button>
+            <button type="button" class="ctrl-chip" aria-pressed="false" onclick="setCamera('isometric', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <span>3D Isometric</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. Custom Prompt -->
+        <section class="panel-section">
+          <div class="panel-label-row">
+            <label for="promptInput" class="panel-label">ការណែនាំបន្ថែម (Prompt)</label>
+          </div>
+          <textarea id="promptInput" class="prompt-textarea" placeholder="ឧ. បន្ថែមអាងហែលទឹក, សួនច្បារដើមត្នោត, ភ្លើង LED កក់ក្តៅ, កញ្ចក់ឆ្លុះ..."></textarea>
+          <div class="quick-tags">
+            <button type="button" class="quick-tag" onclick="appendPrompt('អាងហែលទឹកប្រណិត (Luxury swimming pool)')">+ អាងហែលទឹក</button>
+            <button type="button" class="quick-tag" onclick="appendPrompt('ដើមត្នោត និងសួនច្បារបៃតង (Tropical palm landscaping)')">+ ដើមត្នោត</button>
+            <button type="button" class="quick-tag" onclick="appendPrompt('ភ្លើង LED កក់ក្តៅ (Warm interior architectural lights)')">+ ភ្លើងកក់ក្តៅ</button>
+            <button type="button" class="quick-tag" onclick="appendPrompt('កញ្ចក់ថ្លាឆ្លុះ (Clear reflective architectural glass)')">+ កញ្ចក់ថ្លា</button>
+            <button type="button" class="quick-tag" onclick="appendPrompt('ផ្លូវកៅស៊ូទំនើប និងឡានប្រណិត (Clean driveway with luxury car)')">+ ឡានប្រណិត</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sticky Bottom Render Button -->
+      <div class="inspector-footer">
+        <button id="renderBtn" type="button" class="render-cta" onclick="executeRender()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+          <span>ចាប់ផ្ដើម Render</span>
+          <span class="kbd-hint" aria-hidden="true">Ctrl+↵</span>
         </button>
       </div>
-
-      <!-- Section 2: Selected Preset Info -->
-      <div class="dock-section">
-        <div class="section-title">
-          <span>២. ស្ទីលស្ថាបត្យកម្ម</span>
-          <button class="browse-all-btn" onclick="focusPresetSearch()">រុករកទាំងអស់ (38)</button>
-        </div>
-
-        <div class="active-preset-banner" id="activePresetBanner">
-          <img id="activePresetThumb" class="preset-mini-img" src="/assets/presets/base_3d.webp" alt="Active Preset">
-          <div class="preset-mini-info">
-            <div id="activePresetTitle" class="preset-mini-title">Sketchup ទៅជារូបភាពដូចពិត</div>
-            <div id="activePresetDesc" class="preset-mini-desc">បំប្លែងម៉ូដែល 3D ឱ្យទៅជារូបភាព Render ដូចពិតៗ</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 3: Atmosphere & Lighting -->
-      <div class="dock-section">
-        <div class="section-title">
-          <span>៣. ពន្លឺ & បរិយាកាស</span>
-        </div>
-        <div class="pills-grid-3">
-          <div class="select-pill active" onclick="setLighting('soft_daylight', this)">☀️ ថ្ងៃត្រង់</div>
-          <div class="select-pill" onclick="setLighting('golden_hour', this)">🌅 ព្រឹកព្រលឹម</div>
-          <div class="select-pill" onclick="setLighting('cinematic_overcast', this)">🌇 រសៀល</div>
-          <div class="select-pill" onclick="setLighting('night_illumination', this)">🌙 យប់ប្រណិត</div>
-          <div class="select-pill" onclick="setLighting('neon_twilight', this)">🌧️ ភ្លៀងស្រាល</div>
-          <div class="select-pill" onclick="setLighting('studio_soft', this)">💡 ពន្លឺស្ទូឌីយោ</div>
-        </div>
-      </div>
-
-      <!-- Section 4: Camera Perspective -->
-      <div class="dock-section">
-        <div class="section-title">
-          <span>៤. មុំកាមេរ៉ា (Camera)</span>
-        </div>
-        <div class="pills-grid">
-          <div class="select-pill active" onclick="setCamera('eye_level', this)">👁️ ទិដ្ឋភាពភ្នែកមើល</div>
-          <div class="select-pill" onclick="setCamera('perspective_left', this)">📐 មុំ 3/4 ឆ្វេង</div>
-          <div class="select-pill" onclick="setCamera('perspective_right', this)">📐 មុំ 3/4 ស្តាំ</div>
-          <div class="select-pill" onclick="setCamera('birds_eye', this)">🦅 បក្សីហើរ 45°</div>
-          <div class="select-pill" onclick="setCamera('top_down', this)">⬇️ ប្លង់ពីលើកាត់ត្រង់</div>
-          <div class="select-pill" onclick="setCamera('isometric', this)">🧊 3D Isometric</div>
-        </div>
-      </div>
-
-      <!-- Section 5: Custom Prompt & Tags -->
-      <div class="dock-section">
-        <div class="section-title">
-          <span>៥. ការណែនាំបន្ថែម (Prompt)</span>
-        </div>
-        <textarea id="promptInput" class="prompt-box" placeholder="ឧ. បន្ថែមអាងហែលទឹក, សួនច្បារដើមត្នោត, ឡានទំនើប, ភ្លើង LED កក់ក្តៅ, កញ្ចក់ឆ្លុះ..."></textarea>
-        <div class="quick-tags">
-          <div class="quick-tag" onclick="appendPrompt('អាងហែលទឹកប្រណិត (Luxury swimming pool)')">+ អាងហែលទឹក</div>
-          <div class="quick-tag" onclick="appendPrompt('ដើមត្នោត និងសួនច្បារបៃតង (Tropical palm landscaping)')">+ ដើមត្នោត</div>
-          <div class="quick-tag" onclick="appendPrompt('ភ្លើង LED កក់ក្តៅ (Warm interior architectural lights)')">+ ភ្លើងកក់ក្តៅ</div>
-          <div class="quick-tag" onclick="appendPrompt('កញ្ចក់ថ្លាឆ្លុះ (Clear reflective architectural glass)')">+ កញ្ចក់ថ្លា</div>
-          <div class="quick-tag" onclick="appendPrompt('ផ្លូវកៅស៊ូទំនើប (Clean asphalt driveway with luxury car)')">+ ឡានប្រណិត</div>
-        </div>
-      </div>
-
-      <!-- Render Action Button -->
-      <button id="renderBtn" class="render-btn" onclick="executeRender()">
-        <span>✨ ចាប់ផ្តើម Render (Render Architecture)</span>
-      </button>
-
     </aside>
 
-    <!-- Center Stage Canvas -->
-    <section class="stage-area" id="stageArea">
+    <!-- Center Viewport Stage -->
+    <section class="stage" id="stageArea" aria-label="ផ្ទាំងបង្ហាញរូបភាពស្ថាបត្យកម្ម">
 
-      <!-- Floating Toolbar -->
-      <div class="stage-toolbar" id="stageToolbar" style="display:none;">
-        <button class="tool-btn active" id="viewSplitBtn" onclick="setViewMode('split')">
-          <span>◄ Before / After ►</span>
-        </button>
-        <button class="tool-btn" id="viewAfterBtn" onclick="setViewMode('after')">
-          <span>រូបភាព Render</span>
-        </button>
-        <button class="tool-btn" id="viewBeforeBtn" onclick="setViewMode('before')">
-          <span>ប្លង់ដើម 3D</span>
-        </button>
-        <button class="tool-btn primary" onclick="downloadRender()">
-          <span>📥 Download High-Res</span>
+      <!-- Floating Top View Controls -->
+      <div class="stage-toolbar" id="stageToolbar" role="toolbar" aria-label="ការគ្រប់គ្រងរូបភាព">
+        <button type="button" class="stage-tool-btn active" id="viewSplitBtn" onclick="setViewMode('split')">ប្រៀបធៀប</button>
+        <button type="button" class="stage-tool-btn" id="viewAfterBtn" onclick="setViewMode('after')">រូប Render</button>
+        <button type="button" class="stage-tool-btn" id="viewBeforeBtn" onclick="setViewMode('before')">ប្លង់ 3D</button>
+        <div class="stage-tool-sep" aria-hidden="true"></div>
+        <button type="button" class="stage-tool-btn download" onclick="downloadRender()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>ទាញយក 8K</span>
         </button>
       </div>
 
-      <!-- Viewport Stage Container -->
-      <div class="stage-canvas-container" id="stageCanvasContainer">
+      <!-- Canvas Frame -->
+      <div class="stage-frame" id="stageFrame">
 
-        <!-- Empty State (No image loaded) -->
-        <div class="stage-empty-state" id="stageEmptyState">
-          <div class="empty-graphic">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M2 12h20M12 2v20M7 7l10 10M17 7L7 17"/>
+        <!-- Empty State -->
+        <div class="empty-state" id="stageEmptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/>
+              <path d="M5 21V7l7-4 7 4v14"/>
+              <path d="M9 21v-6h6v6"/>
+              <path d="M9 10h.01M15 10h.01"/>
             </svg>
           </div>
-          <div class="empty-title">សូមផ្ទុកប្លង់ 3D ឬ SketchUp របស់អ្នក</div>
-          <div class="empty-subtitle">
-            ទាញទម្លាក់ File រូបភាព ឬ Screenshot ពី SketchUp ចូលទីនេះ ដើម្បីចាប់ផ្តើមបំប្លែងទៅជារូបភាពស្ថាបត្យកម្មកម្រិត 8K UHD ដូចពិតប្រាកដ។
+          <h1 class="empty-title">ផ្ទុកប្លង់ 3D ឬ SketchUp ដើម្បីចាប់ផ្ដើម</h1>
+          <p class="empty-desc">
+            ទាញទម្លាក់រូបភាព ឬ Screenshot ពី SketchUp ចូលផ្ទាំងនេះ ដើម្បីបំប្លែងទៅជារូបភាពស្ថាបត្យកម្មកម្រិត 8K UHD ដូចពិតប្រាកដ។
+          </p>
+          <div class="empty-actions">
+            <button type="button" class="btn-primary-sm" onclick="document.getElementById('fileInput').click()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>ជ្រើសរើសរូប 3D</span>
+            </button>
+            <button type="button" class="btn-secondary-sm" onclick="loadSampleModel()">
+              <span>សាកល្បងវីឡាគំរូ</span>
+            </button>
           </div>
-          <button class="sample-btn" style="width: auto; padding: 10px 20px; font-weight: 600;" onclick="loadSampleModel()">
-            <span>✨ សាកល្បងម៉ូដែល 3D គំរូ (Try Sample Villa)</span>
-          </button>
         </div>
 
-        <!-- Before / After Interactive Comparator -->
-        <div class="comparator-wrapper" id="comparatorWrapper">
-          <!-- Background: Original 3D / Wireframe (Before) -->
-          <img id="comparatorBeforeImg" class="comparator-img comparator-before" src="" alt="3D Model (Before)">
-          <div class="comparator-tag tag-before">ប្លង់ 3D / SKETCHUP</div>
+        <!-- Pixel-Perfect Before/After Comparator -->
+        <div class="comparator" id="comparatorWrapper" style="--split: 50%;">
+          <img id="comparatorBeforeImg" class="comparator-base" src="" alt="ប្លង់ 3D ដើម">
+          <img id="comparatorAfterImg" class="comparator-after-img" src="" alt="រូបភាព Render ស្ថាបត្យកម្ម">
 
-          <!-- Foreground: Photorealistic AI Render (After) -->
-          <div class="comparator-after-wrapper" id="comparatorAfterWrapper">
-            <img id="comparatorAfterImg" class="comparator-img comparator-after" src="" alt="Render (After)">
-            <div class="comparator-tag tag-after">SAL AI RENDER (ដូចពិត)</div>
-          </div>
+          <span class="comparator-badge after" id="tagAfter">SAL AI RENDER</span>
+          <span class="comparator-badge before" id="tagBefore">3D MODEL</span>
 
-          <!-- Draggable Divider Handle -->
-          <div class="comparator-handle" id="comparatorHandle">
-            <div class="handle-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+          <div class="comparator-divider" id="comparatorHandle">
+            <div class="comparator-knob" role="slider" tabindex="0" aria-label="រំកិលដើម្បីប្រៀបធៀបមុន និងក្រោយ Render" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="8 7 3 12 8 17"></polyline>
+                <polyline points="16 7 21 12 16 17"></polyline>
               </svg>
             </div>
           </div>
@@ -1423,110 +1970,121 @@
       </div>
 
       <!-- Rendering Progress Overlay -->
-      <div class="progress-overlay" id="progressOverlay">
-        <div class="progress-scanner-box">
-          <div class="scanner-line"></div>
-          <div style="font-size:2.5rem;">✨</div>
-        </div>
-        <div class="progress-status-text" id="progressText">កំពុងវិភាគទម្រង់ និង Perspective 3D...</div>
-        <div class="progress-steps">
-          <div class="step-item active" id="step1">
-            <div class="step-dot"></div>
-            <span>១. វិភាគធរណីមាត្រ និង Perspective 3D</span>
+      <div class="render-overlay" id="progressOverlay" role="status" aria-busy="true">
+        <div class="render-card">
+          <div class="render-headline" id="progressText">កំពុងវិភាគធរណីមាត្រ និង Perspective 3D...</div>
+          <div class="render-bar-track">
+            <div class="render-bar-fill"></div>
           </div>
-          <div class="step-item" id="step2">
-            <div class="step-dot"></div>
-            <span>២. បំពាក់សម្ភារៈ បៃតង និងទេសភាពជុំវិញ</span>
-          </div>
-          <div class="step-item" id="step3">
-            <div class="step-dot"></div>
-            <span>៣. គណនាពន្លឺធម្មជាតិ និង Reflection</span>
-          </div>
-          <div class="step-item" id="step4">
-            <div class="step-dot"></div>
-            <span>៤. បញ្ចប់រូបភាពស្ថាបត្យកម្ម 8K UHD</span>
+          <div class="render-steps">
+            <div class="render-step active" id="step1">
+              <span class="render-step-dot"></span>
+              <span>វិភាគធរណីមាត្រ និង Perspective 3D</span>
+            </div>
+            <div class="render-step" id="step2">
+              <span class="render-step-dot"></span>
+              <span>បំពាក់សម្ភារៈ រុក្ខជាតិ និងទេសភាព</span>
+            </div>
+            <div class="render-step" id="step3">
+              <span class="render-step-dot"></span>
+              <span>គណនាពន្លឺធម្មជាតិ និង Reflection</span>
+            </div>
+            <div class="render-step" id="step4">
+              <span class="render-step-dot"></span>
+              <span>បញ្ចប់រូបភាពស្ថាបត្យកម្ម 8K UHD</span>
+            </div>
           </div>
         </div>
       </div>
 
     </section>
 
-    <!-- Right Presets Library Panel -->
-    <aside class="presets-drawer">
-      <div class="presets-header">
-        <div class="presets-title-row">
-          <div class="presets-title">
+    <!-- Right Collapsible Style Library -->
+    <aside class="library-rail" id="libraryRail" aria-label="បណ្ណាល័យស្ទីលស្ថាបត្យកម្ម">
+      <div class="library-header">
+        <div class="library-title-row">
+          <div class="library-title">
             <span>បណ្ណាល័យស្ទីល</span>
+            <span class="count-pill" id="presetsCountBadge">38</span>
           </div>
-          <div class="presets-count" id="presetsCountBadge">38 ស្ទីល</div>
+          <button type="button" class="nav-icon-btn" onclick="toggleLibrary()" aria-label="បិទបណ្ណាល័យស្ទីល" title="បិទ">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
-        <input type="text" id="presetSearchInput" class="search-box" placeholder="🔍 ស្វែងរកស្ទីល (ឧ. វីឡា, ផ្ទះល្វែង, ប្លង់មេ...)" oninput="filterPresets()">
+
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="presetSearchInput" class="search-input" aria-label="ស្វែងរកស្ទីល" placeholder="ស្វែងរកស្ទីល (វីឡា, ផ្ទះល្វែង, ប្លង់មេ...)" oninput="filterPresets()">
+        </div>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="category-tabs" id="categoryTabs">
-        <button class="cat-tab active" onclick="setPresetCategory('all', this)">ទាំងអស់ (38)</button>
-        <button class="cat-tab" onclick="setPresetCategory('villa', this)">🏡 វីឡាប្រណិត</button>
-        <button class="cat-tab" onclick="setPresetCategory('shophouse', this)">🏢 ផ្ទះអាជីវកម្ម</button>
-        <button class="cat-tab" onclick="setPresetCategory('interior', this)">🛋️ ផ្ទៃក្នុង</button>
-        <button class="cat-tab" onclick="setPresetCategory('masterplan', this)">🗺️ ប្លង់មេ</button>
-        <button class="cat-tab" onclick="setPresetCategory('diagram', this)">📐 ដ្យាក្រាម 3D</button>
-        <button class="cat-tab" onclick="setPresetCategory('atmosphere', this)">⛅ បរិយាកាស</button>
-        <button class="cat-tab" onclick="setPresetCategory('exterior', this)">🏛️ ទូទៅ</button>
+      <div class="category-bar" id="categoryTabs" role="tablist" aria-label="ប្រភេទស្ទីល">
+        <button type="button" class="cat-btn active" role="tab" aria-selected="true" onclick="setPresetCategory('all', this)">ទាំងអស់</button>
+        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('villa', this)">វីឡាប្រណិត</button>
+        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('shophouse', this)">ផ្ទះអាជីវកម្ម</button>
+        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('interior', this)">ផ្ទៃក្នុង</button>
+        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('masterplan', this)">ប្លង់មេ</button>
+        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('diagram', this)">ដ្យាក្រាម 3D</button>
+        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('atmosphere', this)">បរិយាកាស</button>
+        <button type="button" class="cat-btn" role="tab" aria-selected="false" onclick="setPresetCategory('exterior', this)">ទូទៅ</button>
       </div>
 
-      <!-- Scrollable Presets Grid -->
-      <div class="presets-grid" id="presetsGrid">
-        <!-- Dynamically populated from /api/presets -->
+      <div class="presets-scroll">
+        <div class="presets-grid" id="presetsGrid">
+          <!-- Populated from ./api/presets or ./data/presets.json -->
+        </div>
       </div>
     </aside>
 
   </main>
 
   <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal" onclick="closeSettingsModal(event)">
-    <div class="modal-card" onclick="event.stopPropagation()">
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="closeSettingsModal(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <div class="modal-title">⚙️ ការកំណត់ម៉ាស៊ីន AI (AI Engines)</div>
-        <button class="modal-close" onclick="closeSettingsModal()">&times;</button>
+        <h2 class="modal-title" id="settingsTitle">ការកំណត់ម៉ាស៊ីន AI (API Engines)</h2>
+        <button type="button" class="nav-icon-btn" onclick="closeSettingsModal()" aria-label="បិទផ្ទាំងការកំណត់">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
-      <!-- Hugging Face (100% Free Engine) -->
-      <div class="form-group">
-        <label class="form-label">Hugging Face Access Token (100% Free - គ្មានការគិតថ្លៃ)</label>
-        <input type="password" id="hfTokenInput" class="form-input" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxx">
-        <div class="form-hint">
-          ម៉ាស៊ីន Free FLUX.1 Schnell ដោយឥតគិតថ្លៃ! យក Token ដោយឥតគិតថ្លៃនៅ <a href="https://huggingface.co/settings/tokens" target="_blank">huggingface.co/settings/tokens</a> (ជ្រើសរើស Read Permission)
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="falKeyInput">FAL.AI Key (Native Architecture Engine)</label>
+          <input type="password" id="falKeyInput" class="field-input" placeholder="xxxx-xxxx:yyyy">
+          <p class="field-hint">
+            ម៉ាស៊ីន Render ស្ថាបត្យកម្មល្បឿនលឿនដូច Sombok AI — យក Key នៅ <a href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener noreferrer">fal.ai/dashboard/keys</a>
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="hfTokenInput">Hugging Face Access Token (Free Engine)</label>
+          <input type="password" id="hfTokenInput" class="field-input" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxx">
+          <p class="field-hint">
+            ប្រើ FLUX.1 Schnell ដោយឥតគិតថ្លៃ — យក Token នៅ <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer">huggingface.co/settings/tokens</a>
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="geminiKeyInput">Google Gemini API Key</label>
+          <input type="password" id="geminiKeyInput" class="field-input" placeholder="AIzaSyxxxxxxxxxxxxxxxxxxxxxx">
+          <p class="field-hint">
+            យក API Key នៅ <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (ត្រូវការ Billing សម្រាប់រូបភាព)
+          </p>
         </div>
       </div>
 
-      <!-- Google Gemini API Key -->
-      <div class="form-group">
-        <label class="form-label">Google Gemini API Key (Google AI Studio)</label>
-        <input type="password" id="geminiKeyInput" class="form-input" placeholder="AIzaSyxxxxxxxxxxxxxxxxxxxxxx">
-        <div class="form-hint">
-          យក API Key ដោយឥតគិតថ្លៃនៅ <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>
-        </div>
-      </div>
-
-      <!-- FAL.AI Key -->
-      <div class="form-group">
-        <label class="form-label">FAL.AI Key (Sal AI Studio Native Engine)</label>
-        <input type="password" id="falKeyInput" class="form-input" placeholder="xxxx-xxxx:yyyy">
-        <div class="form-hint">
-          ម៉ាស៊ីន Render ល្បឿនលឿនបំផុតរបស់ Sal AI Studio Native! យក Key នៅ <a href="https://fal.ai/dashboard/keys" target="_blank">fal.ai/dashboard/keys</a>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="closeSettingsModal()">បិទ</button>
-        <button class="btn-primary" onclick="saveApiKeys()">រក្សាទុក & ភ្ជាប់ (Save & Connect)</button>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary-sm" onclick="closeSettingsModal()">បិទ</button>
+        <button type="button" class="btn-primary-sm" onclick="saveApiKeys()">រក្សាទុក & ភ្ជាប់</button>
       </div>
     </div>
   </div>
 
   <script>
-    // State
     const appState = {
       allPresets: [],
       activePreset: null,
@@ -1537,7 +2095,8 @@
       renderedImageB64: null,
       isRendering: false,
       sliderPos: 50,
-      activeViewMode: 'split'
+      activeViewMode: 'split',
+      libraryOpen: window.innerWidth > 1120
     };
 
     function resolvePath(url) {
@@ -1546,14 +2105,123 @@
       return url.replace(/^\/+/, './');
     }
 
-    // Initialize App
+    // Toast notification (non-blocking)
+    function showToast(message, type = 'info') {
+      const region = document.getElementById('toastRegion');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `
+        <span class="toast-msg">${message}</span>
+        <button type="button" class="toast-close" aria-label="បិទ" onclick="this.parentElement.remove()">✕</button>
+      `;
+      region.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4500);
+    }
+
+    // Initialization
     document.addEventListener('DOMContentLoaded', async () => {
+      syncLibraryLayout();
       await loadPresets();
       await checkConfig();
       initComparator();
+      initDragAndDrop();
+      initKeyboardShortcuts();
+
+      // Optional preview mode via URL query (?demo=split)
+      if (new URLSearchParams(window.location.search).get('demo') === 'split') {
+        setSourceImage('./latest_user_sketch.png');
+        const demoAfter = appState.allPresets[3]?.preview || './assets/presets/mansion.webp';
+        appState.renderedImageB64 = demoAfter;
+        document.getElementById('comparatorAfterImg').src = demoAfter;
+        setViewMode('split');
+      }
     });
 
-    // Load Presets (Works both on Local Server and static GitHub Pages)
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1120) {
+        document.getElementById('drawerScrim').classList.remove('open');
+        document.getElementById('inspectorRail').classList.remove('mobile-open');
+      }
+    });
+
+    function initKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSettingsModal();
+          closeMobileDrawers();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !appState.isRendering) {
+          executeRender();
+        }
+      });
+    }
+
+    // Layout & Drawers
+    function syncLibraryLayout() {
+      const rail = document.getElementById('libraryRail');
+      const btn = document.getElementById('toggleLibraryBtn');
+      if (appState.libraryOpen) {
+        rail.classList.remove('collapsed');
+        btn.classList.add('active');
+        if (window.innerWidth <= 1120) {
+          document.getElementById('drawerScrim').classList.add('open');
+        }
+      } else {
+        rail.classList.add('collapsed');
+        btn.classList.remove('active');
+        if (!document.getElementById('inspectorRail').classList.contains('mobile-open')) {
+          document.getElementById('drawerScrim').classList.remove('open');
+        }
+      }
+    }
+
+    function toggleLibrary() {
+      appState.libraryOpen = !appState.libraryOpen;
+      if (appState.libraryOpen && window.innerWidth <= 820) {
+        document.getElementById('inspectorRail').classList.remove('mobile-open');
+      }
+      syncLibraryLayout();
+    }
+
+    function toggleMobileInspector() {
+      const rail = document.getElementById('inspectorRail');
+      const isOpen = rail.classList.toggle('mobile-open');
+      if (isOpen) {
+        appState.libraryOpen = false;
+        syncLibraryLayout();
+        document.getElementById('drawerScrim').classList.add('open');
+      } else {
+        document.getElementById('drawerScrim').classList.remove('open');
+      }
+    }
+
+    function closeMobileDrawers() {
+      document.getElementById('inspectorRail').classList.remove('mobile-open');
+      if (window.innerWidth <= 1120) {
+        appState.libraryOpen = false;
+        syncLibraryLayout();
+      }
+      document.getElementById('drawerScrim').classList.remove('open');
+    }
+
+    function openLibraryAndSearch() {
+      if (!appState.libraryOpen) {
+        appState.libraryOpen = true;
+        if (window.innerWidth <= 820) {
+          document.getElementById('inspectorRail').classList.remove('mobile-open');
+        }
+        syncLibraryLayout();
+      }
+      setTimeout(() => {
+        const input = document.getElementById('presetSearchInput');
+        input.focus();
+        input.select();
+      }, 120);
+    }
+
+    // Load Presets
     async function loadPresets() {
       try {
         let res;
@@ -1569,17 +2237,16 @@
           preview: resolvePath(p.preview)
         }));
         renderPresetsGrid(appState.allPresets);
-        
-        // Set first preset as default
         if (appState.allPresets.length > 0) {
-          selectPreset(appState.allPresets[0].id);
+          selectPreset(appState.allPresets[0].id, false);
         }
       } catch (err) {
         console.error('Failed to load presets:', err);
+        showToast('មិនអាចទាញយកបណ្ណាល័យស្ទីលបានទេ', 'error');
       }
     }
 
-    // Check Connected Engine Config
+    // Check API Engine Config
     async function checkConfig() {
       try {
         const localGemini = localStorage.getItem('sal_gemini_key');
@@ -1596,7 +2263,7 @@
             const cfg = await res.json();
             const headerText = document.getElementById('headerEngineText');
             if (cfg.active_engine) {
-              headerText.textContent = `AI Engine: ${cfg.active_engine}`;
+              headerText.textContent = cfg.active_engine;
             }
             if (cfg.masked_hf_token && !localHf) document.getElementById('hfTokenInput').value = cfg.masked_hf_token;
             if (cfg.masked_gemini_key && !localGemini) document.getElementById('geminiKeyInput').value = cfg.masked_gemini_key;
@@ -1604,36 +2271,8 @@
           }
         } catch {}
       } catch (err) {
-        console.error('Failed to load config:', err);
+        console.error('Config check error:', err);
       }
-    }
-
-    // Render Presets Grid
-    function renderPresetsGrid(presets) {
-      const grid = document.getElementById('presetsGrid');
-      grid.innerHTML = '';
-
-      presets.forEach(p => {
-        const card = document.createElement('div');
-        card.className = `preset-card ${appState.activePreset && appState.activePreset.id === p.id ? 'active' : ''}`;
-        card.id = `preset-card-${p.id}`;
-        card.onclick = () => selectPreset(p.id);
-
-        card.innerHTML = `
-          <div class="preset-card-img-wrap">
-            <img class="preset-card-img" src="${p.preview}" alt="${p.title_kh}" loading="lazy" onerror="this.src='/assets/presets/base_3d.webp'">
-            <div class="preset-card-badge">${getCategoryLabel(p.category)}</div>
-            <div class="preset-card-check">✓</div>
-          </div>
-          <div class="preset-card-body">
-            <div class="preset-card-title">${p.title_kh}</div>
-            <div class="preset-card-sub">${p.title_en || p.id}</div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-
-      document.getElementById('presetsCountBadge').textContent = `${presets.length} ស្ទីល`;
     }
 
     function getCategoryLabel(cat) {
@@ -1650,33 +2289,83 @@
       return map[cat] || 'ទូទៅ';
     }
 
-    // Select Preset
-    function selectPreset(presetId) {
+    // Render Presets Grid
+    function renderPresetsGrid(presets) {
+      const grid = document.getElementById('presetsGrid');
+      grid.innerHTML = '';
+
+      if (!presets.length) {
+        grid.innerHTML = '<div class="presets-empty">រកមិនឃើញស្ទីលដែលត្រូវនឹងការស្វែងរកទេ</div>';
+        document.getElementById('presetsCountBadge').textContent = '0';
+        return;
+      }
+
+      presets.forEach(p => {
+        const isActive = appState.activePreset && appState.activePreset.id === p.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `preset-card ${isActive ? 'active' : ''}`;
+        card.id = `preset-card-${p.id}`;
+        card.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        card.onclick = () => selectPreset(p.id, true);
+
+        card.innerHTML = `
+          <div class="preset-thumb-wrap">
+            <img class="preset-thumb" src="${p.preview}" alt="" loading="lazy" onerror="this.src='./assets/presets/base_3d.webp'">
+            <span class="preset-cat-badge">${getCategoryLabel(p.category)}</span>
+            <span class="preset-check" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+          </div>
+          <div class="preset-body">
+            <span class="preset-name">${p.title_kh}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('presetsCountBadge').textContent = String(presets.length);
+    }
+
+    function selectPreset(presetId, fromUser = false) {
       const found = appState.allPresets.find(p => p.id === presetId);
       if (!found) return;
 
       appState.activePreset = found;
 
-      // Update UI active card
-      document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.preset-card').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       const activeEl = document.getElementById(`preset-card-${presetId}`);
-      if (activeEl) activeEl.classList.add('active');
+      if (activeEl) {
+        activeEl.classList.add('active');
+        activeEl.setAttribute('aria-pressed', 'true');
+      }
 
-      // Update Dock Banner
       document.getElementById('activePresetThumb').src = found.preview;
       document.getElementById('activePresetTitle').textContent = found.title_kh;
-      document.getElementById('activePresetDesc').textContent = found.desc_kh || found.title_en;
+      document.getElementById('activePresetDesc').textContent = found.desc_kh || found.title_en || '';
+
+      if (fromUser && window.innerWidth <= 1120) {
+        appState.libraryOpen = false;
+        syncLibraryLayout();
+      }
     }
 
-    // Filter by category
     function setPresetCategory(category, el) {
       appState.activeCategory = category;
-      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-      el.classList.add('active');
+      document.querySelectorAll('.cat-btn').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      if (el) {
+        el.classList.add('active');
+        el.setAttribute('aria-selected', 'true');
+      }
       filterPresets();
     }
 
-    // Search & Filter
     function filterPresets() {
       const q = document.getElementById('presetSearchInput').value.toLowerCase().trim();
       let filtered = appState.allPresets;
@@ -1686,225 +2375,262 @@
       }
 
       if (q) {
-        filtered = filtered.filter(p => 
-          p.title_kh.toLowerCase().includes(q) || 
-          p.title_en.toLowerCase().includes(q) ||
-          p.id.toLowerCase().includes(q)
+        filtered = filtered.filter(p =>
+          (p.title_kh || '').toLowerCase().includes(q) ||
+          (p.title_en || '').toLowerCase().includes(q) ||
+          (p.id || '').toLowerCase().includes(q)
         );
       }
 
       renderPresetsGrid(filtered);
     }
 
-    function focusPresetSearch() {
-      const input = document.getElementById('presetSearchInput');
-      input.focus();
-      input.select();
-    }
+    function setStudioMode(mode, el) {
+      document.querySelectorAll('.mode-btn').forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+      });
+      if (el) {
+        el.classList.add('active');
+        el.setAttribute('aria-pressed', 'true');
+      }
 
-    // Studio Mode Tab
-    function setStudioMode(mode) {
-      document.querySelectorAll('.mode-pill').forEach(p => p.classList.remove('active'));
-      event.target.classList.add('active');
-
-      // Map to category
       const catMap = {
-        exterior: 'villa',
+        exterior: 'all',
         interior: 'interior',
         masterplan: 'masterplan',
         diagram: 'diagram'
       };
       const targetCat = catMap[mode] || 'all';
-      const catBtn = Array.from(document.querySelectorAll('.cat-tab')).find(b => b.textContent.includes(getCategoryLabel(targetCat)));
-      if (catBtn) {
-        setPresetCategory(targetCat, catBtn);
-      }
+      const catBtns = Array.from(document.querySelectorAll('.cat-btn'));
+      const matched = catBtns.find(b => b.getAttribute('onclick')?.includes(`'${targetCat}'`));
+      setPresetCategory(targetCat, matched || catBtns[0]);
     }
 
-    // Lighting Pill Selection
     function setLighting(lighting, el) {
       appState.activeLighting = lighting;
-      el.parentElement.querySelectorAll('.select-pill').forEach(p => p.classList.remove('active'));
+      el.parentElement.querySelectorAll('.ctrl-chip').forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+      });
       el.classList.add('active');
+      el.setAttribute('aria-pressed', 'true');
     }
 
-    // Camera Perspective Selection
     function setCamera(camera, el) {
       appState.activeCamera = camera;
-      el.parentElement.querySelectorAll('.select-pill').forEach(p => p.classList.remove('active'));
+      el.parentElement.querySelectorAll('.ctrl-chip').forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+      });
       el.classList.add('active');
+      el.setAttribute('aria-pressed', 'true');
     }
 
-    // Quick tag prompt insertion
     function appendPrompt(text) {
       const box = document.getElementById('promptInput');
-      if (box.value.trim()) {
-        box.value += ', ' + text;
-      } else {
-        box.value = text;
-      }
+      box.value = box.value.trim() ? `${box.value.trim()}, ${text}` : text;
       box.focus();
     }
 
-    // Upload Handler
+    // Image Upload & Drag-and-Drop (both dropZone and entire canvas!)
     function handleFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
+      readImageFile(file);
+    }
 
+    function readImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast('សូមជ្រើសរើសឯកសារជារូបភាព (PNG, JPG, WEBP)', 'warn');
+        return;
+      }
       const reader = new FileReader();
-      reader.onload = (event) => {
-        setSourceImage(event.target.result);
-      };
+      reader.onload = (event) => setSourceImage(event.target.result);
       reader.readAsDataURL(file);
+    }
+
+    function initDragAndDrop() {
+      const dropZone = document.getElementById('dropZone');
+      const stageArea = document.getElementById('stageArea');
+
+      ['dragenter', 'dragover'].forEach(name => {
+        dropZone.addEventListener(name, (e) => {
+          e.preventDefault();
+          dropZone.classList.add('dragover');
+        });
+        stageArea.addEventListener(name, (e) => {
+          e.preventDefault();
+          stageArea.classList.add('canvas-dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(name => {
+        dropZone.addEventListener(name, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('dragover');
+        });
+        stageArea.addEventListener(name, (e) => {
+          e.preventDefault();
+          stageArea.classList.remove('canvas-dragover');
+        });
+      });
+
+      const handleDrop = (e) => {
+        const files = e.dataTransfer?.files;
+        if (files && files.length > 0) readImageFile(files[0]);
+      };
+      dropZone.addEventListener('drop', handleDrop);
+      stageArea.addEventListener('drop', handleDrop);
     }
 
     function setSourceImage(dataUrl) {
       appState.sourceImageB64 = dataUrl;
+      appState.renderedImageB64 = null;
+
       document.getElementById('uploadPreviewThumb').src = dataUrl;
       document.getElementById('uploadPreviewBox').style.display = 'block';
       document.getElementById('dropZone').style.display = 'none';
 
-      // Update comparator before image
       document.getElementById('comparatorBeforeImg').src = dataUrl;
+      document.getElementById('comparatorAfterImg').src = dataUrl;
 
-      // Show comparator wrapper, hide empty state
       document.getElementById('stageEmptyState').style.display = 'none';
       document.getElementById('comparatorWrapper').style.display = 'block';
       document.getElementById('stageToolbar').style.display = 'flex';
 
-      // If no rendered image yet, display before image on after wrapper too
-      if (!appState.renderedImageB64) {
-        document.getElementById('comparatorAfterImg').src = dataUrl;
-      }
-
-      updateComparatorSlider(50);
+      setViewMode('before');
+      closeMobileDrawers();
     }
 
     function clearUploadedImage(e) {
       if (e) e.stopPropagation();
       appState.sourceImageB64 = null;
       appState.renderedImageB64 = null;
+
       document.getElementById('uploadPreviewBox').style.display = 'none';
       document.getElementById('dropZone').style.display = 'flex';
       document.getElementById('fileInput').value = '';
-      
+
       document.getElementById('stageEmptyState').style.display = 'flex';
       document.getElementById('comparatorWrapper').style.display = 'none';
       document.getElementById('stageToolbar').style.display = 'none';
     }
 
-    // Load Sample Model
     function loadSampleModel() {
-      // Use local sample 3D model
-      const sampleUrl = '/latest_user_sketch.png';
+      const sampleUrl = './latest_user_sketch.png';
       fetch(sampleUrl)
-        .then(res => res.blob())
+        .then(res => {
+          if (!res.ok) throw new Error();
+          return res.blob();
+        })
         .then(blob => {
           const reader = new FileReader();
-          reader.onload = (e) => {
-            setSourceImage(e.target.result);
-          };
+          reader.onload = (e) => setSourceImage(e.target.result);
           reader.readAsDataURL(blob);
         })
         .catch(() => {
-          // Fallback to base_3d
-          setSourceImage('/assets/presets/base_3d.webp');
+          setSourceImage('./assets/presets/base_3d.webp');
         });
     }
 
-    // Drag and Drop
-    const dropZone = document.getElementById('dropZone');
-    ['dragenter', 'dragover'].forEach(name => {
-      dropZone.addEventListener(name, (e) => {
-        e.preventDefault();
-        dropZone.classList.add('dragover');
-      });
-    });
-    ['dragleave', 'drop'].forEach(name => {
-      dropZone.addEventListener(name, (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('dragover');
-      });
-    });
-    dropZone.addEventListener('drop', (e) => {
-      const files = e.dataTransfer.files;
-      if (files.length > 0) {
-        const file = files[0];
-        const reader = new FileReader();
-        reader.onload = (event) => setSourceImage(event.target.result);
-        reader.readAsDataURL(file);
-      }
-    });
-
-    // Before/After Slider Interaction
+    // Pixel-Perfect Before/After Comparator
     function initComparator() {
       const wrapper = document.getElementById('comparatorWrapper');
-      const handle = document.getElementById('comparatorHandle');
+      const knob = wrapper.querySelector('.comparator-knob');
       let isDragging = false;
 
-      function onMove(e) {
-        if (!isDragging) return;
+      function updateFromClientX(clientX) {
         const rect = wrapper.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        let x = clientX - rect.left;
-        let percent = (x / rect.width) * 100;
-        percent = Math.max(0, Math.min(100, percent));
-        updateComparatorSlider(percent);
+        if (!rect.width) return;
+        const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        updateComparatorSlider(pct);
       }
 
-      handle.addEventListener('mousedown', () => isDragging = true);
-      wrapper.addEventListener('mousedown', (e) => {
+      wrapper.addEventListener('pointerdown', (e) => {
+        if (appState.activeViewMode !== 'split') return;
         isDragging = true;
-        onMove(e);
+        wrapper.classList.add('is-dragging');
+        wrapper.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
       });
-      window.addEventListener('mouseup', () => isDragging = false);
-      window.addEventListener('mousemove', onMove);
 
-      handle.addEventListener('touchstart', () => isDragging = true);
-      window.addEventListener('touchend', () => isDragging = false);
-      window.addEventListener('touchmove', onMove);
+      wrapper.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      const stopDrag = () => {
+        isDragging = false;
+        wrapper.classList.remove('is-dragging');
+      };
+      wrapper.addEventListener('pointerup', stopDrag);
+      wrapper.addEventListener('pointercancel', stopDrag);
+
+      // Keyboard accessibility for slider
+      knob.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          updateComparatorSlider(Math.max(0, appState.sliderPos - 5));
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          updateComparatorSlider(Math.min(100, appState.sliderPos + 5));
+        }
+      });
     }
 
     function updateComparatorSlider(percent) {
       appState.sliderPos = percent;
-      document.getElementById('comparatorAfterWrapper').style.width = `${percent}%`;
-      document.getElementById('comparatorHandle').style.left = `${percent}%`;
+      const wrapper = document.getElementById('comparatorWrapper');
+      wrapper.style.setProperty('--split', `${percent}%`);
+      const knob = wrapper.querySelector('.comparator-knob');
+      if (knob) knob.setAttribute('aria-valuenow', String(Math.round(percent)));
     }
 
     function setViewMode(mode) {
       appState.activeViewMode = mode;
-      document.querySelectorAll('.stage-toolbar .tool-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.stage-tool-btn').forEach(b => b.classList.remove('active'));
+
+      const handle = document.getElementById('comparatorHandle');
+      const tagAfter = document.getElementById('tagAfter');
+      const tagBefore = document.getElementById('tagBefore');
 
       if (mode === 'split') {
         document.getElementById('viewSplitBtn').classList.add('active');
-        document.getElementById('comparatorHandle').style.display = 'flex';
+        handle.style.display = 'block';
+        tagAfter.style.display = 'block';
+        tagBefore.style.display = 'block';
         updateComparatorSlider(50);
       } else if (mode === 'after') {
         document.getElementById('viewAfterBtn').classList.add('active');
-        document.getElementById('comparatorHandle').style.display = 'none';
+        handle.style.display = 'none';
+        tagAfter.style.display = 'block';
+        tagBefore.style.display = 'none';
         updateComparatorSlider(100);
-      } else if (mode === 'before') {
+      } else {
         document.getElementById('viewBeforeBtn').classList.add('active');
-        document.getElementById('comparatorHandle').style.display = 'none';
+        handle.style.display = 'none';
+        tagAfter.style.display = 'none';
+        tagBefore.style.display = 'block';
         updateComparatorSlider(0);
       }
     }
 
-    // Execute Architectural Render
+    // Architectural Render Pipeline
     async function executeRender() {
       if (!appState.sourceImageB64) {
-        alert('សូមផ្ទុកប្លង់ 3D ឬជ្រើសរើស "សាកល្បងម៉ូដែល 3D គំរូ" ជាមុនសិន!');
+        showToast('សូមផ្ទុកប្លង់ 3D ឬចុច "សាកល្បងគំរូ" ជាមុនសិន', 'warn');
         return;
       }
 
       const renderBtn = document.getElementById('renderBtn');
       renderBtn.disabled = true;
       appState.isRendering = true;
+      closeMobileDrawers();
 
       const overlay = document.getElementById('progressOverlay');
       overlay.style.display = 'flex';
 
-      // Animated progress steps
       const progressText = document.getElementById('progressText');
       const steps = ['step1', 'step2', 'step3', 'step4'];
       const texts = [
@@ -1917,13 +2643,11 @@
       let stepIdx = 0;
       const stepTimer = setInterval(() => {
         steps.forEach((s, idx) => {
-          const el = document.getElementById(s);
-          if (idx <= stepIdx) el.classList.add('active');
-          else el.classList.remove('active');
+          document.getElementById(s).classList.toggle('active', idx <= stepIdx);
         });
-        if (texts[stepIdx]) progressText.textContent = texts[stepIdx];
-        stepIdx = (stepIdx + 1) % steps.length;
-      }, 700);
+        progressText.textContent = texts[stepIdx] || texts[0];
+        stepIdx = Math.min(stepIdx + 1, steps.length - 1);
+      }, 650);
 
       try {
         const payload = {
@@ -1944,33 +2668,30 @@
           if (res.ok) {
             data = await res.json();
           }
-        } catch (e) {
-          console.log('Local backend unavailable, using client architecture engine...');
+        } catch {
+          // Graceful fallback for static GitHub Pages / offline demo
         }
 
         clearInterval(stepTimer);
 
-        // Fallback for static GitHub Pages / client-side demo
         if (!data || !data.success) {
           const chosen = appState.activePreset ? resolvePath(appState.activePreset.preview) : './assets/presets/morning1.webp';
-          data = { success: true, rendered_image: chosen, engine: 'Client Architecture Engine' };
+          data = { success: true, rendered_image: chosen, engine: 'Preset Architecture Preview' };
         }
 
-        if (data.success && (data.rendered_image || data.gallery_url)) {
-          const outImg = data.rendered_image || data.gallery_url;
+        const outImg = data.rendered_image || data.gallery_url;
+        if (outImg) {
           appState.renderedImageB64 = outImg;
           document.getElementById('comparatorAfterImg').src = outImg;
-
-          // Switch to 50% split view so user immediately sees the magical comparison!
           setViewMode('split');
-          updateComparatorSlider(50);
+          showToast('Render រួចរាល់ — រំកិលបន្ទាត់កណ្ដាលដើម្បីប្រៀបធៀប', 'success');
         } else {
-          alert('Render Notice: ' + (data.message || 'Error executing render'));
+          showToast(data.message || 'មិនអាច Render បានទេ', 'error');
         }
       } catch (err) {
         clearInterval(stepTimer);
         console.error('Render error:', err);
-        alert('បញ្ហាបណ្តាញពេល Render: ' + err.message);
+        showToast('បញ្ហាបណ្តាញពេល Render សូមព្យាយាមម្តងទៀត', 'error');
       } finally {
         overlay.style.display = 'none';
         renderBtn.disabled = false;
@@ -1978,27 +2699,27 @@
       }
     }
 
-    // High-Res Download
     function downloadRender() {
       const src = appState.renderedImageB64 || appState.sourceImageB64;
       if (!src) return;
-
       const a = document.createElement('a');
       a.href = src;
       a.download = `sal_ai_render_${Date.now()}.jpg`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      showToast('កំពុងទាញយករូបភាពស្ថាបត្យកម្ម...', 'success');
     }
 
     // Settings Modal
     function openSettingsModal() {
-      document.getElementById('settingsModal').style.display = 'flex';
+      document.getElementById('settingsModal').classList.add('open');
+      document.getElementById('falKeyInput').focus();
     }
 
     function closeSettingsModal(e) {
       if (e && e.target !== document.getElementById('settingsModal')) return;
-      document.getElementById('settingsModal').style.display = 'none';
+      document.getElementById('settingsModal').classList.remove('open');
     }
 
     async function saveApiKeys() {
@@ -2040,8 +2761,8 @@
       }
 
       await checkConfig();
-      document.getElementById('settingsModal').style.display = 'none';
-      alert('បានរក្សាទុកការកំណត់ម៉ាស៊ីន AI រួចរាល់!');
+      closeSettingsModal();
+      showToast('បានរក្សាទុកការកំណត់ម៉ាស៊ីន AI រួចរាល់!', 'success');
     }
   </script>
 </body>
