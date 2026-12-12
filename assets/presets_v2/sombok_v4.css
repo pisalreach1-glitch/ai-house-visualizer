@@ -630,3 +630,38 @@
       .sb-workspace { grid-template-columns: 1fr; overflow: visible; }
       .sb-gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
+
+/* ============================================================
+   PRESET FLOATING HOVER PREVIEW CARD
+   ============================================================ */
+.sb-hover-preview {
+  position: fixed; z-index: 220; width: 368px; pointer-events: none;
+  border-radius: 16px; overflow: hidden;
+  background: rgba(12, 14, 21, 0.97); backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.82), 0 0 32px rgba(245, 158, 11, 0.16);
+  opacity: 0; transform: translateY(6px) scale(0.96);
+  transition: opacity .15s ease, transform .18s cubic-bezier(.22,1,.36,1);
+  visibility: hidden;
+}
+.sb-hover-preview.show {
+  opacity: 1; transform: translateY(0) scale(1); visibility: visible;
+}
+.sb-hover-preview img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #14161f;
+}
+.sb-hover-preview-meta {
+  padding: 11px 14px; display: flex; flex-direction: column; gap: 4px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.sb-hover-preview-title {
+  font-size: 13.5px; font-weight: 800; color: #fafafa; line-height: 1.35;
+}
+.sb-hover-preview-sub {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: #a1a1aa;
+}
+.sb-hover-preview-tag {
+  padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700;
+  background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.35); color: #fbbf24;
+}
