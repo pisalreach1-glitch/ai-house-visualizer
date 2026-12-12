@@ -66,50 +66,28 @@
       --mx: 0px; --my: 0px;
       position: absolute; inset: 0; pointer-events: none; overflow: hidden;
     }
-    .sb-monument-aura {
-      position: absolute; left: 50%; top: 61%;
-      width: min(46vw, 660px); height: min(28vw, 380px);
-      transform: translate(calc(-50% + var(--mx) * 1.4), calc(-50% + var(--my) * 1.4));
-      border-radius: 999px;
-      background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.16) 0%, rgba(251, 191, 36, 0.06) 44%, transparent 72%);
-      filter: blur(48px);
-      animation: sbAuraBreath 8.5s ease-in-out infinite;
-    }
-    .sb-monument-wrap {
-      position: absolute; left: 50%; top: 61%;
-      width: min(48vw, 720px); max-height: 48vh; aspect-ratio: 1280 / 620;
+    .sb-photo-backdrop-wrap {
+      position: absolute;
+      left: 50%; top: 61%;
+      width: min(64vw, 940px); aspect-ratio: 16 / 9;
       transform: translate3d(calc(-50% + var(--mx)), calc(-50% + var(--my)), 0);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.35) 94%, transparent 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.35) 94%, transparent 100%);
-      animation: sbMonumentFloat 9.5s ease-in-out infinite;
+      -webkit-mask-image: radial-gradient(ellipse 74% 70% at 50% 56%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 48%, rgba(0,0,0,0.32) 76%, transparent 98%);
+      mask-image: radial-gradient(ellipse 74% 70% at 50% 56%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 48%, rgba(0,0,0,0.32) 76%, transparent 98%);
       will-change: transform;
     }
-    .sb-monument-watermark {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-      opacity: 0.17; user-select: none; -webkit-user-drag: none;
-      filter: saturate(0.48) contrast(0.98);
-      animation: sbMonumentBreath 9.5s ease-in-out infinite;
+    .sb-photo-backdrop {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%;
+      display: block; user-select: none; -webkit-user-drag: none;
+      opacity: 0.36;
+      filter: blur(0.9px) saturate(0.9) brightness(0.84) contrast(1.06);
+      animation: sbPhotoKenBurns 26s ease-in-out infinite;
+      will-change: transform, opacity;
     }
-    .sb-monument-shimmer {
+    .sb-photo-vignette {
       position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(
-        118deg,
-        transparent 0%,
-        transparent 38%,
-        rgba(255, 226, 162, 0.32) 48%,
-        rgba(255, 245, 218, 0.52) 50%,
-        rgba(245, 158, 11, 0.24) 53%,
-        transparent 63%,
-        transparent 100%
-      );
-      background-size: 260% 260%;
-      -webkit-mask-image: url("https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v2/phnom_penh_skyline_watermark.webp?v=22");
-      mask-image: url("https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v2/phnom_penh_skyline_watermark.webp?v=22");
-      -webkit-mask-size: contain; mask-size: contain;
-      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-      -webkit-mask-position: center; mask-position: center;
-      mix-blend-mode: screen;
-      animation: sbMonumentSweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      background:
+        linear-gradient(to bottom, rgba(7,8,11,0.82) 0%, rgba(7,8,11,0.22) 26%, rgba(7,8,11,0.04) 60%, rgba(7,8,11,0.92) 100%),
+        linear-gradient(to right, rgba(7,8,11,0.86) 0%, transparent 22%, transparent 78%, rgba(7,8,11,0.86) 100%);
     }
     .sb-motes {
       position: absolute; inset: 0; pointer-events: none; overflow: hidden;
@@ -117,35 +95,21 @@
     .sb-mote {
       position: absolute; width: var(--s, 2px); height: var(--s, 2px);
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(255, 232, 178, 0.95) 0%, rgba(245, 158, 11, 0.35) 60%, transparent 100%);
-      box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+      background: radial-gradient(circle, rgba(255, 228, 168, 0.92) 0%, rgba(245, 158, 11, 0.32) 60%, transparent 100%);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.42);
       opacity: 0;
       animation: sbMoteDrift var(--d, 18s) ease-in-out var(--dl, 0s) infinite;
       will-change: transform, opacity;
     }
-    @keyframes sbMonumentFloat {
-      0%, 100% { transform: translate3d(calc(-50% + var(--mx)), calc(-50% + var(--my)), 0); }
-      50% { transform: translate3d(calc(-50% + var(--mx)), calc(-50% + var(--my) - 7px), 0); }
-    }
-    @keyframes sbMonumentBreath {
-      0%, 100% { opacity: 0.15; filter: saturate(0.45) brightness(0.96); }
-      50% { opacity: 0.23; filter: saturate(0.62) brightness(1.08); }
-    }
-    @keyframes sbAuraBreath {
-      0%, 100% { opacity: 0.65; transform: translate(calc(-50% + var(--mx) * 1.4), calc(-50% + var(--my) * 1.4)) scale(0.96); }
-      50% { opacity: 1; transform: translate(calc(-50% + var(--mx) * 1.4), calc(-50% + var(--my) * 1.4)) scale(1.07); }
-    }
-    @keyframes sbMonumentSweep {
-      0%, 18% { background-position: 130% 130%; opacity: 0; }
-      28% { opacity: 0.92; }
-      62% { background-position: -30% -30%; opacity: 0.92; }
-      74%, 100% { background-position: -30% -30%; opacity: 0; }
+    @keyframes sbPhotoKenBurns {
+      0%, 100% { transform: scale(1.01); opacity: 0.34; }
+      50% { transform: scale(1.065); opacity: 0.41; }
     }
     @keyframes sbMoteDrift {
       0% { transform: translate3d(0, 18px, 0) scale(0.7); opacity: 0; }
-      18% { opacity: 0.42; }
-      65% { opacity: 0.26; }
-      100% { transform: translate3d(14px, -165px, 0) scale(1.1); opacity: 0; }
+      18% { opacity: 0.38; }
+      65% { opacity: 0.22; }
+      100% { transform: translate3d(12px, -155px, 0) scale(1.05); opacity: 0; }
     }
     /* Subtle luxury specular sheen on Render CTA & Dropzone */
     .sb-render-btn { position: relative; overflow: hidden; }
@@ -167,8 +131,7 @@
     }
     .sb-zen-drop:hover::before { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .sb-monument-wrap, .sb-monument-watermark, .sb-monument-aura,
-      .sb-monument-shimmer, .sb-mote, .sb-render-btn::after, .sb-orb {
+      .sb-photo-backdrop, .sb-mote, .sb-render-btn::after, .sb-orb {
         animation: none !important;
       }
       .sb-monument-shimmer, .sb-mote { display: none !important; }
