@@ -1356,6 +1356,31 @@ const PRESET_CAT_KH = {
   interior: 'ផ្ទៃក្នុង (Interior)', masterplan: 'ប្លង់មេ (Master Plan)', diagram: 'ដ្យាក្រាម 2D / 3D',
   atmosphere: 'បរិយាកាស', exterior: 'ផ្នែកខាងក្រៅ'
 };
+let _hoverTargetEl = null, _hoverSource = 'sidebar';
+function getPresetFullImg(imgFile) {
+  return 'https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v2/full/' + imgFile + '?v=27';
+}
+function positionPresetHover(cardEl, source) {
+  const box = document.getElementById('presetHoverFloat');
+  if (!box || !cardEl) return;
+  const r = cardEl.getBoundingClientRect();
+  const rect = box.getBoundingClientRect();
+  const cardW = Math.max(260, rect.width || 360);
+  const cardH = Math.max(220, rect.height || 380);
+  const pad = 14;
+  let left = r.right + pad;
+  if (source === 'sidebar') {
+    const panel = cardEl.closest('.sb-glass-panel');
+    if (panel) left = panel.getBoundingClientRect().right + 16;
+  } else if (left + cardW > window.innerWidth - 14) {
+    left = Math.max(14, r.left - cardW - pad);
+  }
+  if (left + cardW > window.innerWidth - 14) left = Math.max(14, window.innerWidth - cardW - 14);
+  let top = r.top + (r.height / 2) - (cardH / 2);
+  top = Math.max(60, Math.min(window.innerHeight - cardH - 18, top));
+  box.style.left = Math.round(left) + 'px';
+  box.style.top = Math.round(top) + 'px';
+}
 function showPresetHover(cardEl, source) {
   if (window.innerWidth < 860) return;
   const pid = cardEl && cardEl.getAttribute('data-pid');
@@ -1367,26 +1392,24 @@ function showPresetHover(cardEl, source) {
   const title = document.getElementById('presetHoverTitle');
   const cat = document.getElementById('presetHoverCat');
   if (!box || !img) return;
-  img.src = getPresetImg(p.img);
+  _hoverTargetEl = cardEl;
+  _hoverSource = source || 'sidebar';
   title.textContent = p.title;
   cat.textContent = PRESET_CAT_KH[p.cat] || 'ស្ថាបត្យកម្ម';
-
-  const r = cardEl.getBoundingClientRect();
-  const cardW = 368, cardH = 340, pad = 14;
-  let left = r.right + pad;
-  if (source === 'sidebar') {
-    const panel = cardEl.closest('.sb-glass-panel');
-    if (panel) left = panel.getBoundingClientRect().right + 16;
-  } else if (left + cardW > window.innerWidth - 12) {
-    left = Math.max(12, r.left - cardW - pad);
-  }
-  let top = r.top + (r.height / 2) - (cardH / 2);
-  top = Math.max(62, Math.min(window.innerHeight - cardH - 16, top));
-  box.style.left = Math.round(left) + 'px';
-  box.style.top = Math.round(top) + 'px';
+  const fullSrc = getPresetFullImg(p.img);
+  img.onerror = () => { img.onerror = null; img.src = getPresetImg(p.img); };
+  img.onload = () => {
+    if (_hoverTargetEl === cardEl && box.classList.contains('show')) {
+      positionPresetHover(cardEl, _hoverSource);
+    }
+  };
+  if (img.getAttribute('src') !== fullSrc) img.src = fullSrc;
   box.classList.add('show');
+  positionPresetHover(cardEl, _hoverSource);
+  requestAnimationFrame(() => positionPresetHover(cardEl, _hoverSource));
 }
 function hidePresetHover() {
+  _hoverTargetEl = null;
   const box = document.getElementById('presetHoverFloat');
   if (box) box.classList.remove('show');
 }
