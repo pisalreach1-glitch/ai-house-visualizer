@@ -1350,14 +1350,22 @@ async function executeVideoVeoGeneration() {
   }
 }
 
-// ==================== OWNER-ONLY SECRET COPY PROMPT (INVISIBLE TO SHARED USERS) ====================
+// ==================== OWNER-ONLY SECRET COPY PROMPT (WORKS EVEN IN SANDBOXED IFRAME!) ====================
 let _ownerTapCount = 0;
 let _ownerTapTimer = null;
+let _ownerUnlockedMem = false;
 const OWNER_STORAGE_KEY = 'sal_owner_copy_unlocked_v4';
 const OWNER_PIN = '1688';
 
 function isOwnerUnlocked() {
-  try { return localStorage.getItem(OWNER_STORAGE_KEY) === '1'; } catch { return false; }
+  if (_ownerUnlockedMem) return true;
+  try {
+    if (localStorage.getItem(OWNER_STORAGE_KEY) === '1') {
+      _ownerUnlockedMem = true;
+      return true;
+    }
+  } catch {}
+  return false;
 }
 function syncOwnerUI() {
   const btn = document.getElementById('ownerCopyPromptBtn');
@@ -1366,13 +1374,14 @@ function syncOwnerUI() {
 function handleOwnerAvatarTap() {
   _ownerTapCount++;
   clearTimeout(_ownerTapTimer);
-  _ownerTapTimer = setTimeout(() => { _ownerTapCount = 0; }, 1600);
-  if (_ownerTapCount >= 5) {
+  _ownerTapTimer = setTimeout(() => { _ownerTapCount = 0; }, 2500);
+  if (_ownerTapCount >= 3) {
     _ownerTapCount = 0;
     if (isOwnerUnlocked()) {
+      _ownerUnlockedMem = false;
       try { localStorage.removeItem(OWNER_STORAGE_KEY); } catch {}
       syncOwnerUI();
-      showToast('បានលាក់ប៊ូតុង Copy Prompt (Demo/Share Mode)!', 'info');
+      showToast('បានលាក់ប៊ូតុង Copy Prompt (Share Mode)!', 'info');
     } else {
       const inp = document.getElementById('ownerPinInput');
       if (inp) inp.value = '';
@@ -1384,10 +1393,11 @@ function handleOwnerAvatarTap() {
 function submitOwnerPin() {
   const val = (document.getElementById('ownerPinInput')?.value || '').trim();
   if (val === OWNER_PIN) {
+    _ownerUnlockedMem = true;
     try { localStorage.setItem(OWNER_STORAGE_KEY, '1'); } catch {}
     closeModal('ownerPinModal');
     syncOwnerUI();
-    showToast('បានបើក Owner Mode! ប៊ូតុង Copy Prompt លេចចេញសម្រាប់តែម៉ាស៊ីនបងប៉ុណ្ណោះ!', 'success');
+    showToast('បានបើក Owner Mode! ប៊ូតុង Copy លេចចេញនៅជាប់ Render ហើយ!', 'success');
   } else {
     showToast('លេខកូដ PIN មិនត្រឹមត្រូវទេ!', 'error');
   }
@@ -1397,20 +1407,24 @@ function copyOwnerRenderPrompt() {
     ? (document.getElementById('videoPromptOut')?.value || '')
     : buildFullPrompt();
   if (!txt) return showToast('មិនទាន់មាន Prompt ទេ!', 'error');
-  navigator.clipboard.writeText(txt).then(() => {
-    showToast(`បាន Copy Prompt ពេញ (${txt.length} តួអក្សរ) — បិទចូល Nano Banana 3 បានភ្លាម!`, 'success');
-  }).catch(() => {
+  const fallbackCopy = () => {
     const ta = document.createElement('textarea');
-    ta.value = txt; document.body.appendChild(ta); ta.select();
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
     document.execCommand('copy'); ta.remove();
-    showToast(`បាន Copy Prompt ពេញ (${txt.length} តួអក្សរ)!`, 'success');
-  });
+    showToast(`បាន Copy Prompt ពេញ (${txt.length} តួអក្សរ) — បិទចូល Nano Banana 3 បានភ្លាម!`, 'success');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      showToast(`បាន Copy Prompt ពេញ (${txt.length} តួអក្សរ) — បិទចូល Nano Banana 3 បានភ្លាម!`, 'success');
+    }).catch(fallbackCopy);
+  } else fallbackCopy();
 }
 window.addEventListener('DOMContentLoaded', () => { syncOwnerUI(); });
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && e.shiftKey && e.altKey && e.key.toLowerCase() === 'p') {
     e.preventDefault();
-    _ownerTapCount = 5;
+    _ownerTapCount = 3;
     handleOwnerAvatarTap();
   }
 });
