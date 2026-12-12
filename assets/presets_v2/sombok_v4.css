@@ -63,13 +63,12 @@
       -webkit-mask-image: linear-gradient(to bottom, black 10%, transparent 50%);
     }
     .sb-monument-stage {
-      --mx: 0px; --my: 0px;
       position: absolute; inset: 0; pointer-events: none; overflow: hidden;
     }
     .sb-twilight-aura {
       position: absolute; left: 50%; top: 58%;
       width: min(56vw, 760px); height: min(44vw, 560px);
-      transform: translate3d(calc(-50% + var(--mx) * 1.4), calc(-50% + var(--my) * 1.4), 0);
+      transform: translate3d(-50%, -50%, 0);
       border-radius: 999px;
       background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.34) 0%, rgba(245, 158, 11, 0.16) 42%, rgba(20, 184, 166, 0.06) 66%, transparent 78%);
       filter: blur(52px);
@@ -79,7 +78,7 @@
     .sb-twilight-aura-front {
       position: absolute; left: 50%; top: 57%;
       width: min(44vw, 580px); height: min(36vw, 460px);
-      transform: translate3d(calc(-50% + var(--mx) * 1.15), calc(-50% + var(--my) * 1.15), 0);
+      transform: translate3d(-50%, -50%, 0);
       border-radius: 999px;
       background: radial-gradient(circle at 50% 52%, rgba(255, 214, 122, 0.24) 0%, rgba(245, 158, 11, 0.10) 44%, transparent 72%);
       mix-blend-mode: screen;
@@ -91,7 +90,7 @@
       position: absolute;
       left: 50%; top: 61%;
       width: min(66vw, 960px); aspect-ratio: 16 / 9;
-      transform: translate3d(calc(-50% + var(--mx)), calc(-50% + var(--my)), 0);
+      transform: translate3d(-50%, -50%, 0);
       -webkit-mask-image: radial-gradient(ellipse 78% 74% at 50% 55%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 54%, rgba(0,0,0,0.38) 80%, transparent 99%);
       mask-image: radial-gradient(ellipse 78% 74% at 50% 55%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 54%, rgba(0,0,0,0.38) 80%, transparent 99%);
       animation: sbPhotoFloat 8.5s ease-in-out infinite;
@@ -124,20 +123,20 @@
       will-change: transform, opacity;
     }
     @keyframes sbPhotoFloat {
-      0%, 100% { transform: translate3d(calc(-50% + var(--mx)), calc(-50% + var(--my) + 5px), 0); }
-      50% { transform: translate3d(calc(-50% + var(--mx)), calc(-50% + var(--my) - 13px), 0); }
+      0%, 100% { transform: translate3d(-50%, calc(-50% + 5px), 0); }
+      50% { transform: translate3d(-50%, calc(-50% - 13px), 0); }
     }
     @keyframes sbPhotoKenBurns {
       0%, 100% { transform: scale(1.015); opacity: 0.56; filter: saturate(1.04) brightness(0.94) contrast(1.06); }
       50% { transform: scale(1.08); opacity: 0.72; filter: saturate(1.14) brightness(1.06) contrast(1.10); }
     }
     @keyframes sbTwilightAuraBreath {
-      0%, 100% { opacity: 0.55; transform: translate3d(calc(-50% + var(--mx) * 1.4), calc(-50% + var(--my) * 1.4), 0) scale(0.88); }
-      50% { opacity: 1; transform: translate3d(calc(-50% + var(--mx) * 1.4), calc(-50% + var(--my) * 1.4), 0) scale(1.18); }
+      0%, 100% { opacity: 0.55; transform: translate3d(-50%, -50%, 0) scale(0.88); }
+      50% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.18); }
     }
     @keyframes sbTwilightAuraFront {
-      0%, 100% { opacity: 0.35; transform: translate3d(calc(-50% + var(--mx) * 1.15), calc(-50% + var(--my) * 1.15), 0) scale(0.9); }
-      50% { opacity: 0.95; transform: translate3d(calc(-50% + var(--mx) * 1.15), calc(-50% + var(--my) * 1.15), 0) scale(1.14); }
+      0%, 100% { opacity: 0.35; transform: translate3d(-50%, -50%, 0) scale(0.9); }
+      50% { opacity: 0.95; transform: translate3d(-50%, -50%, 0) scale(1.14); }
     }
     @keyframes sbMoteDrift {
       0% { transform: translate3d(0, 24px, 0) scale(0.65); opacity: 0; }

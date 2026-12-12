@@ -1391,31 +1391,3 @@ function hidePresetHover() {
   if (box) box.classList.remove('show');
 }
 window.addEventListener('scroll', hidePresetHover, true);
-
-
-// Smooth Architectural Parallax for Independence Monument Stage
-(function initMonumentParallax() {
-  if (typeof window === 'undefined') return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let tx = 0, ty = 0, cx = 0, cy = 0, rafId = 0;
-  function tick() {
-    cx += (tx - cx) * 0.06;
-    cy += (ty - cy) * 0.06;
-    const st = document.getElementById('monumentStage');
-    if (st) {
-      st.style.setProperty('--mx', cx.toFixed(2) + 'px');
-      st.style.setProperty('--my', cy.toFixed(2) + 'px');
-    }
-    if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
-      rafId = requestAnimationFrame(tick);
-    } else {
-      rafId = 0;
-    }
-  }
-  window.addEventListener('pointermove', (e) => {
-    if (window.innerWidth < 900) return;
-    tx = ((e.clientX / window.innerWidth) - 0.5) * -14;
-    ty = ((e.clientY / window.innerHeight) - 0.5) * -10;
-    if (!rafId) rafId = requestAnimationFrame(tick);
-  }, { passive: true });
-})();
