@@ -64,9 +64,9 @@
     }
     .sb-monument-watermark {
       position: absolute; left: 50%; top: 57%; transform: translate(-50%, -50%);
-      width: min(44vw, 560px); max-height: 60vh; object-fit: contain; height: auto;
-      opacity: 0.28; user-select: none; -webkit-user-drag: none;
-      filter: drop-shadow(0 0 38px rgba(245, 158, 11, 0.22));
+      width: min(44vw, 560px); max-height: 62vh; object-fit: contain; height: auto;
+      opacity: 0.36; user-select: none; -webkit-user-drag: none;
+      filter: drop-shadow(0 12px 42px rgba(245, 158, 11, 0.16));
     }
     @keyframes sbFloat1 { 0% { transform: translate(-6%,-6%) scale(1); } 100% { transform: translate(10%,8%) scale(1.08); } }
     @keyframes sbFloat2 { 0% { transform: translate(6%,5%) scale(1.04); } 100% { transform: translate(-10%,-8%) scale(0.95); } }
