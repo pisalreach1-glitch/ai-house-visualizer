@@ -706,7 +706,7 @@ function copyVideoPrompt() {
       document.getElementById('comparatorBox').style.display = 'none';
     }
     function loadSampleVilla() {
-      const url = getPresetImg('base_3d.webp');
+      const url = 'https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v2/sample_villa_3d.webp?v=29';
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
