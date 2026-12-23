@@ -88,12 +88,12 @@
   function createStarterCompare() {
     return {
       projectTitle: 'គម្រោងស្ថាបត្យកម្ម SAL AI',
-      sourceImg: CDN + 'sample_villa_3d.webp?v=29',
+      sourceImg: '',
       sourceCustom: false,
       batchBusy: false,
       nextId: 3,
       options: [
-        { id: 'opt_1', title: 'Option A · ដូចពិត 4K', presetId: 'sketchup_to_real', timeKey: 'NONE', userTouchedTime: false, prompt: '', img: '', approved: false, busy: false },
+        { id: 'opt_1', title: 'Option A · ស្ថាបត្យកម្មស្តង់ដារ 4K', presetId: 'sketchup_to_real', timeKey: 'NONE', userTouchedTime: false, prompt: '', img: '', approved: false, busy: false },
         { id: 'opt_2', title: 'Option B · លម្អិតសាច់សម្ភារៈ', presetId: 'realistic_material_refinement', timeKey: 'NONE', userTouchedTime: false, prompt: '', img: '', approved: false, busy: false }
       ]
     };
@@ -994,16 +994,19 @@
     const grid = document.getElementById('v5CbGrid');
     if (!hd || !grid) return;
     const c = state.compare;
+    if (!c.sourceImg && state.baseImg) c.sourceImg = state.baseImg;
     const unrendered = c.options.filter(o => !o.img).length;
 
     hd.innerHTML = `
       <div class="v5-cb-source">
-        <img class="v5-cb-src-thumb" src="${c.sourceImg}" alt="3D Source" onclick="document.getElementById('v5CompareFile').click()" />
+        ${c.sourceImg
+          ? `<img class="v5-cb-src-thumb" src="${c.sourceImg}" alt="3D Source" onclick="document.getElementById('v5CompareFile').click()" />`
+          : `<div class="v5-cb-src-thumb" style="display:grid;place-items:center;font-size:11px;font-weight:700;color:#ebd19a;background:rgba(235,209,154,0.08);border:1px dashed rgba(235,209,154,0.38);cursor:pointer;" onclick="document.getElementById('v5CompareFile').click()">↑ រូប 3D</div>`}
         <div>
           <input type="text" class="v5-cb-proj-inp" value="${c.projectTitle.replace(/"/g, '&quot;')}" oninput="salV5.setCompareProjectTitle(this.value)" />
           <div style="font-size:11px;color:#a1a1aa;margin-top:3px;">
             រូប 3D ដើម · <b style="color:#6ee7b7;">SAL 1:1 Pro</b> ·
-            <button type="button" class="v5-link" onclick="document.getElementById('v5CompareFile').click()">↑ ប្តូររូប 3D</button>
+            <button type="button" class="v5-link" onclick="document.getElementById('v5CompareFile').click()">${c.sourceImg ? '↑ ប្តូររូប 3D' : '↑ បញ្ចូលរូប 3D'}</button>
           </div>
         </div>
       </div>
@@ -1074,6 +1077,12 @@
   async function renderCompareOption(optId) {
     const opt = state.compare.options.find(x => x.id === optId);
     if (!opt || opt.busy) return;
+    if (!state.compare.sourceImg) {
+      toast('សូមបញ្ចូលរូប 3D ដើមជាមុនសិន!', 'error');
+      const fi = document.getElementById('v5CompareFile');
+      if (fi) fi.click();
+      return;
+    }
     if (typeof window.callGeminiImage !== 'function') return toast('រកមិនឃើញម៉ាស៊ីន Gemini API ទេ', 'error');
     opt.busy = true; renderCompareBoard();
     try {
