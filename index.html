@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAL AI STUDIO V5 — Architectural AI Visualization</title>
+  <link rel="icon" type="image/webp"
+    href="https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v5/sal_ai_logo_pro.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v5/sal_v5.css?v=60" />
+</head>
+
+<body>
+  <div id="salAppRoot"></div>
+  <script>
+    const apiKey = "";
+    function getActiveApiKey() {
+      let k = apiKey;
+      try { const s = localStorage.getItem('sal_canvas_gemini_key'); if (s) k = s.trim(); } catch { }
+      return k;
+    }
+    window.callGeminiImage = async function callGeminiImage(prompt, imagesList, opts) {
+      const activeKey = getActiveApiKey();
+      const parts = [{ text: prompt }];
+      for (const dataUrl of imagesList) {
+        const m = (dataUrl || '').match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+        if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+      }
+      if (imagesList && imagesList.length && parts.length === 1) {
+        throw new Error('មិនអាចភ្ជាប់រូប 3D បានទេ — សូមផ្ទុករូបពីកុំព្យូទ័រម្តងទៀត!');
+      }
+      const imgCfg = { imageSize: (opts && opts.resolution) || '2K' };
+      if (opts && opts.aspect && opts.aspect !== 'ដើម') imgCfg.aspectRatio = opts.aspect;
+      const attempts = [
+        { model: 'gemini-3-pro-image-preview', cfg: { responseModalities: ['IMAGE'], imageConfig: imgCfg } },
+        { model: 'gemini-3.1-flash-image-preview', cfg: { responseModalities: ['IMAGE'], imageConfig: imgCfg } },
+        { model: 'gemini-2.5-flash-image-preview', cfg: { responseModalities: ['TEXT', 'IMAGE'] } }
+      ];
+      let lastErr = '';
+      for (const entry of attempts) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${entry.model}:generateContent?key=${encodeURIComponent(activeKey)}`;
+        const payload = { contents: [{ parts }], generationConfig: entry.cfg };
+        for (let retry = 0; retry < 2; retry++) {
+          try {
+            const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            const json = await res.json();
+            if (!res.ok) {
+              lastErr = json?.error?.message || ('HTTP ' + res.status);
+              if (res.status === 429 || res.status >= 500) { await new Promise(r => setTimeout(r, 1200 * (retry + 1))); continue; }
+              break;
+            }
+            const cParts = json?.candidates?.[0]?.content?.parts || [];
+            const imgPart = cParts.find(p => p.inlineData && p.inlineData.data);
+            if (imgPart) return { model: entry.model, dataUrl: `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}` };
+            lastErr = 'Model returned text without image';
+          } catch (e) { lastErr = e.message; }
+        }
+      }
+      throw new Error(lastErr || 'Render failed');
+    };
+
+    window.callGeminiVideo = async function callGeminiVideo(prompt, startDataUrl, endDataUrl, opts, onStatus) {
+      const activeKey = getActiveApiKey();
+      const base = 'https://generativelanguage.googleapis.com/v1beta';
+      const parseImg = (d) => {
+        const m = (d || '').match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+        return m ? { bytesBase64Encoded: m[2], mimeType: m[1] } : null;
+      };
+      const inst = { prompt };
+      const img1 = parseImg(startDataUrl);
+      const img2 = parseImg(endDataUrl);
+      if (img1) inst.image = img1;
+      if (img2) inst.lastFrame = img2;
+      const params = { aspectRatio: (opts && opts.aspectRatio) || '16:9', sampleCount: 1 };
+      if (opts && opts.duration) params.durationSeconds = Math.min(8, Math.max(4, opts.duration));
+      if (opts && opts.resolution) params.resolution = opts.resolution;
+
+      const models = ['veo-3.1-generate-preview', 'veo-3.0-generate-001', 'veo-2.0-generate-001'];
+      let lastErr = '';
+      for (const model of models) {
+        try {
+          if (onStatus) onStatus(`កំពុងផ្ញើទៅ ${model}...`);
+          const res = await fetch(`${base}/models/${model}:predictLongRunning?key=${encodeURIComponent(activeKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ instances: [inst], parameters: params })
+          });
+          const op = await res.json();
+          if (!res.ok) { lastErr = op?.error?.message || ('HTTP ' + res.status); continue; }
+          const opName = op.name;
+          if (!opName) { lastErr = 'No operation returned'; continue; }
+          for (let i = 1; i <= 40; i++) {
+            if (onStatus) onStatus(`កំពុងបង្កើតវីដេអូ AI (${model})... ${i * 5}s`);
+            await new Promise(r => setTimeout(r, 5000));
+            const poll = await fetch(`${base}/${opName}?key=${encodeURIComponent(activeKey)}`);
+            const st = await poll.json();
+            if (st.error) throw new Error(st.error.message || 'Veo operation failed');
+            if (st.done) {
+              const samples = st.response?.generateVideoResponse?.generatedSamples || st.response?.videos || [];
+              const v = samples[0]?.video || samples[0];
+              if (v?.bytesBase64Encoded) return { model, videoUrl: `data:${v.mimeType || 'video/mp4'};base64,${v.bytesBase64Encoded}` };
+              if (v?.uri) {
+                const dl = await fetch(`${v.uri}${v.uri.includes('?') ? '&' : '?'}key=${encodeURIComponent(activeKey)}`);
+                const blob = await dl.blob();
+                return { model, videoUrl: URL.createObjectURL(blob) };
+              }
+              throw new Error('Video completed but no video stream returned');
+            }
+          }
+          throw new Error('Video generation timed out');
+        } catch (e) { lastErr = e.message; }
+      }
+      throw new Error(lastErr || 'Veo API unavailable');
+    };
+  </script>
+  <script
+    src="https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v5/sal_v5_engine.js?v=60"></script>
+  <script src="https://pisalreach1-glitch.github.io/ai-house-visualizer/assets/presets_v5/sal_v5_ui.js?v=60"></script>
+</body>
+
+</html>
